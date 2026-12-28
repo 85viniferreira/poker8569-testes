@@ -1900,10 +1900,13 @@ ${t.status === 'finished' || t.status === 'live' ? `
   const seasonId = data[0].season_id;
 
   const { error: seasonError } = await supabaseClient
-    .from('seasons')
-    .update({ status: 'active' })
-    .eq('id', seasonId)
-    .eq('group_id', currentGroupId);
+  .from('seasons')
+  .update({
+    status: 'active',
+    end_date: null
+  })
+  .eq('id', seasonId)
+  .eq('group_id', currentGroupId);
 
   if (seasonError) {
     alert(
@@ -1960,20 +1963,25 @@ async function resetTournament(tournamentId) {
     return;
   }
 
-  if (!otherTournaments || otherTournaments.length === 0) {
-    const { error: seasonError } = await supabaseClient
-      .from('seasons')
-      .update({ status: 'planned' })
-      .eq('id', seasonId)
-      .eq('group_id', currentGroupId);
+const newSeasonStatus =
+  otherTournaments && otherTournaments.length > 0
+    ? 'active'
+    : 'planned';
 
-    if (seasonError) {
-      alert('Torneio reiniciado, mas não foi possível atualizar o campeonato.');
-      console.error(seasonError);
-      return;
-    }
-  }
+const { error: seasonError } = await supabaseClient
+  .from('seasons')
+  .update({
+    status: newSeasonStatus,
+    end_date: null
+  })
+  .eq('id', seasonId)
+  .eq('group_id', currentGroupId);
 
+if (seasonError) {
+  alert('Torneio reiniciado, mas não foi possível atualizar o campeonato.');
+  console.error(seasonError);
+  return;
+}
   alert('Torneio devolvido para EM PLANEJAMENTO com sucesso!');
 
   await loadTournaments();
@@ -2036,6 +2044,7 @@ async function deleteTournament(tournamentId) {
 
   await loadTournaments();
   await loadRegistrationOptions();
+  await loadSeasons();
 } 
 
   document.getElementById('tournamentsTableBody').onclick = e => {
@@ -2430,38 +2439,42 @@ document.getElementById('saveTournamentBtn').onclick =
       msg.textContent = 'Erro ao cadastrar: ' + error.message;
       return;
     }
-
-    const seasonDateError = await updateSeasonStartDate(seasonId);
     
-    if (seasonDateError) {
-      msg.textContent =
-        'Torneio salvo, mas houve erro ao atualizar a data de início do campeonato: ' +
-        seasonDateError.message;
-      return;
-    }
+const wasEditing = Boolean(editingTournamentId);
 
-    msg.textContent = editingTournamentId
-      ? 'Torneio atualizado com sucesso!'
-      : 'Torneio ' + nextNumber + ' cadastrado com sucesso!';
+const seasonDateError = await updateSeasonStartDate(seasonId);
 
-    editingTournamentId = null;
-    document.getElementById('tournamentSeason').disabled = false;
-    document.getElementById('saveTournamentBtn').textContent =
-      'Cadastrar torneio';
+editingTournamentId = null;
 
-    document.getElementById('tournamentDate').value = '';
-    document.getElementById('tournamentTitle').value = '';
-    document.getElementById('tournamentBuyIn').value = '';
-    document.getElementById('tournamentRebuy').value = '';
-    document.getElementById('tournamentHasRebuy').checked = false;
-    document.getElementById('tournamentRebuy').disabled = true;
-    document.getElementById('tournamentInitialStack').value = '';
-    document.getElementById('tournamentHasPunctualityBonus').checked = false;
-    document.getElementById('tournamentPunctualityBonus').value = '';
-    document.getElementById('tournamentPunctualityBonus').disabled = true;
+document.getElementById('tournamentSeason').disabled = false;
+document.getElementById('saveTournamentBtn').textContent =
+  'Cadastrar torneio';
 
-    await loadTournaments();
-    await loadRegistrationOptions();
+document.getElementById('tournamentDate').value = '';
+document.getElementById('tournamentTitle').value = '';
+document.getElementById('tournamentBuyIn').value = '';
+document.getElementById('tournamentRebuy').value = '';
+document.getElementById('tournamentHasRebuy').checked = false;
+document.getElementById('tournamentRebuy').disabled = true;
+document.getElementById('tournamentInitialStack').value = '';
+document.getElementById('tournamentHasPunctualityBonus').checked = false;
+document.getElementById('tournamentPunctualityBonus').value = '';
+document.getElementById('tournamentPunctualityBonus').disabled = true;
+
+await loadTournaments();
+await loadRegistrationOptions();
+await loadSeasons();
+
+if (seasonDateError) {
+  msg.textContent =
+    'Torneio salvo, mas houve erro ao atualizar a data de início do campeonato: ' +
+    seasonDateError.message;
+  return;
+}
+
+msg.textContent = wasEditing
+  ? 'Torneio atualizado com sucesso!'
+  : 'Torneio ' + nextNumber + ' cadastrado com sucesso!';
   };
 
 // Relógio e blinds funcionais no protótipo. A sincronização entre dispositivos
