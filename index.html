@@ -306,8 +306,7 @@
           </div>
           <h3 id="seasonFormTitle">Cadastrar Campeonato</h3>
           <div class="formrow">
-            <input type="text" id="seasonName" placeholder="Nome do campeonato (ex.: Campeonato 1)">
-            <input type="date" id="seasonStartDate">
+            <input type="text" id="seasonName" placeholder="Nome do campeonato">
           </div>
           <div class="formrow">
             <input type="number" id="seasonPlannedTournaments" min="1" max="100" value="10" placeholder="Torneios previstos">
@@ -1266,14 +1265,7 @@ const seasonsTableBody = document.getElementById('seasonsTableBody');
 function resetSeasonForm() {
   editingSeasonId = null;
 
-  const nextNumber = seasonsData.length
-    ? Math.max(...seasonsData.map(s => Number(s.season_number))) + 1
-    : 1;
-
-  document.getElementById('seasonName').value =
-    nextNumber + 'º Campeonato';
-
-  document.getElementById('seasonStartDate').value = '';
+  document.getElementById('seasonName').value = '';
   document.getElementById('seasonPlannedTournaments').value = 10;
 
   document.getElementById('seasonFormTitle').textContent =
@@ -1285,9 +1277,9 @@ function resetSeasonForm() {
   document.getElementById('cancelSeasonEditBtn').hidden = true;
 
   seasonFormMsg.textContent =
-    'Informe o nome, a data de início e a quantidade prevista de torneios.';
+    'Informe o nome e a quantidade prevista de torneios.';
 }
-
+  
 function renderSeasons() {
   if (!seasonsData.length) {
     seasonsTableBody.innerHTML =
@@ -1353,21 +1345,21 @@ async function loadSeasons() {
 
 document.getElementById('saveSeasonBtn').onclick = async () => {
   const name = document.getElementById('seasonName').value.trim();
-  const start_date = document.getElementById('seasonStartDate').value;
+
   const planned_tournaments = Number(
     document.getElementById('seasonPlannedTournaments').value
   );
 
-  if (!name || !start_date || !Number.isInteger(planned_tournaments) ||
+  if (!name || !Number.isInteger(planned_tournaments) ||
       planned_tournaments < 1 || planned_tournaments > 100) {
     seasonFormMsg.textContent =
-      'Preencha o nome, a data de início e uma quantidade entre 1 e 100 torneios.';
+      'Preencha o nome e uma quantidade entre 1 e 100 torneios.';
     return;
   }
 
   seasonFormMsg.textContent = 'Salvando campeonato...';
 
-  const values = { name, start_date, planned_tournaments };
+  const values = { name, planned_tournaments };
 
   let result;
 
@@ -1380,7 +1372,11 @@ document.getElementById('saveSeasonBtn').onclick = async () => {
   } else {
     result = await supabaseClient
       .from('seasons')
-      .insert({ ...values, status: 'planned', group_id: currentGroupId });
+      .insert({
+        ...values,
+        status: 'planned',
+        group_id: currentGroupId
+      });
   }
 
   if (result.error) {
@@ -1477,9 +1473,7 @@ seasonsTableBody.onclick = e => {
   editingSeasonId = season.id;
 
   document.getElementById('seasonName').value = season.name;
-  document.getElementById('seasonStartDate').value =
-    season.start_date || '';
-
+  
   document.getElementById('seasonPlannedTournaments').value =
     season.planned_tournaments;
 
@@ -2027,12 +2021,24 @@ async function deleteTournament(tournamentId) {
     return;
   }
 
+  const seasonDateError = await updateSeasonStartDate(
+    tournament.season_id
+  );
+
+  if (seasonDateError) {
+    alert(
+      'Torneio excluído, mas houve erro ao atualizar a data de início do campeonato: ' +
+      seasonDateError.message
+    );
+  }
+
   alert('Torneio excluído com sucesso!');
 
   await loadTournaments();
-  await loadRegistrationOptions(); 
+  await loadRegistrationOptions();
 } 
-document.getElementById('tournamentsTableBody').onclick = e => {
+
+  document.getElementById('tournamentsTableBody').onclick = e => {
   const button = e.target.closest('[data-tournament-edit]');
   const startButton = e.target.closest('[data-tournament-start]');
   const resetButton = e.target.closest('[data-tournament-reset]');
@@ -2103,6 +2109,7 @@ if (startButton) {
 
   document.getElementById('tournamentSeason').value =
     tournament.season_id;
+  document.getElementById('tournamentSeason').disabled = true;  
   document.getElementById('tournamentTitle').value =
     tournament.title || '';
 
@@ -2237,6 +2244,47 @@ document.getElementById('tournamentSeason').addEventListener(
     titleInput.value = 'Torneio ' + nextNumber;
   }
 );
+
+async function updateSeasonStartDate(seasonId) {
+  const { data, error } = await supabaseClient
+    .from('tournaments')
+    .select('scheduled_at')
+    .eq('season_id', seasonId)
+    .eq('group_id', currentGroupId)
+    .order('scheduled_at', { ascending: true })
+    .limit(1);
+
+  if (error) {
+    console.error('Erro ao consultar torneios:', error);
+    return error;
+  }
+
+  let startDate = null;
+
+  if (data && data.length > 0) {
+    const date = new Date(data[0].scheduled_at);
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    startDate = `${year}-${month}-${day}`;
+  }
+
+  const { error: updateError } = await supabaseClient
+    .from('seasons')
+    .update({ start_date: startDate })
+    .eq('id', seasonId)
+    .eq('group_id', currentGroupId);
+
+  if (updateError) {
+    console.error('Erro ao atualizar data de início:', updateError);
+    return updateError;
+  }
+
+  return null;
+}
+  
 document.getElementById('saveTournamentBtn').onclick =
   
   async () => {
@@ -2383,12 +2431,21 @@ document.getElementById('saveTournamentBtn').onclick =
       return;
     }
 
+    const seasonDateError = await updateSeasonStartDate(seasonId);
+    
+    if (seasonDateError) {
+      msg.textContent =
+        'Torneio salvo, mas houve erro ao atualizar a data de início do campeonato: ' +
+        seasonDateError.message;
+      return;
+    }
+
     msg.textContent = editingTournamentId
       ? 'Torneio atualizado com sucesso!'
       : 'Torneio ' + nextNumber + ' cadastrado com sucesso!';
 
     editingTournamentId = null;
-
+    document.getElementById('tournamentSeason').disabled = false;
     document.getElementById('saveTournamentBtn').textContent =
       'Cadastrar torneio';
 
