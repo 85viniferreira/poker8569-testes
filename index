@@ -1,0 +1,2947 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Poker 856</title>
+    <style>
+    :root{--bg:#0b0e0c;--panel:#151a17;--panel2:#1d251f;--line:#303b33;--gold:#d9b65f;--muted:#9aa69d;--green:#91bd9c;--white:#f4f5f1}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#29392d 0,transparent 43%),var(--bg);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{min-height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px max(22px,calc((100vw - 1240px)/2));position:sticky;top:0;background:#0c100eeb;backdrop-filter:blur(12px);z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;white-space:nowrap}.mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em}nav{display:flex;gap:5px;flex-wrap:wrap}.nav{border:0;background:transparent;color:var(--muted);padding:10px 11px;border-radius:8px;cursor:pointer;font-weight:650}.nav.active,.nav:hover{background:#262f28;color:var(--gold)}main{max-width:1240px;margin:32px auto;padding:0 22px 60px}.page{display:none}.page.active{display:block}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}h1{font-size:clamp(27px,4vw,38px);margin:7px 0 5px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 24px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 17px}.select,input{background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:9px;padding:11px 13px;font:inherit}.select{min-width:210px}.switch{display:flex;gap:5px;background:#111613;padding:5px;border:1px solid var(--line);border-radius:10px}.switch button,.btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:8px;cursor:pointer}.switch button.active,.btn.primary{background:#303a32;color:var(--gold);font-weight:700;border-color:#53634f}.btn{background:#202821;color:var(--white)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.season-grid{grid-template-columns:1fr 1.3fr}.card{background:linear-gradient(145deg,#191f1b,#121613);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.tag{font-size:11px;color:var(--green);border:1px solid #3c6048;border-radius:20px;padding:4px 9px;white-space:nowrap}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:650;font-size:11px;letter-spacing:.04em;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 7px;border-bottom:1px solid #29312b}tr:last-child td{border-bottom:0}.num{text-align:center;font-variant-numeric:tabular-nums}.rank{color:var(--gold);font-weight:800}.player{font-weight:700}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.pill{background:#202821;border:1px solid #354238;color:#cbd4cc;padding:7px 10px;border-radius:7px;font-size:12px}.tournaments{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tourney{background:#171e19;border:1px solid var(--line);border-radius:9px;padding:12px 10px;text-align:left;color:var(--white);cursor:pointer}.tourney strong{display:block;color:var(--gold);font-size:12px}.tourney span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tourney.active{border-color:var(--gold);background:#29271d}.result{display:none;margin-top:16px}.result.show{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#101512;border:1px solid var(--line);border-radius:10px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:20px;color:var(--gold)}.historic{display:none}.historic.show{display:block}.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.scroll{overflow-x:auto}.live-layout{display:grid;grid-template-columns:1.45fr .8fr;gap:16px}.live-main{text-align:center;padding:26px}.level{color:var(--gold);font-weight:800;letter-spacing:.12em}.blinds{font-size:clamp(27px,5vw,46px);font-weight:850;margin:5px}.clock{font-size:clamp(48px,8vw,78px);font-weight:850;line-height:1.1;margin:15px 0 4px;font-variant-numeric:tabular-nums}.live-next{color:var(--muted);font-size:13px}.live-data{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;text-align:left}.live-data .stat b{font-size:17px}.hands{display:grid;gap:7px}.hand{display:flex;align-items:center;gap:12px;background:#101512;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.cards{display:flex;min-width:105px}.playing-card{width:23px;height:32px;background:#f1f0e8;color:#161b17;border-radius:4px;border:1px solid #bbb;display:grid;place-items:center;font-size:12px;font-weight:800;margin-left:-5px}.playing-card:first-child{margin-left:0}.red{color:#c33}.handname{font-size:12px;font-weight:700}.section-gap{margin-top:16px}.listrows{display:grid;gap:8px}.listrow{display:flex;justify-content:space-between;gap:12px;padding:11px;background:#111713;border:1px solid var(--line);border-radius:8px}.notice{font-size:12px;color:var(--muted);margin-top:12px}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.formrow input{min-width:150px;flex:1}.rule-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{background:#111713;border:1px solid var(--line);border-radius:9px;padding:13px}.rule b{display:block;color:var(--gold);margin-bottom:4px}.tv-mode header{display:none}.tv-mode main{max-width:1500px;margin:12px auto}.tv-mode .live-layout{grid-template-columns:1.5fr .8fr}.tv-mode .live-main{padding:35px}.tv-mode .clock{font-size:100px}.admin-live-controls{margin:18px auto 0;max-width:560px;padding:14px;background:#101512;border:1px solid #756333;border-radius:10px;text-align:left}.admin-live-controls[hidden]{display:none}.control-title{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:800;margin-bottom:9px}.control-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.control-buttons .btn{flex:1;min-width:110px}.admin-live-controls .notice{margin-bottom:0}.login-state{color:var(--green);font-size:12px;margin-top:8px}.rank-total{color:var(--gold);font-weight:800}footer{border-top:1px solid var(--line);color:#748078;text-align:center;padding:18px;font-size:11px}
+    @media(max-width:850px){header{align-items:flex-start;flex-direction:column;padding:13px 18px;gap:12px}nav{width:100%;overflow:auto;flex-wrap:nowrap}.nav{white-space:nowrap}main{margin:24px auto;padding:0 14px 40px}.grid,.season-grid,.history-grid,.live-layout{grid-template-columns:1fr}.tournaments{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}.live-data{grid-template-columns:1fr 1fr}.rule-list{grid-template-columns:1fr}.switch{width:100%}.switch button{flex:1}.select{min-width:0;flex:1}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mark">♠</div>
+        <div>POKER 8569<small>CAMPEONATOS • TEMPORADAS • HISTÓRIA</small></div>
+      </div>
+      <select class="select" id="groupSelect" aria-label="Selecionar grupo">
+        <option value="">Carregando grupos...</option>
+      </select>
+      <nav>
+        <button class="nav" data-page="live">Ao Vivo</button>
+        <button class="nav active" data-page="championships">Campeonatos</button>
+        <button class="nav" data-page="players">Jogadores</button>
+        <button class="nav" data-page="rules">Regras</button>
+        <button class="nav" data-page="admin">Administração</button>
+      </nav>
+    </header>
+    <main>
+    <section class="page active" id="page-championships">
+      <div class="eyebrow">Temporadas e histórico</div>
+      <h1>Campeonatos</h1>
+      <p class="sub">Classificação da temporada, resultados de cada torneio e desempenho histórico.</p>
+
+<div class="toolbar"><select class="select" id="season"><option value="1">Campeonato 1</option><option value="2">Campeonato 2</option><option value="3">Campeonato 3</option></select><div class="switch"><button class="active" id="seasonBtn">Temporada</button><button id="allBtn">Todos os Campeonatos</button><button id="champBtn">Campeões</button></div></div>
+<div id="seasonView"><div class="card" style="margin-bottom:16px"><div class="cardhead"><div><h2 id="seasonTitle">Campeonato 1</h2><div class="muted">10 torneios · 5 etapas · descarte dos 2 piores somente a partir de 3 torneios</div></div><span class="tag">Temporada selecionada</span></div><div class="pills"><span class="pill">Campeão: Vinicius</span><span class="pill">Campeão de pódios: Rafael</span><span class="pill">Fundo acumulado: R$ 200,00</span></div></div>
+<div class="grid season-grid"><div class="card"><div class="cardhead"><h2>Ranking de pontos</h2><span class="tag">Até 2 descartes</span></div><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="seasonPoints"></tbody></table></div></div>
+<div class="card"><div class="cardhead"><h2>Ranking de pódios</h2><span class="tag">Temporada</span></div><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="seasonPodiums"></tbody></table></div></div>
+<div class="card section-gap"><div class="cardhead"><div><h2>Consultar torneio</h2><div class="muted">Selecione um dos 10 torneios deste campeonato.</div></div><span class="tag">10 torneios</span></div><div class="tournaments" id="tournaments"></div><div class="result" id="result"><div class="cardhead"><h2 id="resultTitle">Torneio 1</h2><span class="tag">Resultado demonstrativo</span></div><div class="stats"><div class="stat"><small>Entradas</small><b>R$ 120</b></div><div class="stat"><small>Rebuys</small><b>1</b></div><div class="stat"><small>Premiação</small><b>R$ 120</b></div></div><div class="scroll"><table><thead><tr><th>Colocação</th><th>Jogador</th><th>Pontos</th><th>Prêmio</th></tr></thead><tbody><tr><td class="rank">1º</td><td class="player">Vinicius</td><td>10</td><td>R$ 84,00</td></tr><tr><td>2º</td><td>Rafael</td><td>7</td><td>R$ 36,00</td></tr><tr><td>3º</td><td>Eduardo</td><td>5</td><td>—</td></tr><tr><td>4º</td><td>Marcos</td><td>3</td><td>—</td></tr><tr><td>5º</td><td>Lucas</td><td>2</td><td>—</td></tr><tr><td>6º</td><td>André</td><td>1</td><td>—</td></tr></tbody></table></div><p class="notice">Dados fictícios para demonstração. O resultado real também terá eliminações e informações financeiras.</p></div></div></div>
+<div class="historic" id="historicView"><div class="card"><div class="cardhead"><div><h2>Melhor de Todos os Tempos</h2><div class="muted">Todos os jogadores que já participaram. Soma apenas os pontos válidos de cada temporada, após os dois descartes.</div></div><span class="tag">Ranking histórico</span></div><div class="stats"><div class="stat"><small>Temporadas concluídas</small><b>3</b></div><div class="stat"><small>Torneios disputados</small><b>30</b></div><div class="stat"><small>Jogadores participantes</small><b>8</b></div></div><div class="grid season-grid"><div class="card"><h2>Ranking de pontos histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="allPoints"></tbody></table></div></div><div class="card"><h2>Ranking de pódios histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="allPodiums"></tbody></table></div></div></div></div></div>
+<div class="historic" id="championsView"><div class="card"><div class="cardhead"><div><h2>Campeões de cada temporada</h2><div class="muted">Histórico dos vencedores dos dois rankings de cada campeonato.</div></div><span class="tag">Hall dos campeões</span></div><table><thead><tr><th>Temporada</th><th>Campeão — pontos</th><th>Campeão — pódios</th></tr></thead><tbody><tr><td>Campeonato 1</td><td>Vinicius</td><td>Rafael</td></tr><tr><td>Campeonato 2</td><td>Rafael</td><td>Eduardo</td></tr><tr><td>Campeonato 3</td><td>Eduardo</td><td>Vinicius</td></tr></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-live">
+  <div class="eyebrow">Painel da partida</div>
+  <div class="cardhead">
+    <div>
+      <h1>Ao Vivo</h1>
+      <p class="sub" id="liveTournamentName">Nenhum torneio em andamento.</p>
+    </div>
+    <button class="btn" id="tvBtn">⛶ Modo TV</button>
+  </div>
+  <div class="live-layout">
+    <div class="card live-main">
+      <div class="level" id="liveLevel">AGUARDANDO TORNEIO</div>
+      <div class="muted">BLINDS</div>
+      <div class="blinds" id="liveBlinds">— / —</div>
+      <div class="clock" id="clock">00:00</div>
+      <div class="muted">TEMPO RESTANTE</div>
+      <div class="live-next" id="liveNext">Aguardando início do torneio.</div>
+      <div class="admin-live-controls" id="adminLiveControls" hidden>
+        <div class="control-title">CONTROLES DO ORGANIZADOR</div>
+        <div class="control-buttons">
+          <button class="btn primary" id="startClock">▶ Iniciar</button>
+          <button class="btn" id="pauseClock">Ⅱ Pausar</button>
+          <button class="btn" id="resetClock">↺ Reiniciar</button>
+        </div>
+        <div class="control-buttons">
+          <button class="btn" id="prevLevel">− Voltar nível</button>
+          <button class="btn" id="nextLevel">+ Avançar nível</button>
+        </div>
+        <p class="notice">Controles disponíveis para o administrador.</p>
+      </div>
+      <div class="live-data">
+        <div class="stat">
+          <small>Jogadores</small>
+          <b id="livePlayers">—</b>
+        </div>
+        <div class="stat">
+          <small>Fichas em jogo</small>
+          <b id="liveChips">—</b>
+        </div>
+        <div class="stat">
+          <small>Entradas</small>
+          <b id="liveEntries">—</b>
+        </div>
+        <div class="stat">
+          <small>Rebuys</small>
+          <b id="liveRebuys">—</b>
+        </div>
+        <div class="stat">
+          <small>Fundo campeonato</small>
+          <b id="liveFund">—</b>
+        </div>
+        <div class="stat">
+          <small>Total em disputa</small>
+          <b id="livePrize">—</b>
+        </div>
+      </div>
+      <div class="card section-gap" style="text-align:left">
+        <h3>Premiação do torneio</h3>
+        <div id="livePrizes">
+          <p class="muted">Aguardando torneio.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="card">
+      <div class="cardhead">
+        <h2>Mãos do Poker</h2>
+        <span class="tag">Maior → menor</span>
+      </div>
+      <div class="hands" id="hands"></div>
+    </aside>
+  </div>
+  <p class="notice" id="liveStatusMessage">O painel está aguardando o início de um torneio.</p>
+</section>
+<section class="page" id="page-players">
+  <div class="eyebrow">Histórico e desempenho</div>
+  <h1>Jogadores</h1>
+  <p class="sub">Consulte o histórico dos participantes e os confrontos entre jogadores.</p>
+  <div class="toolbar">
+    <button class="btn primary player-subtab active" data-player-tab="history">
+      Histórico dos participantes
+    </button>
+    <button class="btn player-subtab" data-player-tab="duels">
+      Confrontos 1x1
+    </button>
+  </div>
+  <div class="player-subpanel" id="player-history">
+    <div class="card section-gap">
+      <h2>Histórico dos participantes</h2>
+      <div class="toolbar">
+        <select class="select" id="playerSelect">
+          <option value="">Selecione um jogador</option>
+        </select>
+      </div>
+      <h3 id="playerName">Nenhum jogador selecionado</h3>
+      <div id="playerProfile" class="muted">Selecione um participante para consultar seu perfil e histórico.</div>
+    </div>
+  </div>
+  <div class="player-subpanel" id="player-duels" hidden>
+    <div class="eyebrow">Histórico de eliminações</div>
+    <h2>Confrontos 1x1</h2>
+    <p class="sub">Compare dois jogadores e veja quem eliminou quem e em qual colocação o eliminado terminou.</p>
+    <div class="toolbar">
+      <select class="select">
+        <option>Vinicius</option>
+        <option>Rafael</option>
+        <option>Eduardo</option>
+      </select>
+      <span class="muted">contra</span>
+      <select class="select">
+        <option>Rafael</option>
+        <option>Vinicius</option>
+        <option>Marcos</option>
+      </select>
+      <button class="btn primary">Consultar confronto</button>
+    </div>
+    <div class="card">
+      <h2>Histórico do confronto</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Campeonato</th>
+            <th>Torneio</th>
+            <th>Eliminou</th>
+            <th>Foi eliminado</th>
+            <th>Colocação final</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Campeonato 1</td>
+            <td>Torneio 2</td>
+            <td>Vinicius</td>
+            <td>Rafael</td>
+            <td>3º</td>
+          </tr>
+          <tr>
+            <td>Campeonato 2</td>
+            <td>Torneio 4</td>
+            <td>Rafael</td>
+            <td>Vinicius</td>
+            <td>2º</td>
+          </tr>
+          <tr>
+            <td>Campeonato 3</td>
+            <td>Torneio 1</td>
+            <td>Vinicius</td>
+            <td>Rafael</td>
+            <td>5º</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="notice">Também será possível filtrar por temporada ou consultar o histórico total.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-rules"><div class="eyebrow">Regulamento</div><h1>Regras</h1><p class="sub">Regras gerais dos campeonatos e torneios.</p><div class="rule-list"><div class="rule"><b>Formato</b>10 torneios por campeonato, distribuídos em 5 etapas, com dois torneios por noite.</div><div class="rule"><b>Buy-in e fichas</b>Entrada de R$ 20 por jogador e stack inicial de 10.000 fichas.</div><div class="rule"><b>Pontualidade</b>Bônus de 1.000 fichas para quem estiver presente no horário definido para início.</div><div class="rule"><b>Entrada tardia</b>Permitida até o fim do nível 4.</div><div class="rule"><b>Rebuy</b>Permitido no Torneio 1 até o fim do nível 4. Torneio 2 sem rebuy.</div><div class="rule"><b>Premiação</b>70% para o primeiro e 30% para o segundo. R$ 20 fixos por torneio vão para o fundo do campeonato.</div><div class="rule"><b>Pontuação</b>1º: 10 pontos; 2º: 7; 3º: 5; 4º: 3; 5º: 2; 6º em diante: 1; ausência: 0.</div><div class="rule"><b>Ranking da temporada</b>Descartam-se os dois piores resultados dos 10 torneios. Desempates seguem o regulamento completo.</div><div class="rule"><b>Heads-up</b>Com 70% ou mais das fichas, vitória imediata. Abaixo disso, acordo ou disputa de mais 10 blinds; persistindo, vence quem tiver mais fichas.</div><div class="rule"><b>Fundo final</b>50% para campeão do ranking de pontos e 50% para campeão do ranking de pódios.</div></div></section>
+
+<section class="page" id="page-admin">
+  <div class="eyebrow">Acesso restrito ao organizador</div>
+  <h1>Administração</h1>
+  <p class="sub">Gerenciamento do Poker 8569.</p>
+  <div class="card section-gap">
+    <h2>Acesso administrativo</h2>
+    <div class="formrow">
+      <input type="email" id="adminEmail" placeholder="E-mail de administrador" autocomplete="username">
+      <input type="password" id="adminPassword" placeholder="Senha de administrador" autocomplete="current-password">
+      <button class="btn primary" id="loginBtn">Entrar</button>
+      <button class="btn" id="logoutBtn" hidden>Sair</button>
+    </div>
+    <p class="notice" id="loginMsg">Entre com sua conta administrativa.</p>
+    <div class="login-state" id="loginState"></div>
+  </div>
+  <div id="adminWorkspace" hidden>
+    <div class="card section-gap">
+      <h2>Gerenciamento</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="groups">Grupos</button>
+        <button class="admin-tab" data-admin-tab="administrators">Administradores</button>
+        <button class="admin-tab" data-admin-tab="championships">Campeonatos</button>
+        <button class="admin-tab" data-admin-tab="tournaments">Torneios</button>
+        <button class="admin-tab" data-admin-tab="players">Jogadores</button>
+        <button class="admin-tab" data-admin-tab="finance">Financeiro</button>
+      </div>
+    </div>
+    <div class="admin-content">     
+      <div class="admin-panel active" id="admin-groups">
+        <div class="card section-gap" id="groupAdminPanel" hidden>
+          <h2>Gerenciar Grupos</h2>
+          <div class="formrow">
+            <input type="text" id="groupName" placeholder="Nome do novo grupo" maxlength="60">
+            <button class="btn primary" id="saveGroupBtn">Cadastrar Grupo</button>
+            <button class="btn" id="cancelGroupEditBtn" hidden>Cancelar Edição</button>
+          </div>
+          <p class="notice" id="groupFormMsg">Cadastre e gerencie os grupos do Poker 8569.</p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grupo</th>
+                  <th>Identificador</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="groupsTableBody">
+                <tr>
+                  <td colspan="3" class="muted">Carregando grupos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div> 
+      </div>
+      <div class="admin-panel" id="admin-administrators" hidden>
+        <div class="card section-gap" id="adminAccountsPanel" hidden>
+          <h2>Gerenciar administradores</h2>
+          <h3>Cadastrar administrador</h3>
+          <div class="formrow">
+            <input type="email" id="newAdminEmail" placeholder="E-mail do administrador">      
+            <input type="password" id="newAdminPassword" placeholder="Senha inicial (mínimo 8 caracteres)">
+            <button class="btn primary" id="createAdminBtn">Criar administrador</button>
+          </div>
+          <p class="notice" id="adminAccountsMsg">Cadastre e gerencie as contas dos administradores dos grupos.</p>
+          <h3>Administradores cadastrados</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>E-mail</th>
+                  <th>Grupos vinculados</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adminAccountsTableBody">
+                <tr>
+                  <td colspan="3" class="muted">Carregando administradores...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Vincular administrador a grupo</h3>
+          <div class="formrow">
+            <select id="adminAccountSelect">
+              <option value="">Selecione um administrador</option>
+            </select>
+            <select id="adminGroupSelect">
+              <option value="">Selecione um grupo</option>
+            </select>
+            <button class="btn primary" id="linkAdminGroupBtn">Vincular</button>
+            <button class="btn" id="unlinkAdminGroupBtn">Desvincular</button>
+          </div>
+        </div>
+      </div>
+      <div class="admin-panel" id="admin-championships" hidden>
+        <div class="card section-gap" id="seasonAdminPanel" hidden>
+          <div class="cardhead">
+            <div>
+              <h2>Gerenciar campeonatos</h2>
+              <div class="muted">Cadastro e administração das temporadas.</div>
+            </div>
+            <span class="tag">Administração</span>
+          </div>
+          <h3 id="seasonFormTitle">Cadastrar Campeonato</h3>
+          <div class="formrow">
+            <input type="text" id="seasonName" placeholder="Nome do campeonato (ex.: Campeonato 1)">
+            <input type="date" id="seasonStartDate">
+          </div>
+          <div class="formrow">
+            <input type="number" id="seasonPlannedTournaments" min="1" max="100" value="10" placeholder="Torneios previstos">
+            <button class="btn primary" id="saveSeasonBtn">Cadastrar Campeonato</button>
+            <button class="btn" id="cancelSeasonEditBtn" hidden>Cancelar Edição</button>
+          </div>
+          <p class="notice" id="seasonFormMsg">Informe o nome, a data de início e a quantidade prevista de torneios.</p>
+          <div class="divider"></div>       
+          <h3>Campeonatos cadastrados</h3>     
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nº</th>
+                  <th>Campeonato</th>
+                  <th>Início</th>
+                  <th>Torneios previstos</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="seasonsTableBody">
+                <tr>
+                  <td colspan="6" class="muted">Carregando campeonatos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>     
+      </div>
+      <div class="admin-panel" id="admin-tournaments" hidden>
+        <div class="card section-gap" id="tournamentAdminPanel" hidden>
+          <div class="cardhead">
+            <div>
+              <h2>Gerenciar torneios</h2>
+              <div class="muted">Cadastre os torneios de cada campeonato.</div>
+            </div>
+            <span class="tag">Administração</span>
+          </div>
+          <h3>Cadastrar torneio</h3>
+          <div class="formrow">
+            <select id="tournamentSeason">
+              <option value="">Selecione o campeonato</option>
+            </select>
+            <input type="datetime-local" id="tournamentDate">
+          </div>
+          <div class="formrow">
+            <input type="text" id="tournamentTitle" placeholder="Nome do torneio">
+          </div>
+          <div class="formrow">
+            <input type="text" id="tournamentBuyIn" inputmode="decimal" placeholder="Valor da entrada (R$)">
+            <input type="text" id="tournamentRebuy" inputmode="decimal" placeholder="Valor do rebuy (R$)" disabled>
+            <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
+               <input type="checkbox" id="tournamentHasRebuy" style="width:auto;margin:0">Rebuy
+            </label>
+          </div>  
+          <div class="formrow">
+            <input type="number" id="tournamentInitialStack" min="1" step="1" placeholder="Stack inicial (fichas)">
+          </div>
+          <div class="formrow">
+            <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
+              <input type="checkbox" id="tournamentHasPunctualityBonus" style="width:auto;margin:0">Bônus de pontualidade
+            </label>
+            <input type="number" id="tournamentPunctualityBonus" min="1" step="1" placeholder="Bônus em fichas" disabled>
+          </div>
+          <button class="btn primary" id="saveTournamentBtn">Cadastrar torneio</button>
+          <p class="notice" id="tournamentFormMsg">Selecione o campeonato e informe a data e o horário.</p>
+          <div class="divider"></div>
+          <h3>Torneios cadastrados</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nº</th>
+                  <th>Nome</th>
+                  <th>Data e horário</th>
+                  <th>Campeonato</th>
+                  <th>Buy-in</th>
+                  <th>Rebuy</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tournamentsTableBody">
+                <tr>
+                  <td colspan="8" class="muted">Carregando torneios...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Inscrição de jogadores</h3>
+          <div class="formrow">
+            <select id="registrationTournament">
+              <option value="">Selecione o torneio</option>
+            </select>
+            <select id="registrationPlayer">
+              <option value="">Selecione o jogador</option>
+            </select>
+            <button class="btn primary" id="registerPlayerBtn">Inscrever jogador</button>
+          </div>
+          <p class="notice" id="registrationMsg">Selecione um torneio para gerenciar os participantes.</p>
+          <h3>Jogadores inscritos</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jogador</th>
+                  <th>Apelido</th>
+                  <th>Inscrição</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tournamentPlayersTableBody">
+                <tr>
+                  <td colspan="4" class="muted">
+                    Selecione um torneio.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="admin-panel" id="admin-players" hidden>
+        <div class="card section-gap" id="playerAdminPanel" hidden>
+          <h2>Cadastrar jogador</h2>
+          <div class="formrow">
+            <input type="text" id="playerFirstName" placeholder="Nome" maxlength="60">
+            <input type="text" id="playerSurname" placeholder="Sobrenome" maxlength="80">
+          </div>  
+          <div class="formrow">
+            <input type="text" id="playerNickname" placeholder="Apelido (identificação nos torneios)" maxlength="40">
+          </div>   
+          <div class="formrow">
+            <button class="btn primary" id="savePlayerBtn">Cadastrar jogador</button>
+            <button class="btn" id="cancelEditBtn" hidden>Cancelar edição</button>
+          </div>   
+          <p class="notice" id="playerFormMsg">Preencha os dados para cadastrar um jogador.</p>
+        </div>   
+        <div class="grid season-grid">
+          <div class="card">
+            <div class="cardhead">
+              <h2>Jogadores cadastrados</h2>
+              <span class="tag">Lista geral</span>
+            </div>      
+            <input type="text" id="playerSearch" placeholder="Buscar jogador..." style="width:100%;margin-bottom:14px">   
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Jogador</th>
+                    <th>Apelido</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="playersTableBody">
+                  <tr><td colspan="5" class="muted">Carregando jogadores...</td></tr>
+                </tbody>
+              </table>
+            </div>      
+            <p class="notice" id="playersListMsg"></p>
+          </div>
+        </div>
+      </div>
+      <div class="admin-panel" id="admin-finance" hidden>
+        <div class="eyebrow">Entradas e premiações</div>
+        <h2>Financeiro</h2>
+        <p class="sub">Consulta dos valores arrecadados, premiações e fundo acumulado.</p>    
+        <div class="toolbar">
+          <select class="select">
+            <option>Todos os campeonatos</option>
+            <option>Campeonato 1</option>
+            <option>Campeonato 2</option>
+          </select>
+          <select class="select">
+            <option>Todos os torneios</option>
+            <option>Torneio 1</option>
+            <option>Torneio 2</option>
+          </select>
+        </div>   
+        <div class="stats">
+          <div class="stat">
+            <small>Entradas arrecadadas</small>
+            <b>R$ 1.200</b>
+          </div>
+          <div class="stat">
+            <small>Rebuys</small>
+            <b>R$ 160</b>
+          </div>
+          <div class="stat">
+            <small>Fundo acumulado</small>
+            <b>R$ 200</b>
+          </div>
+        </div>     
+        <div class="card">
+          <h3>Movimentação por torneio</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Campeonato</th>
+                <th>Torneio</th>
+                <th>Entradas</th>
+                <th>Rebuys</th>
+                <th>Fundo</th>
+                <th>Premiação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>1</td>
+                <td>R$ 120</td>
+                <td>R$ 20</td>
+                <td>R$ 20</td>
+                <td>R$ 120</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>R$ 120</td>
+                <td>R$ 0</td>
+                <td>R$ 20</td>
+                <td>R$ 100</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>3</td>
+                <td>R$ 120</td>
+                <td>R$ 20</td>
+                <td>R$ 20</td>
+                <td>R$ 120</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>      
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>POKER 8569 · Protótipo visual navegável · Dados fictícios para demonstração</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<script>
+const SUPABASE_URL = 'https://xfyhdpmmwlqhkvtgtstp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DqXqfftw8yMfO-5UfalpTA_fsHSakUX';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const ADMIN_FUNCTION_URL =
+  'https://xfyhdpmmwlqhkvtgtstp.supabase.co/functions/v1/rapid-function';
+const names=['Vinicius','Rafael','Eduardo','Marcos','Lucas','André','Pedro','Bruno'];
+const sample=[['Vinicius',2,3,2,1,1,1,68],['Rafael',3,2,1,1,1,1,61],['Eduardo',2,1,2,2,1,1,54],['Marcos',1,2,1,2,2,1,43],['Lucas',1,1,2,1,2,2,38],['André',1,1,0,2,2,3,31],['Pedro',0,1,1,1,2,4,24],['Bruno',0,0,1,1,1,6,12]];
+function fillRows(id,rows,showPoints=true){document.getElementById(id).innerHTML=rows.map((r,i)=>`<tr><td class="${i===0?'rank':''}">${i+1}º</td><td class="player">${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v}</td>`).join('')}</tr>`).join('')}
+fillRows('seasonPoints',sample);
+fillRows('seasonPodiums',[...sample].sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]).map(r=>[...r.slice(0,4),r[1]+r[2]+r[3]]),false);
+const histPoints=sample.map((r,i)=>[r[0],[6,5,4,3,2,1,1,0][i],[5,4,4,3,2,1,1,0][i],[4,4,3,2,2,1,0,0][i],[3,3,2,2,1,1,0,0][i],[2,2,2,1,1,0,0,0][i],[18,16,14,12,10,8,6,4][i],[286,254,220,188,164,139,102,76][i]]);
+fillRows('allPoints',histPoints);
+fillRows('allPodiums',[...sample].map((r,i)=>{const a=[12,9,7,5,4,3,2,1][i],b=[8,10,5,6,4,3,3,2][i],c=[5,6,8,4,4,4,3,2][i];return [r[0],a,b,c,a+b+c]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]),false);
+const tourneys=document.getElementById('tournaments');for(let n=1;n<=10;n++){let b=document.createElement('button');b.className='tourney';b.innerHTML=`<strong>TORNEIO ${n}</strong>`;b.onclick=()=>{document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('result').classList.add('show');document.getElementById('resultTitle').textContent=`Campeonato ${document.getElementById('season').value} — Torneio ${n}`};tourneys.appendChild(b)}
+const seasonView=document.getElementById('seasonView'),historic=document.getElementById('historicView'),champions=document.getElementById('championsView');function mode(m){seasonView.style.display=m==='season'?'block':'none';historic.classList.toggle('show',m==='all');champions.classList.toggle('show',m==='champ');['seasonBtn','allBtn','champBtn'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',['season','all','champ'][i]===m));document.getElementById('season').style.display=m==='season'?'block':'none'}document.getElementById('seasonBtn').onclick=()=>mode('season');document.getElementById('allBtn').onclick=()=>mode('all');document.getElementById('champBtn').onclick=()=>mode('champ');document.getElementById('season').onchange=e=>{document.getElementById('seasonTitle').textContent='Campeonato '+e.target.value;document.getElementById('result').classList.remove('show');document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'))};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+
+  b.classList.add('active');
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.getElementById('page-'+b.dataset.page).classList.add('active');
+
+  document.body.classList.remove('tv-mode');
+
+  window.scrollTo(0,0);
+
+  if (b.dataset.page === 'live') {
+    loadLiveTournament();
+  }
+});
+
+async function loadLiveTournament() {
+  const nameEl = document.getElementById('liveTournamentName');
+  const levelEl = document.getElementById('liveLevel');
+  const blindsEl = document.getElementById('liveBlinds');
+  const nextEl = document.getElementById('liveNext');
+  const statusEl = document.getElementById('liveStatusMessage');
+  nameEl.textContent = 'Nenhum torneio em andamento.';
+  levelEl.textContent = 'AGUARDANDO TORNEIO';
+  blindsEl.textContent = '— / —';
+  document.getElementById('clock').textContent = '00:00';
+  nextEl.textContent = 'Aguardando início do torneio.';
+
+  document.getElementById('livePlayers').textContent = '—';
+  document.getElementById('liveChips').textContent = '—';
+  document.getElementById('liveEntries').textContent = '—';
+  document.getElementById('liveRebuys').textContent = '—';
+  document.getElementById('liveFund').textContent = '—';
+  document.getElementById('livePrize').textContent = '—';
+  document.getElementById('livePrizes').textContent = 'Aguardando torneio.';
+
+  statusEl.textContent = 'O painel está aguardando o início de um torneio.';
+
+  const { data: tournament, error } = await supabaseClient
+    .from('tournaments')
+    .select('id, number, title, buy_in, rebuy_value, has_rebuy')
+    .eq('group_id', currentGroupId)
+    .eq('status', 'live')
+    .maybeSingle();
+
+  if (error) {
+    statusEl.textContent = 'Erro ao carregar torneio: ' + error.message;
+    console.error(error);
+    return;
+  }
+
+  if (!tournament) {
+    nameEl.textContent = 'Nenhum torneio em andamento.';
+    levelEl.textContent = 'AGUARDANDO TORNEIO';
+    blindsEl.textContent = '— / —';
+    document.getElementById('clock').textContent = '00:00';
+    nextEl.textContent = 'Aguardando início do torneio.';
+
+    document.getElementById('livePlayers').textContent = '—';
+    document.getElementById('liveChips').textContent = '—';
+    document.getElementById('liveEntries').textContent = '—';
+    document.getElementById('liveRebuys').textContent = '—';
+    document.getElementById('liveFund').textContent = '—';
+    document.getElementById('livePrize').textContent = '—';
+
+    document.getElementById('livePrizes').textContent =
+      'Aguardando torneio.';
+
+    statusEl.textContent =
+      'O painel está aguardando o início de um torneio.';
+    return;
+  }
+
+  nameEl.textContent =
+    'Campeonato em andamento · ' + tournament.title;
+
+  const { data: levels, error: levelsError } =
+    await supabaseClient
+      .from('blind_levels')
+      .select('level_number, small_blind, big_blind, duration_seconds, is_break')
+      .eq('tournament_id', tournament.id)
+      .order('level_number', { ascending: true });
+
+  if (levelsError) {
+    statusEl.textContent = 'Erro ao carregar blinds: ' + levelsError.message;
+    console.error(levelsError);
+    return;
+  }
+
+ 
+  const { data: clockData, error: clockError } = await supabaseClient
+    .from('live_clock')
+    .select('current_level, remaining_seconds, is_running')
+    .eq('tournament_id', tournament.id)
+    .maybeSingle();
+
+  if (clockError) {
+    statusEl.textContent =
+      'Erro ao carregar relógio: ' + clockError.message;
+    console.error(clockError);
+    return;
+  }
+
+  if (!clockData) {
+    statusEl.textContent =
+      'Relógio ainda não foi inicializado para este torneio.';
+    return;
+  }
+
+  if (levels && levels.length > 0) {
+    const current = levels.find(
+      level => level.level_number === clockData.current_level
+    );
+
+    const next = levels.find(
+      level => level.level_number > clockData.current_level
+    );
+
+    if (current) {
+      levelEl.textContent = current.is_break
+        ? 'INTERVALO'
+        : 'NÍVEL ATUAL · NÍVEL ' + current.level_number;
+
+      blindsEl.textContent = current.is_break
+        ? 'INTERVALO'
+        : Number(current.small_blind).toLocaleString('pt-BR') +
+          ' / ' +
+          Number(current.big_blind).toLocaleString('pt-BR');
+
+      const seconds = Number(clockData.remaining_seconds || 0);
+
+      document.getElementById('clock').textContent =
+        String(Math.floor(seconds / 60)).padStart(2, '0') +
+        ':' +
+        String(seconds % 60).padStart(2, '0');
+
+      nextEl.textContent = next
+        ? next.is_break
+          ? 'Próximo · Intervalo'
+          : 'Próximo nível · ' +
+            Number(next.small_blind).toLocaleString('pt-BR') +
+            ' / ' +
+            Number(next.big_blind).toLocaleString('pt-BR') +
+            ' · Nível ' + next.level_number
+        : 'Último nível cadastrado.';
+    } else {
+      levelEl.textContent = 'NÍVEL NÃO ENCONTRADO';
+      blindsEl.textContent = '— / —';
+      nextEl.textContent = 'Verifique os níveis cadastrados.';
+    }
+  } else {
+    levelEl.textContent = 'BLINDS NÃO CADASTRADOS';
+    blindsEl.textContent = '— / —';
+    nextEl.textContent = 'Nenhum nível encontrado.';
+  }
+
+
+  const { count, error: playersError } = await supabaseClient
+    .from('tournament_players')
+    .select('id', { count: 'exact', head: true })
+    .eq('tournament_id', tournament.id);
+
+  if (playersError) {
+    console.error(playersError);
+  }
+
+  const playerCount = count || 0;
+  const buyIn = Number(tournament.buy_in || 0);
+
+  document.getElementById('livePlayers').textContent = playerCount;
+  document.getElementById('liveEntries').textContent =
+    (playerCount * buyIn).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
+
+  document.getElementById('liveChips').textContent = '—';
+  document.getElementById('liveRebuys').textContent = '—';
+  document.getElementById('liveFund').textContent = '—';
+  document.getElementById('livePrize').textContent = '—';
+
+  document.getElementById('livePrizes').textContent =
+    'Premiação será calculada na próxima etapa.';
+
+  statusEl.textContent =
+    'Dados do Torneio ' + tournament.number + ' carregados.';
+}
+  
+const handData=[[['A','♠'],['K','♠'],['Q','♠'],['J','♠'],['10','♠'],'Royal Flush'],[['9','♥'],['8','♥'],['7','♥'],['6','♥'],['5','♥'],'Straight Flush'],[['K','♠'],['K','♥'],['K','♦'],['K','♣'],['4','♠'],'Quadra'],[['Q','♠'],['Q','♥'],['Q','♦'],['8','♣'],['8','♦'],'Full House'],[['A','♦'],['J','♦'],['8','♦'],['5','♦'],['2','♦'],'Flush'],[['9','♠'],['8','♥'],['7','♦'],['6','♣'],['5','♠'],'Sequência'],[['7','♠'],['7','♥'],['7','♦'],['K','♣'],['2','♥'],'Trinca'],[['J','♠'],['J','♦'],['4','♣'],['4','♥'],['A','♠'],'Dois pares'],[['10','♠'],['10','♦'],['K','♥'],['7','♣'],['3','♠'],'Um par'],[['A','♠'],['J','♥'],['8','♦'],['5','♣'],['2','♠'],'Carta alta']];document.getElementById('hands').innerHTML=handData.map(h=>`<div class="hand"><div class="cards">${h.slice(0,5).map(c=>`<span class="playing-card ${['♥','♦'].includes(c[1])?'red':''}">${c[0]}${c[1]}</span>`).join('')}</div><span class="handname">${h[5]}</span></div>`).join('');
+document.getElementById('tvBtn').onclick=()=>{document.body.classList.toggle('tv-mode');document.getElementById('tvBtn').textContent=document.body.classList.contains('tv-mode')?'Sair do modo TV':'⛶ Modo TV'};document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('tv-mode');document.getElementById('tvBtn').textContent='⛶ Modo TV'}});
+// CADASTRO E CONSULTA DE JOGADORES
+let playersData = [];
+let editingPlayerId = null;
+let currentGroupId = null;
+let currentGroupSlug = null;
+async function loadGroups() {
+  const groupSelect = document.getElementById('groupSelect');
+
+  const { data, error } = await supabaseClient
+    .from('poker_groups')
+    .select('id, name, slug')
+    .order('name');
+
+  if (error) {
+    alert('Erro ao carregar grupos: ' + error.message);
+    return;
+  }
+
+  groupSelect.innerHTML = '';
+
+  data.forEach(group => {
+    const option = document.createElement('option');
+    option.value = group.id;
+    option.textContent = group.name;
+    option.dataset.slug = group.slug;
+    groupSelect.appendChild(option);
+  });
+
+  if (data.length > 0) {
+    currentGroupId = data[0].id;
+    currentGroupSlug = data[0].slug;
+  }
+
+groupSelect.addEventListener('change', async () => {
+  const selected = groupSelect.options[groupSelect.selectedIndex];
+
+  currentGroupId = selected.value;
+  currentGroupSlug = selected.dataset.slug;
+
+  // Verifica novamente a permissão do administrador
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
+
+  if (session) {
+    const access = await checkAdminAccess(session.user.id);
+
+    setAdmin(access.authorized, access.global);
+
+    if (!access.authorized) {
+      document.getElementById('loginState').textContent =
+        'Você não tem permissão administrativa para este grupo.';
+    }
+  }
+
+  loadPlayers();
+  loadSeasons();
+  loadTournamentAdminData();
+});
+}  
+
+const playerFormMsg = document.getElementById('playerFormMsg');
+const playersTableBody = document.getElementById('playersTableBody');
+
+function escapePlayer(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[c]);
+}
+  async function loadAdminAccountsTable() {
+  const tbody = document.getElementById('adminAccountsTableBody');
+  const msg = document.getElementById('adminAccountsMsg');
+
+  tbody.innerHTML = `
+    <tr>
+      <td colspan="3" class="muted">Carregando administradores...</td>
+    </tr>
+  `;
+
+  try {
+    const result = await callAdminFunction({
+      action: 'list'
+    });
+
+    const administrators = result.administrators || [];
+        const adminSelect = document.getElementById('adminAccountSelect');
+
+    adminSelect.innerHTML = `
+      <option value="">Selecione um administrador</option>
+      ${administrators.map(admin => `
+        <option value="${admin.user_id}">
+          ${escapePlayer(admin.email || '')}
+        </option>
+      `).join('')}
+    `;
+        const groupSelect = document.getElementById('adminGroupSelect');
+
+    const { data: allGroups, error: groupsError } = await supabaseClient
+      .from('poker_groups')
+      .select('id, name')
+      .order('name');
+
+    if (groupsError) {
+      throw groupsError;
+    }
+
+    groupSelect.innerHTML = `
+      <option value="">Selecione um grupo</option>
+      ${(allGroups || []).map(group => `
+        <option value="${group.id}">
+          ${escapePlayer(group.name)}
+        </option>
+      `).join('')}
+    `;
+
+    if (administrators.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="3" class="muted">
+            Nenhum administrador cadastrado.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const groupIds = [
+      ...new Set(
+        administrators.flatMap(admin => admin.group_ids || [])
+      )
+    ];
+
+    let groups = [];
+
+    if (groupIds.length > 0) {
+      const { data, error } = await supabaseClient
+        .from('poker_groups')
+        .select('id, name')
+        .in('id', groupIds);
+
+      if (error) {
+        throw error;
+      }
+
+      groups = data || [];
+    }
+
+    const groupNames = {};
+
+    groups.forEach(group => {
+      groupNames[group.id] = group.name;
+    });
+
+    tbody.innerHTML = administrators.map(admin => {
+      const names = (admin.group_ids || [])
+        .map(id => groupNames[id])
+        .filter(Boolean);
+
+      return `
+        <tr>
+          <td>${escapePlayer(admin.email || '')}</td>
+          <td>${names.length
+            ? names.map(name => escapePlayer(name)).join(', ')
+            : 'Nenhum grupo vinculado'
+          }</td>
+          <td>Gerenciamento em preparação</td>
+        </tr>
+      `;
+    }).join('');
+
+    msg.textContent = 'Administradores carregados com sucesso.';
+
+  } catch (error) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3" class="muted">
+          Erro ao carregar administradores.
+        </td>
+      </tr>
+    `;
+
+    msg.textContent = error.message;
+  }
+}
+document.getElementById('createAdminBtn').addEventListener('click', async () => {
+  const emailInput = document.getElementById('newAdminEmail');
+  const passwordInput = document.getElementById('newAdminPassword');
+  const msg = document.getElementById('adminAccountsMsg');
+  const button = document.getElementById('createAdminBtn');
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    msg.textContent = 'Informe o e-mail e a senha inicial.';
+    return;
+  }
+
+  if (password.length < 8) {
+    msg.textContent = 'A senha deve ter pelo menos 8 caracteres.';
+    return;
+  }
+
+  button.disabled = true;
+  msg.textContent = 'Criando administrador...';
+
+  try {
+    const result = await callAdminFunction({
+      action: 'create',
+      email,
+      password
+    });
+
+    emailInput.value = '';
+    passwordInput.value = '';
+
+    msg.textContent =
+      `Administrador ${result.email} criado com sucesso!`;
+
+    await loadAdminAccountsTable();
+
+  } catch (error) {
+    msg.textContent = error.message;
+
+   } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById('linkAdminGroupBtn').addEventListener('click', async () => {
+  const adminId = document.getElementById('adminAccountSelect').value;
+  const groupId = document.getElementById('adminGroupSelect').value;
+  const msg = document.getElementById('adminAccountsMsg');
+  const button = document.getElementById('linkAdminGroupBtn');
+
+  if (!adminId || !groupId) {
+    msg.textContent = 'Selecione um administrador e um grupo.';
+    return;
+  }
+
+  button.disabled = true;
+  msg.textContent = 'Vinculando administrador ao grupo...';
+
+  try {
+    await callAdminFunction({
+      action: 'link_group',
+      user_id: adminId,
+      group_id: groupId
+    });
+
+    msg.textContent = 'Administrador vinculado ao grupo com sucesso!';
+    await loadAdminAccountsTable();
+
+  } catch (error) {
+    msg.textContent = error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById('unlinkAdminGroupBtn').addEventListener('click', async () => {
+  const adminId = document.getElementById('adminAccountSelect').value;
+  const groupId = document.getElementById('adminGroupSelect').value;
+  const msg = document.getElementById('adminAccountsMsg');
+  const button = document.getElementById('unlinkAdminGroupBtn');
+
+  if (!adminId || !groupId) {
+    msg.textContent = 'Selecione um administrador e um grupo.';
+    return;
+  }
+
+  if (!confirm('Deseja realmente desvincular este administrador do grupo?')) {
+    return;
+  }
+
+  button.disabled = true;
+  msg.textContent = 'Desvinculando administrador...';
+
+  try {
+    await callAdminFunction({
+      action: 'unlink_group',
+      user_id: adminId,
+      group_id: groupId
+    });
+
+    msg.textContent = 'Administrador desvinculado do grupo com sucesso!';
+    await loadAdminAccountsTable();
+
+  } catch (error) {
+    msg.textContent = error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function resetPlayerForm() {
+  editingPlayerId = null;
+  document.getElementById('playerFirstName').value = '';
+  document.getElementById('playerSurname').value = '';
+  document.getElementById('playerNickname').value = '';
+  document.getElementById('savePlayerBtn').textContent = 'Cadastrar jogador';
+  document.getElementById('cancelEditBtn').hidden = true;
+  playerFormMsg.textContent = 'Preencha os dados para cadastrar um jogador.';
+}
+
+function showPlayerProfile(id) {
+  const p = playersData.find(x => x.id === id);
+  const name = document.getElementById('playerName');
+  const profile = document.getElementById('playerProfile');
+
+  if (!p) {
+    name.textContent = 'Nenhum jogador selecionado';
+    profile.textContent = 'Selecione um participante para consultar seu perfil.';
+    return;
+  }
+
+  name.textContent = `${p.name} ${p.surname || ''}`.trim();
+  profile.innerHTML = `
+    <div class="pills">
+      <span class="pill">${escapePlayer(p.player_code)}</span>
+      <span class="pill">Apelido: ${escapePlayer(p.nickname || 'Não informado')}</span>
+      <span class="pill">${p.active ? 'Ativo' : 'Inativo'}</span>
+    </div>
+    <p class="notice">As estatísticas e o histórico serão preenchidos quando conectarmos os resultados dos torneios.</p>
+  `;
+}
+
+function renderPlayers() {
+  const search = document.getElementById('playerSearch').value
+    .trim().toLowerCase();
+
+  const filtered = playersData.filter(p =>
+    `${p.name} ${p.surname || ''} ${p.nickname || ''} ${p.player_code || ''}`
+      .toLowerCase().includes(search)
+  );
+
+  if (!filtered.length) {
+    playersTableBody.innerHTML =
+      '<tr><td colspan="5" class="muted">Nenhum jogador encontrado.</td></tr>';
+  } else {
+    playersTableBody.innerHTML = filtered.map(p => `
+      <tr>
+        <td class="rank">${escapePlayer(p.player_code)}</td>
+        <td class="player">${escapePlayer(p.name)} ${escapePlayer(p.surname || '')}</td>
+        <td>${escapePlayer(p.nickname || '—')}</td>
+        <td>${p.active ? 'Ativo' : 'Inativo'}</td>
+        <td>
+          ${adminLoggedIn ? `
+            <button class="btn" data-player-action="edit"
+              data-player-id="${p.id}">Editar</button>
+            <button class="btn" data-player-action="toggle"
+              data-player-id="${p.id}">${p.active ? 'Inativar' : 'Ativar'}</button>
+          ` : '—'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const select = document.getElementById('playerSelect');
+  const previous = select.value;
+
+  select.innerHTML = '<option value="">Selecione um jogador</option>' +
+    playersData.map(p => `
+      <option value="${p.id}">${escapePlayer(p.nickname || p.name)}${p.active ? '' : ' (Inativo)'}</option>
+    `).join('');
+
+  if (playersData.some(p => p.id === previous)) {
+    select.value = previous;
+    showPlayerProfile(previous);
+  } else {
+    select.value = '';
+    showPlayerProfile('');
+  }
+
+  document.getElementById('playersListMsg').textContent =
+    `${playersData.length} jogador(es) cadastrado(s).`;
+}
+
+async function loadPlayers() {
+  playersTableBody.innerHTML =
+    '<tr><td colspan="5" class="muted">Carregando jogadores...</td></tr>';
+
+   const { data, error } = await supabaseClient
+    .from('players')
+    .select('id, name, surname, nickname, active, player_number, player_code')
+    .eq('group_id', currentGroupId)
+    .order('player_number', { ascending: true });
+
+  if (error) {
+    playersTableBody.innerHTML =
+      '<tr><td colspan="5">Erro ao carregar jogadores.</td></tr>';
+    document.getElementById('playersListMsg').textContent = error.message;
+    return;
+  }
+
+  playersData = data || [];
+  renderPlayers();
+}
+
+document.getElementById('savePlayerBtn').onclick = async () => {
+  const name = document.getElementById('playerFirstName').value.trim();
+  const surname = document.getElementById('playerSurname').value.trim();
+  const nickname = document.getElementById('playerNickname').value.trim();
+
+  if (!name || !nickname) {
+    playerFormMsg.textContent = 'Informe pelo menos o nome e o apelido.';
+    return;
+  }
+
+  playerFormMsg.textContent = 'Salvando jogador...';
+
+  const values = { name, surname, nickname };
+
+  let result;
+
+  if (editingPlayerId) {
+    result = await supabaseClient
+    .from('players')
+    .update(values)
+    .eq('id', editingPlayerId)
+    .eq('group_id', currentGroupId);
+  } else {
+    result = await supabaseClient
+      .from('players')
+      .insert({ ...values, active: true, group_id: currentGroupId });
+  }
+
+  if (result.error) {
+    playerFormMsg.textContent = 'Erro ao salvar: ' + result.error.message;
+    return;
+  }
+
+  playerFormMsg.textContent = editingPlayerId
+    ? 'Jogador atualizado com sucesso!'
+    : 'Jogador cadastrado com sucesso!';
+
+  resetPlayerForm();
+  await loadPlayers();
+};
+
+document.getElementById('cancelEditBtn').onclick = resetPlayerForm;
+
+document.getElementById('playerSearch').oninput = renderPlayers;
+
+document.getElementById('playerSelect').onchange = e => {
+  showPlayerProfile(e.target.value);
+};
+
+playersTableBody.onclick = async e => {
+  const button = e.target.closest('button[data-player-action]');
+  if (!button || !adminLoggedIn) return;
+
+  const id = button.dataset.playerId;
+  const action = button.dataset.playerAction;
+  const player = playersData.find(p => p.id === id);
+
+  if (!player) return;
+
+  if (action === 'edit') {
+    editingPlayerId = id;
+    document.getElementById('playerFirstName').value = player.name || '';
+    document.getElementById('playerSurname').value = player.surname || '';
+    document.getElementById('playerNickname').value = player.nickname || '';
+    document.getElementById('savePlayerBtn').textContent = 'Salvar Alterações';
+    document.getElementById('cancelEditBtn').hidden = false;
+    playerFormMsg.textContent = 'Editando ' + player.nickname;
+    document.getElementById('playerFirstName').focus();
+  }
+
+  if (action === 'toggle') {
+    const operation = player.active ? 'inativar' : 'reativar';
+
+    if (!confirm(`Deseja ${operation} o jogador ${player.nickname}?`)) return;
+
+    const { error } = await supabaseClient
+      .from('players')
+      .update({ active: !player.active })
+      .eq('id', id)
+      .eq('group_id', currentGroupId);
+    
+    if (error) {
+      document.getElementById('playersListMsg').textContent =
+        'Erro ao atualizar: ' + error.message;
+      return;
+    }
+
+    await loadPlayers();
+  }
+};
+// GERENCIAMENTO DE CAMPEONATOS
+let seasonsData = [];
+let editingSeasonId = null;
+
+const seasonFormMsg = document.getElementById('seasonFormMsg');
+const seasonsTableBody = document.getElementById('seasonsTableBody');
+
+function resetSeasonForm() {
+  editingSeasonId = null;
+
+  const nextNumber = seasonsData.length
+    ? Math.max(...seasonsData.map(s => Number(s.season_number))) + 1
+    : 1;
+
+  document.getElementById('seasonName').value =
+    nextNumber + 'º Campeonato';
+
+  document.getElementById('seasonStartDate').value = '';
+  document.getElementById('seasonPlannedTournaments').value = 10;
+
+  document.getElementById('seasonFormTitle').textContent =
+    'Cadastrar campeonato';
+
+  document.getElementById('saveSeasonBtn').textContent =
+    'Cadastrar campeonato';
+
+  document.getElementById('cancelSeasonEditBtn').hidden = true;
+
+  seasonFormMsg.textContent =
+    'Informe o nome, a data de início e a quantidade prevista de torneios.';
+}
+
+function renderSeasons() {
+  if (!seasonsData.length) {
+    seasonsTableBody.innerHTML =
+      '<tr><td colspan="6" class="muted">Nenhum campeonato cadastrado.</td></tr>';
+    return;
+  }
+
+  seasonsTableBody.innerHTML = seasonsData.map(s => {
+    const status = {
+      planned: 'Em planejamento',
+      active: 'Em andamento',
+      finished: 'Encerrado'
+    }[s.status] || s.status;
+
+    const date = s.start_date
+      ? s.start_date.split('-').reverse().join('/')
+      : '—';
+
+    return `
+      <tr>
+        <td class="rank">${s.season_number}</td>
+        <td class="player">${escapePlayer(s.name)}</td>
+        <td>${date}</td>
+        <td>${s.planned_tournaments}</td>
+        <td>${status}</td>
+        <td>
+          ${adminLoggedIn ? `
+            <button class="btn" data-season-edit="${s.id}">
+              Editar
+            </button>
+            <button class="btn danger" data-season-delete="${s.id}">
+              Excluir
+            </button>
+          ` : '—'}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadSeasons() {
+  seasonsTableBody.innerHTML =
+    '<tr><td colspan="6" class="muted">Carregando campeonatos...</td></tr>';
+
+  const { data, error } = await supabaseClient
+    .from('seasons')
+    .select('id, name, season_number, start_date, end_date, planned_tournaments, status')
+    .eq('group_id', currentGroupId)
+    .order('season_number', { ascending: true });
+
+  if (error) {
+    seasonsTableBody.innerHTML =
+      '<tr><td colspan="6">Erro ao carregar campeonatos.</td></tr>';
+
+    seasonFormMsg.textContent = error.message;
+    return;
+  }
+
+  seasonsData = data || [];
+  renderSeasons();
+  resetSeasonForm();
+}
+
+document.getElementById('saveSeasonBtn').onclick = async () => {
+  const name = document.getElementById('seasonName').value.trim();
+  const start_date = document.getElementById('seasonStartDate').value;
+  const planned_tournaments = Number(
+    document.getElementById('seasonPlannedTournaments').value
+  );
+
+  if (!name || !start_date || !Number.isInteger(planned_tournaments) ||
+      planned_tournaments < 1 || planned_tournaments > 100) {
+    seasonFormMsg.textContent =
+      'Preencha o nome, a data de início e uma quantidade entre 1 e 100 torneios.';
+    return;
+  }
+
+  seasonFormMsg.textContent = 'Salvando campeonato...';
+
+  const values = { name, start_date, planned_tournaments };
+
+  let result;
+
+  if (editingSeasonId) {
+    result = await supabaseClient
+      .from('seasons')
+      .update(values)
+      .eq('id', editingSeasonId)
+      .eq('group_id', currentGroupId);
+  } else {
+    result = await supabaseClient
+      .from('seasons')
+      .insert({ ...values, status: 'planned', group_id: currentGroupId });
+  }
+
+  if (result.error) {
+    seasonFormMsg.textContent =
+      'Erro ao salvar: ' + result.error.message;
+    return;
+  }
+
+  seasonFormMsg.textContent = 'Campeonato salvo com sucesso!';
+
+  await loadSeasons();
+};
+
+document.getElementById('cancelSeasonEditBtn').onclick =
+  resetSeasonForm;
+
+  async function deleteSeason(seasonId) {
+  if (!adminLoggedIn) {
+    alert('Apenas administradores podem excluir campeonatos.');
+    return;
+  }
+
+  const season = seasonsData.find(
+    s => s.id === seasonId
+  );
+
+  if (!season) {
+    alert('Campeonato não encontrado.');
+    return;
+  }
+
+  const confirmed = confirm(
+    'Tem certeza que deseja excluir o campeonato "' +
+    season.name +
+    '"?\n\nEssa ação não poderá ser desfeita.'
+  );
+
+  if (!confirmed) return;
+
+  const { count, error: checkError } = await supabaseClient
+    .from('tournaments')
+    .select('id', { count: 'exact', head: true })
+    .eq('season_id', seasonId)
+    .eq('group_id', currentGroupId);
+
+  if (checkError) {
+    alert('Não foi possível verificar os torneios vinculados: ' + checkError.message);
+    return;
+  }
+
+  if (count > 0) {
+    alert(
+      'Este campeonato possui ' + count +
+      ' torneio(s) vinculado(s) e não pode ser excluído.'
+    );
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('seasons')
+    .delete()
+    .eq('id', seasonId)
+    .eq('group_id', currentGroupId);
+
+  if (error) {
+    alert('Erro ao excluir campeonato: ' + error.message);
+    return;
+  }
+
+  alert('Campeonato excluído com sucesso!');
+
+  await loadSeasons();
+}
+  
+seasonsTableBody.onclick = e => {
+  if (!adminLoggedIn) return;
+
+  const deleteButton = e.target.closest('[data-season-delete]');
+
+  if (deleteButton) {
+    deleteSeason(deleteButton.dataset.seasonDelete);
+    return;
+  }
+
+  const button = e.target.closest('[data-season-edit]');
+  if (!button) return;
+  
+  const season = seasonsData.find(
+    s => s.id === button.dataset.seasonEdit
+  );
+
+  if (!season) return;
+
+  editingSeasonId = season.id;
+
+  document.getElementById('seasonName').value = season.name;
+  document.getElementById('seasonStartDate').value =
+    season.start_date || '';
+
+  document.getElementById('seasonPlannedTournaments').value =
+    season.planned_tournaments;
+
+  document.getElementById('seasonFormTitle').textContent =
+    'Editar Campeonato';
+
+  document.getElementById('saveSeasonBtn').textContent =
+    'Salvar Alterações';
+
+  document.getElementById('cancelSeasonEditBtn').hidden = false;
+
+  seasonFormMsg.textContent =
+    'Editando ' + season.name;
+};
+
+resetSeasonForm();
+
+// INSCRIÇÃO DE JOGADORES NOS TORNEIOS
+
+async function loadRegistrationOptions() {
+  const tournamentSelect =
+    document.getElementById('registrationTournament');
+
+  const playerSelect =
+    document.getElementById('registrationPlayer');
+  const previousTournamentId = tournamentSelect.value;
+
+  const { data: tournaments, error: tournamentError } =
+    await supabaseClient
+      .from('tournaments')
+      .select('id, number, title, scheduled_at')
+      .eq('group_id', currentGroupId)
+      .order('scheduled_at', { ascending: true });
+
+  if (tournamentError) {
+    document.getElementById('registrationMsg').textContent =
+      'Erro ao carregar torneios: ' + tournamentError.message;
+    return;
+  }
+
+  tournamentSelect.innerHTML =
+    '<option value="">Selecione o torneio</option>';
+
+  (tournaments || []).forEach(tournament => {
+    const option = document.createElement('option');
+    option.value = tournament.id;
+    option.textContent =
+      (tournament.title || 'Torneio ' + tournament.number) +
+      ' — ' +
+      new Date(tournament.scheduled_at).toLocaleDateString('pt-BR');
+
+    tournamentSelect.appendChild(option);
+  });
+    tournamentSelect.value = previousTournamentId;
+
+  const { data: players, error: playerError } =
+    await supabaseClient
+      .from('players')
+      .select('id, name, surname, nickname')
+      .eq('group_id', currentGroupId)
+      .eq('active', true)
+      .order('player_number', { ascending: true });
+
+  if (playerError) {
+    document.getElementById('registrationMsg').textContent =
+      'Erro ao carregar jogadores: ' + playerError.message;
+    return;
+  }
+
+  const selectedTournamentId = tournamentSelect.value;
+  let registeredPlayerIds = [];
+
+  if (selectedTournamentId) {
+    const { data: registrations, error: registrationError } =
+      await supabaseClient
+        .from('tournament_players')
+        .select('player_id')
+        .eq('tournament_id', selectedTournamentId);
+
+    if (registrationError) {
+      document.getElementById('registrationMsg').textContent =
+        'Erro ao consultar inscrições: ' + registrationError.message;
+      return;
+    }
+
+    registeredPlayerIds = (registrations || []).map(
+      item => item.player_id
+    );
+  }
+
+  playerSelect.innerHTML =
+    '<option value="">Selecione o jogador</option>';
+
+  (players || [])
+    .filter(player => !registeredPlayerIds.includes(player.id))
+    .forEach(player => {
+      const option = document.createElement('option');
+      option.value = player.id;
+      option.textContent =
+        player.nickname + ' (' +
+        player.name + ' ' +
+        (player.surname || '') + ')';
+
+      playerSelect.appendChild(option);
+    });
+}
+
+async function loadTournamentPlayers() {
+  const tournamentId =
+    document.getElementById('registrationTournament').value;
+
+  const tbody =
+    document.getElementById('tournamentPlayersTableBody');
+
+  if (!tournamentId) {
+    tbody.innerHTML =
+      '<tr><td colspan="4" class="muted">Selecione um torneio.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML =
+    '<tr><td colspan="4" class="muted">Carregando inscritos...</td></tr>';
+
+  const { data: registrations, error } = await supabaseClient
+    .from('tournament_players')
+    .select('id, created_at, player_id')
+    .eq('tournament_id', tournamentId)
+    .eq('group_id', currentGroupId);
+
+  if (error) {
+    tbody.innerHTML =
+      '<tr><td colspan="4">Erro ao carregar inscritos.</td></tr>';
+
+    document.getElementById('registrationMsg').textContent =
+      'Erro: ' + error.message;
+    return;
+  }
+
+  if (!registrations || registrations.length === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="4" class="muted">Nenhum jogador inscrito.</td></tr>';
+    return;
+  }
+
+  const playerIds = registrations.map(item => item.player_id);
+
+  const { data: players, error: playerError } = await supabaseClient
+    .from('players')
+    .select('id, name, surname, nickname')
+    .in('id', playerIds);
+
+  if (playerError) {
+    tbody.innerHTML =
+      '<tr><td colspan="4">Erro ao carregar dados dos jogadores.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = '';
+
+  registrations.forEach(registration => {
+    const player = (players || []).find(
+      item => item.id === registration.player_id
+    );
+
+    if (!player) return;
+
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td>${player.name} ${player.surname || ''}</td>
+      <td>${player.nickname || '-'}</td>
+      <td>Inscrito</td>
+      <td>
+        <button type="button" class="btn primary" data-registration-delete="${registration.id}">Remover</button>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById('registrationTournament').addEventListener(
+  'change',
+  async () => {
+    await loadRegistrationOptions();
+    await loadTournamentPlayers();
+  }
+);
+
+document.getElementById('registerPlayerBtn').addEventListener(
+  'click',
+  async () => {
+    const tournamentId =
+      document.getElementById('registrationTournament').value;
+
+    const playerId =
+      document.getElementById('registrationPlayer').value;
+
+    const msg =
+      document.getElementById('registrationMsg');
+
+    if (!tournamentId) {
+      msg.textContent = 'Selecione um torneio.';
+      return;
+    }
+
+    if (!playerId) {
+      msg.textContent = 'Selecione um jogador.';
+      return;
+    }
+
+    const { error } = await supabaseClient.rpc(
+      'register_tournament_player',
+      {
+        p_tournament_id: tournamentId,
+        p_player_id: playerId
+      }
+    );
+    
+    if (error) {
+      if (error.code === '23505') {
+        msg.textContent = 'Este jogador já está inscrito neste torneio.';
+      } else {
+        msg.textContent = 'Erro ao inscrever jogador: ' + error.message;
+      }
+      return;
+    }
+    msg.textContent = 'Jogador inscrito com sucesso!';
+
+    document.getElementById('registrationPlayer').value = '';
+
+    await loadRegistrationOptions();
+    await loadTournamentPlayers();
+  }
+);
+
+document.getElementById('tournamentPlayersTableBody').addEventListener(
+  'click',
+  async event => {
+    const button = event.target.closest('[data-registration-delete]');
+
+    if (!button) return;
+
+    const registrationId = button.dataset.registrationDelete;
+
+    if (!confirm('Deseja realmente remover a inscrição deste jogador?')) {
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from('tournament_players')
+      .delete()
+      .eq('id', registrationId)
+      .eq('group_id', currentGroupId);
+
+    const msg = document.getElementById('registrationMsg');
+
+    if (error) {
+      msg.textContent = 'Erro ao remover inscrição: ' + error.message;
+      return;
+    }
+
+    msg.textContent = 'Inscrição removida com sucesso!';
+
+    await loadRegistrationOptions();
+    await loadTournamentPlayers();
+  }
+);
+
+// GERENCIAMENTO DE TORNEIOS
+
+let tournamentSeasonsData = [];
+let tournamentsData = [];
+let editingTournamentId = null;
+
+async function loadTournamentAdminData() {
+  const select = document.getElementById('tournamentSeason');
+  const tbody = document.getElementById('tournamentsTableBody');
+
+  const { data: seasons, error: seasonError } = await supabaseClient
+    .from('seasons')
+    .select('id, name, season_number, planned_tournaments')
+    .eq('group_id', currentGroupId)
+    .order('season_number', { ascending: true });
+
+  if (seasonError) {
+    document.getElementById('tournamentFormMsg').textContent =
+      'Erro ao carregar campeonatos: ' + seasonError.message;
+    return;
+  }
+
+  tournamentSeasonsData = seasons || [];
+
+  select.innerHTML =
+    '<option value="">Selecione o campeonato</option>';
+
+  tournamentSeasonsData.forEach(season => {
+    const option = document.createElement('option');
+    option.value = season.id;
+    option.textContent = season.name;
+    select.appendChild(option);
+  });
+
+  await loadTournaments();
+  await loadRegistrationOptions();
+}
+
+async function loadTournaments() {
+  const tbody = document.getElementById('tournamentsTableBody');
+
+  const { data, error } = await supabaseClient
+    .from('tournaments')
+    .select('id, season_id, number, title, scheduled_at, status, buy_in, rebuy_value, has_rebuy, initial_stack, has_punctuality_bonus, punctuality_bonus')
+    .eq('group_id', currentGroupId)
+    .order('scheduled_at', { ascending: false });
+
+  if (error) {
+    tbody.innerHTML =
+      '<tr><td colspan="8">Erro ao carregar torneios: ' +
+      escapePlayer(error.message) + '</td></tr>';
+    return;
+  }
+
+  tournamentsData = data || [];
+
+  if (!data || !data.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="8" class="muted">Nenhum torneio cadastrado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.map(t => {
+    const season = tournamentSeasonsData.find(
+      s => s.id === t.season_id
+    );
+
+    const date = t.scheduled_at
+      ? new Date(t.scheduled_at).toLocaleString('pt-BR')
+      : '—';
+
+    const status = {
+      planned: 'Em planejamento',
+      live: 'Em andamento',
+      finished: 'Encerrado',
+      cancelled: 'Cancelado'
+    }[t.status] || t.status;
+
+    return `
+      <tr>
+        <td class="rank">${t.number}</td>
+        <td>${escapePlayer(t.title || '—')}</td>
+        <td>${date}</td>
+        <td>${season ? escapePlayer(season.name) : '—'}</td>
+        <td>${Number(t.buy_in || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</td>
+        <td>${t.has_rebuy ? Number(t.rebuy_value || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'}) : 'Não permitido'}</td>
+        <td>${status}</td>
+        <td>${adminLoggedIn ? `
+        <button class="btn" data-tournament-edit="${t.id}">Editar</button>
+        <button class="btn" data-tournament-delete="${t.id}">Excluir</button>
+        ${t.status === 'planned' ? `
+        <button class="btn primary" data-tournament-start="${t.id}">▶ Iniciar</button>
+        ` : ''}
+
+ ${t.status === 'live' ? `
+  <button class="btn primary" data-tournament-finish="${t.id}">
+    ■ Encerrar
+  </button>
+` : ''}
+
+${t.status === 'finished' || t.status === 'live' ? `
+  <button class="btn" data-tournament-reset="${t.id}">
+    ↺ Reiniciar
+  </button>
+` : ''}
+` : '—'}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+  async function startTournament(tournamentId) {
+  if (!adminLoggedIn) {
+    alert('Apenas administradores podem iniciar torneios.');
+    return;
+  }
+
+  const { data: activeTournaments, error: activeError } =
+    await supabaseClient
+      .from('tournaments')
+      .select('id')
+      .eq('group_id', currentGroupId)
+      .eq('status', 'live');
+
+  if (activeError) {
+    alert('Erro ao verificar torneios em andamento.');
+    console.error(activeError);
+    return;
+  }
+
+  if (activeTournaments && activeTournaments.length > 0) {
+    alert('Já existe um torneio em andamento neste grupo.');
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('tournaments')
+    .update({ status: 'live' })
+    .eq('id', tournamentId)
+    .eq('group_id', currentGroupId)
+    .eq('status', 'planned')
+    .select('id, season_id');
+
+  if (error) {
+    alert('Erro ao iniciar o torneio.');
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    alert('Não foi possível iniciar. Verifique o status do torneio.');
+    return;
+  }
+
+  const seasonId = data[0].season_id;
+
+  const { error: seasonError } = await supabaseClient
+    .from('seasons')
+    .update({ status: 'active' })
+    .eq('id', seasonId)
+    .eq('group_id', currentGroupId);
+
+  if (seasonError) {
+    alert(
+      'O torneio foi iniciado, mas não foi possível atualizar o status do campeonato: ' +
+      seasonError.message
+    );
+    console.error(seasonError);
+  }
+
+  alert('Torneio iniciado com sucesso!');
+
+  await loadTournaments();
+  await loadSeasons();
+}
+  
+async function resetTournament(tournamentId) {
+  if (!adminLoggedIn) {
+    alert('Apenas administradores podem reiniciar torneios.');
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('tournaments')
+    .update({ status: 'planned' })
+    .eq('id', tournamentId)
+    .eq('group_id', currentGroupId)
+    .in('status', ['live', 'finished'])
+    .select('id, season_id');
+
+  if (error) {
+    alert('Erro ao reiniciar o torneio.');
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    alert('Não foi possível reiniciar. Verifique o status do torneio.');
+    return;
+  }
+
+  const seasonId = data[0].season_id;
+
+  const { data: otherTournaments, error: checkError } =
+    await supabaseClient
+      .from('tournaments')
+      .select('id')
+      .eq('season_id', seasonId)
+      .eq('group_id', currentGroupId)
+      .in('status', ['live', 'finished']);
+
+  if (checkError) {
+    alert('Torneio reiniciado, mas não foi possível verificar os outros torneios.');
+    console.error(checkError);
+    return;
+  }
+
+  if (!otherTournaments || otherTournaments.length === 0) {
+    const { error: seasonError } = await supabaseClient
+      .from('seasons')
+      .update({ status: 'planned' })
+      .eq('id', seasonId)
+      .eq('group_id', currentGroupId);
+
+    if (seasonError) {
+      alert('Torneio reiniciado, mas não foi possível atualizar o campeonato.');
+      console.error(seasonError);
+      return;
+    }
+  }
+
+  alert('Torneio devolvido para EM PLANEJAMENTO com sucesso!');
+
+  await loadTournaments();
+  await loadSeasons();
+}
+  
+async function deleteTournament(tournamentId) {
+  if (!adminLoggedIn) {
+    alert('Apenas administradores podem excluir torneios.');
+    return;
+  }
+
+  const tournament = tournamentsData.find(
+    t => t.id === tournamentId
+  );
+
+  if (!tournament) {
+    alert('Torneio não encontrado.');
+    return;
+  }
+
+  if (tournament.status !== 'planned') {
+    alert('Para excluir, primeiro reinicie o torneio e deixe-o como EM PLANEJAMENTO.');
+    return;
+  }
+
+  const confirmed = confirm(
+    'Tem certeza que deseja excluir o Torneio ' +
+    tournament.number +
+    '?\n\nEssa ação não poderá ser desfeita.'
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient.rpc(
+    'delete_tournament',
+    {
+      p_tournament_id: tournamentId,
+      p_group_id: currentGroupId
+    }
+  );
+
+  if (error) {
+    alert('Não foi possível excluir o torneio:\n' + error.message);
+    return;
+  }
+
+  alert('Torneio excluído com sucesso!');
+
+  await loadTournaments();
+  await loadRegistrationOptions(); 
+} 
+document.getElementById('tournamentsTableBody').onclick = e => {
+  const button = e.target.closest('[data-tournament-edit]');
+  const startButton = e.target.closest('[data-tournament-start]');
+  const resetButton = e.target.closest('[data-tournament-reset]');
+  const finishButton = e.target.closest('[data-tournament-finish]');
+  const deleteButton = e.target.closest('[data-tournament-delete]');
+
+  if (deleteButton) {
+  const tournamentId = deleteButton.dataset.tournamentDelete;
+  deleteTournament(tournamentId);
+  return;
+}
+  if (finishButton) {
+    const tournamentId = finishButton.dataset.tournamentFinish;
+  
+    const confirmed = confirm(
+      'Deseja encerrar este torneio e finalizar seus resultados?'
+    );
+  
+    if (!confirmed) return;
+  
+    finishTournament(tournamentId);
+    return;
+  }
+  if (resetButton) {
+  const tournamentId = resetButton.dataset.tournamentReset;
+
+  const confirmed = confirm(
+    'Deseja reiniciar este torneio e devolvê-lo para EM PLANEJAMENTO?'
+  );
+
+  if (!confirmed) return;
+
+  resetTournament(tournamentId);
+  return;
+}
+  
+if (startButton) {
+  const tournamentId = startButton.dataset.tournamentStart;
+
+  const activeTournament = tournamentsData.find(
+    t => t.status === 'live'
+  );
+
+  if (activeTournament) {
+    alert('Já existe um torneio em andamento. Encerre-o antes de iniciar outro.');
+    return;
+  }
+
+  const confirmed = confirm(
+    'Deseja iniciar este torneio?'
+  );
+
+  if (!confirmed) return;
+
+  startTournament(tournamentId);
+  return;
+}
+
+  if (!button || !adminLoggedIn) return;
+
+  const tournament = tournamentsData.find(
+    t => t.id === button.dataset.tournamentEdit
+  );
+
+  if (!tournament) return;
+
+  editingTournamentId = tournament.id;
+
+  document.getElementById('tournamentSeason').value =
+    tournament.season_id;
+  document.getElementById('tournamentTitle').value =
+    tournament.title || '';
+
+  if (tournament.scheduled_at) {
+    const date = new Date(tournament.scheduled_at);
+
+    const localDate = new Date(
+      date.getTime() - date.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    document.getElementById('tournamentDate').value = localDate;
+  }
+
+  document.getElementById('tournamentBuyIn').value =
+    tournament.buy_in ?? '';
+
+  document.getElementById('tournamentRebuy').value =
+    tournament.rebuy_value ?? '';
+
+  document.getElementById('tournamentHasRebuy').checked =
+    tournament.has_rebuy;
+
+  document.getElementById('tournamentInitialStack').value =
+  tournament.initial_stack ?? '';
+
+document.getElementById('tournamentHasPunctualityBonus').checked =
+  tournament.has_punctuality_bonus;
+
+document.getElementById('tournamentPunctualityBonus').value =
+  tournament.punctuality_bonus ?? '';
+
+document.getElementById('tournamentPunctualityBonus').disabled =
+  !tournament.has_punctuality_bonus;
+
+  document.getElementById('tournamentRebuy').disabled =
+    !tournament.has_rebuy;
+
+  document.getElementById('saveTournamentBtn').textContent =
+    'Salvar Alterações';
+
+  document.getElementById('tournamentFormMsg').textContent =
+    'Editando Torneio ' + tournament.number;
+};
+
+const tournamentHasRebuyInput =
+  document.getElementById('tournamentHasRebuy');
+
+const tournamentRebuyInput =
+  document.getElementById('tournamentRebuy');
+
+tournamentHasRebuyInput.onchange = () => {
+  tournamentRebuyInput.disabled =
+    !tournamentHasRebuyInput.checked;
+
+  if (!tournamentHasRebuyInput.checked) {
+    tournamentRebuyInput.value = '';
+  }
+};
+const tournamentHasPunctualityBonusInput =
+  document.getElementById('tournamentHasPunctualityBonus');
+
+const tournamentPunctualityBonusInput =
+  document.getElementById('tournamentPunctualityBonus');
+
+tournamentHasPunctualityBonusInput.onchange = () => {
+  tournamentPunctualityBonusInput.disabled =
+    !tournamentHasPunctualityBonusInput.checked;
+
+  if (!tournamentHasPunctualityBonusInput.checked) {
+    tournamentPunctualityBonusInput.value = '';
+  }
+};
+
+function parseMoney(value) {
+  let text = String(value || '').trim();
+
+  if (!text) return 0;
+
+  text = text.replace(/\s/g, '').replace(/^R\$/i, '');
+
+  if (text.includes(',') && text.includes('.')) {
+    text = text.replace(/\./g, '').replace(',', '.');
+  } else {
+    text = text.replace(',', '.');
+  }
+
+  const number = Number(text);
+
+  return Number.isFinite(number) && number >= 0
+    ? number
+    : NaN;
+}
+  
+document.getElementById('tournamentSeason').addEventListener(
+  'change',
+  async () => {
+    if (editingTournamentId) return;
+
+    const seasonId =
+      document.getElementById('tournamentSeason').value;
+
+    const titleInput =
+      document.getElementById('tournamentTitle');
+
+    if (!seasonId) {
+      titleInput.value = '';
+      return;
+    }
+
+    const { data: existing, error } = await supabaseClient
+      .from('tournaments')
+      .select('number')
+      .eq('season_id', seasonId)
+      .eq('group_id', currentGroupId);
+
+    if (error) {
+      document.getElementById('tournamentFormMsg').textContent =
+        'Erro ao sugerir nome: ' + error.message;
+      return;
+    }
+
+    const usedNumbers = (existing || []).map(
+      t => Number(t.number)
+    );
+
+    let nextNumber = 1;
+
+    while (usedNumbers.includes(nextNumber)) {
+      nextNumber++;
+    }
+
+    titleInput.value = 'Torneio ' + nextNumber;
+  }
+);
+document.getElementById('saveTournamentBtn').onclick =
+  
+  async () => {
+    const seasonId =
+      document.getElementById('tournamentSeason').value;
+
+    const dateValue =
+      document.getElementById('tournamentDate').value;
+
+    const buyInValue = parseMoney(
+      document.getElementById('tournamentBuyIn').value
+    );
+
+    const rebuyValue = parseMoney(
+      document.getElementById('tournamentRebuy').value
+    );
+    const initialStack = Number(
+      document.getElementById('tournamentInitialStack').value
+    );
+    
+    const hasPunctualityBonus =
+      document.getElementById('tournamentHasPunctualityBonus').checked;
+    
+    const punctualityBonus = Number(
+      document.getElementById('tournamentPunctualityBonus').value
+    );
+
+    const msg = document.getElementById('tournamentFormMsg');
+
+    const hasRebuy =
+      document.getElementById('tournamentHasRebuy').checked;
+
+    if (
+      !Number.isFinite(buyInValue) ||
+      (hasRebuy && !Number.isFinite(rebuyValue)) ||
+      !Number.isInteger(initialStack) ||
+      initialStack <= 0 ||
+      (
+        hasPunctualityBonus &&
+        (
+          !Number.isInteger(punctualityBonus) ||
+          punctualityBonus <= 0
+        )
+      )
+    ) {
+      msg.textContent =
+        'Confira os valores. Informe um stack inicial válido e, se houver bônus, uma quantidade válida de fichas.';
+      return;
+    }
+
+    if (!seasonId || !dateValue) {
+      msg.textContent =
+        'Selecione o campeonato e informe a data e o horário.';
+      return;
+    }
+
+    const season = tournamentSeasonsData.find(
+      s => s.id === seasonId
+    );
+
+    if (!season) {
+      msg.textContent = 'Campeonato não encontrado.';
+      return;
+    }
+
+    msg.textContent = 'Verificando torneios cadastrados...';
+
+    const { data: existing, error: countError } =
+      await supabaseClient
+        .from('tournaments')
+        .select('number')
+        .eq('season_id', seasonId)
+        .eq('group_id', currentGroupId);
+
+    if (countError) {
+      msg.textContent = 'Erro: ' + countError.message;
+      return;
+    }
+
+    if (
+      !editingTournamentId &&
+      existing.length >= season.planned_tournaments
+    ) {
+      msg.textContent =
+        'A quantidade de torneios previstos para este campeonato já foi atingida.';
+      return;
+    }
+
+    const usedNumbers = existing
+      .map(t => Number(t.number));
+    
+    let nextNumber = 1;
+    
+    while (usedNumbers.includes(nextNumber)) {
+      nextNumber++;
+    }
+
+    const values = {
+      season_id: seasonId,
+      number: nextNumber,
+      title:
+      document.getElementById('tournamentTitle').value.trim() ||
+      'Torneio ' + nextNumber,
+      scheduled_at: new Date(dateValue).toISOString(),
+      status: 'planned',
+      buy_in: buyInValue,
+      rebuy_value: hasRebuy ? rebuyValue : 0,
+      has_rebuy: hasRebuy,
+      initial_stack: initialStack,
+      has_punctuality_bonus: hasPunctualityBonus,
+      punctuality_bonus: hasPunctualityBonus ? punctualityBonus : null
+    };
+
+    msg.textContent = 'Salvando torneio...';
+
+    let saveResult;
+
+    if (editingTournamentId) {
+      saveResult = await supabaseClient
+        .from('tournaments')
+        .update({
+          season_id: values.season_id,
+          title: values.title,
+          scheduled_at: values.scheduled_at,
+          buy_in: values.buy_in,
+          rebuy_value: values.rebuy_value,
+          has_rebuy: values.has_rebuy,
+          initial_stack: values.initial_stack,
+          has_punctuality_bonus: values.has_punctuality_bonus,
+          punctuality_bonus: values.punctuality_bonus
+        })
+        .eq('id', editingTournamentId)
+        .eq('group_id', currentGroupId);
+    } else {
+      saveResult = await supabaseClient
+        .from('tournaments')
+        .insert({ ...values, group_id: currentGroupId });
+    }
+
+    const error = saveResult.error;
+
+    if (error) {
+      msg.textContent = 'Erro ao cadastrar: ' + error.message;
+      return;
+    }
+
+    msg.textContent = editingTournamentId
+      ? 'Torneio atualizado com sucesso!'
+      : 'Torneio ' + nextNumber + ' cadastrado com sucesso!';
+
+    editingTournamentId = null;
+
+    document.getElementById('saveTournamentBtn').textContent =
+      'Cadastrar torneio';
+
+    document.getElementById('tournamentDate').value = '';
+    document.getElementById('tournamentTitle').value = '';
+    document.getElementById('tournamentBuyIn').value = '';
+    document.getElementById('tournamentRebuy').value = '';
+    document.getElementById('tournamentHasRebuy').checked = false;
+    document.getElementById('tournamentRebuy').disabled = true;
+    document.getElementById('tournamentInitialStack').value = '';
+    document.getElementById('tournamentHasPunctualityBonus').checked = false;
+    document.getElementById('tournamentPunctualityBonus').value = '';
+    document.getElementById('tournamentPunctualityBonus').disabled = true;
+
+    await loadTournaments();
+    await loadRegistrationOptions();
+  };
+
+// Relógio e blinds funcionais no protótipo. A sincronização entre dispositivos
+// e a autorização segura dependem do backend da versão conectada.
+const blindLevels=[[100,200],[200,400],[300,600],[400,800],[500,1000],[600,1200],[800,1600],[1000,2000],[1500,3000],[2000,4000],[3000,6000],[4000,8000],[5000,10000],[8000,16000],[10000,20000]];
+let currentLevel=3,secondsLeft=522,clockRunning=false,clockInterval=null,inBreak=false,breakSeconds=1200;
+const clockEl=document.getElementById('clock');
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function renderClock(){
+  clockEl.textContent=fmt(inBreak?breakSeconds:secondsLeft);
+  const level=document.querySelector('.level'),blind=document.querySelector('.blinds'),next=document.getElementById('liveNext');
+  if(inBreak){level.textContent='INTERVALO · 20 MINUTOS';blind.textContent='PAUSA';next.textContent='Próximo nível · 500 / 1.000 · Nível 5';}
+  else {level.textContent=`NÍVEL ATUAL · NÍVEL ${currentLevel+1}`;blind.textContent=blindLevels[currentLevel].map((v)=>v.toLocaleString('pt-BR')).join(' / ');const n=blindLevels[currentLevel+1];next.textContent=n?`Próximo nível · ${n[0].toLocaleString('pt-BR')} / ${n[1].toLocaleString('pt-BR')} · Nível ${currentLevel+2}`:'Último nível';}
+  document.getElementById('startClock').textContent=clockRunning?'▶ Em andamento':'▶ Iniciar';
+}
+function stopClock(){clockRunning=false;if(clockInterval){clearInterval(clockInterval);clockInterval=null;}renderClock();}
+function advanceLevel(){if(inBreak){inBreak=false;currentLevel=4;secondsLeft=600;}else if(currentLevel<blindLevels.length-1){if(currentLevel===3){inBreak=true;breakSeconds=1200;}else{currentLevel++;secondsLeft=600;}}renderClock();}
+function tick(){if(inBreak){breakSeconds--;if(breakSeconds<=0)advanceLevel();}else{secondsLeft--;if(secondsLeft<=0){if(currentLevel===3){inBreak=true;breakSeconds=1200;}else if(currentLevel<blindLevels.length-1){currentLevel++;secondsLeft=600;}else{secondsLeft=0;stopClock();}}}renderClock();}
+document.getElementById('startClock').onclick=()=>{if(clockRunning)return;clockRunning=true;clockInterval=setInterval(tick,1000);renderClock();};
+document.getElementById('pauseClock').onclick=stopClock;
+document.getElementById('resetClock').onclick=()=>{if(confirm('Reiniciar o relógio? Ele voltará ao nível 1, com 10:00.')){stopClock();currentLevel=0;secondsLeft=600;inBreak=false;breakSeconds=1200;renderClock();}};
+document.getElementById('nextLevel').onclick=()=>{stopClock();advanceLevel();};
+document.getElementById('prevLevel').onclick=()=>{stopClock();if(inBreak){inBreak=false;currentLevel=3;secondsLeft=600;}else if(currentLevel>0){currentLevel--;secondsLeft=600;}renderClock();};
+let editingGroupId = null;
+
+document.getElementById('saveGroupBtn').addEventListener('click', async () => {
+  const input = document.getElementById('groupName');
+  const msg = document.getElementById('groupFormMsg');
+  const button = document.getElementById('saveGroupBtn');
+
+  const name = input.value.trim();
+
+  if (!name) {
+    msg.textContent = 'Informe o nome do grupo.';
+    return;
+  }
+
+  if (!isGlobalAdmin) {
+    msg.textContent = 'Somente o administrador geral pode cadastrar grupos.';
+    return;
+  }
+
+  const slug = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  button.disabled = true;
+  msg.textContent = 'Salvando grupo...';
+
+  try {
+    let result;
+
+    if (editingGroupId) {
+      result = await supabaseClient
+        .from('poker_groups')
+        .update({ name, slug })
+        .eq('id', editingGroupId);
+    } else {
+      result = await supabaseClient
+        .from('poker_groups')
+        .insert({ name, slug });
+    }
+
+    if (result.error) {
+      throw result.error;
+    }
+
+    msg.textContent = editingGroupId
+      ? 'Grupo atualizado com sucesso!'
+      : 'Grupo cadastrado com sucesso!';
+
+    editingGroupId = null;
+    input.value = '';
+
+    button.textContent = 'Cadastrar grupo';
+
+    document.getElementById('cancelGroupEditBtn').hidden = true;
+
+    await loadGroups();
+    await loadGroupsAdminTable();
+
+  } catch (error) {
+    msg.textContent = 'Erro ao salvar grupo: ' + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+});
+  async function loadGroupsAdminTable() {
+  const tbody = document.getElementById('groupsTableBody');
+
+  const { data, error } = await supabaseClient
+    .from('poker_groups')
+    .select('id, name, slug')
+    .order('name');
+
+  if (error) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3">Erro ao carregar grupos: ${
+          escapePlayer(error.message)
+        }</td>
+      </tr>
+    `;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3" class="muted">
+          Nenhum grupo cadastrado.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = data.map(group => `
+    <tr>
+      <td>${escapePlayer(group.name)}</td>
+      <td>${escapePlayer(group.slug)}</td>
+<td>
+  <button class="btn" data-edit-group="${group.id}">Editar</button>
+  <button class="btn" data-delete-group="${group.id}">Excluir</button>
+</td>
+    </tr>
+  `).join('');
+tbody.onclick = async (event) => {
+  const editButton = event.target.closest('[data-edit-group]');
+  const deleteButton = event.target.closest('[data-delete-group]');
+
+  if (editButton) {
+    const group = data.find(
+      item => item.id === editButton.dataset.editGroup
+    );
+
+    if (!group) return;
+
+    editingGroupId = group.id;
+
+    document.getElementById('groupName').value = group.name;
+
+    document.getElementById('saveGroupBtn').textContent =
+      'Salvar Alterações';
+
+    document.getElementById('cancelGroupEditBtn').hidden = false;
+
+    document.getElementById('groupFormMsg').textContent =
+      'Editando o grupo: ' + group.name;
+
+    return;
+  }
+
+  if (deleteButton) {
+    const group = data.find(
+      item => item.id === deleteButton.dataset.deleteGroup
+    );
+
+    if (!group) return;
+
+    const confirmed = confirm(
+      'Tem certeza que deseja excluir o grupo "' + group.name + '"?'
+    );
+
+    if (!confirmed) return;
+
+    const [playersCheck, seasonsCheck] = await Promise.all([
+      supabaseClient
+        .from('players')
+        .select('id', { count: 'exact', head: true })
+        .eq('group_id', group.id),
+
+      supabaseClient
+        .from('seasons')
+        .select('id', { count: 'exact', head: true })
+        .eq('group_id', group.id)
+    ]);
+
+    if (playersCheck.error || seasonsCheck.error) {
+      alert('Não foi possível verificar os dados vinculados ao grupo.');
+      return;
+    }
+
+    if (playersCheck.count > 0 || seasonsCheck.count > 0) {
+      alert(
+        'Este grupo possui jogadores ou campeonatos cadastrados e não pode ser excluído.'
+      );
+      return;
+    }
+
+    const adminsResult = await supabaseClient
+      .from('group_admins')
+      .delete()
+      .eq('group_id', group.id);
+
+    if (adminsResult.error) {
+      alert('Erro ao remover os administradores do grupo: ' + adminsResult.error.message);
+      return;
+    }
+
+    const deleteResult = await supabaseClient
+      .from('poker_groups')
+      .delete()
+      .eq('id', group.id);
+
+    if (deleteResult.error) {
+      alert('Erro ao excluir grupo: ' + deleteResult.error.message);
+      return;
+    }
+
+    alert('Grupo excluído com sucesso!');
+
+    await loadGroupsAdminTable();
+  }
+};
+}   
+  document.getElementById('cancelGroupEditBtn').addEventListener('click', () => {
+  editingGroupId = null;
+
+  document.getElementById('groupName').value = '';
+
+  document.getElementById('saveGroupBtn').textContent =
+    'Cadastrar grupo';
+
+  document.getElementById('cancelGroupEditBtn').hidden = true;
+
+  document.getElementById('groupFormMsg').textContent =
+    'Cadastro de grupo cancelado.';
+});
+// AUTENTICAÇÃO REAL DOS ADMINISTRADORES
+
+let adminLoggedIn = false;
+let isGlobalAdmin = false;
+async function callAdminFunction(payload) {
+  const { data: { session }, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !session) {
+    throw new Error('Sessão administrativa não encontrada. Faça login novamente.');
+  }
+
+  const response = await fetch(ADMIN_FUNCTION_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${session.access_token}`,
+      'apikey': SUPABASE_PUBLISHABLE_KEY
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || result.error) {
+    throw new Error(result.error || 'Não foi possível executar a operação.');
+  }
+
+  return result;
+}
+async function checkAdminAccess(userId) {
+  // Primeiro, verifica se é administrador geral
+  const { data: globalAdmin, error: globalError } =
+    await supabaseClient
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+  if (globalError) {
+    return {
+      authorized: false,
+      global: false,
+      error: globalError.message
+    };
+  }
+
+  if (globalAdmin) {
+    return {
+      authorized: true,
+      global: true
+    };
+  }
+
+  // Se não for administrador geral,
+  // verifica se administra o grupo selecionado
+  if (!currentGroupId) {
+    return {
+      authorized: false,
+      global: false
+    };
+  }
+
+  const { data: groupAdmin, error: groupError } =
+    await supabaseClient
+      .from('group_admins')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('group_id', currentGroupId)
+      .maybeSingle();
+
+  if (groupError) {
+    return {
+      authorized: false,
+      global: false,
+      error: groupError.message
+    };
+  }
+
+  return {
+    authorized: !!groupAdmin,
+    global: false
+  };
+}
+
+document.querySelectorAll('.admin-tab').forEach(button => {
+  button.addEventListener('click', () => {
+    const tab = button.dataset.adminTab;
+
+    document.querySelectorAll('.admin-tab').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    document.querySelectorAll('.admin-panel').forEach(panel => {
+      panel.classList.remove('active');
+      panel.hidden = true;
+    });
+
+    button.classList.add('active');
+
+    const selectedPanel = document.getElementById('admin-' + tab);
+
+    if (selectedPanel) {
+      selectedPanel.hidden = false;
+      selectedPanel.classList.add('active');
+    }
+  });
+});
+
+document.querySelectorAll('.player-subtab').forEach(button => {
+  button.addEventListener('click', () => {
+    const tab = button.dataset.playerTab;
+
+    document.querySelectorAll('.player-subtab').forEach(item => {
+      item.classList.remove('active', 'primary');
+    });
+
+    document.querySelectorAll('.player-subpanel').forEach(panel => {
+      panel.hidden = true;
+    });
+
+    button.classList.add('active', 'primary');
+
+    const selectedPanel = document.getElementById('player-' + tab);
+
+    if (selectedPanel) {
+      selectedPanel.hidden = false;
+    }
+  });
+});
+
+function setAdmin(on, globalAdmin = false) {
+  adminLoggedIn = on;
+  isGlobalAdmin = on && globalAdmin;
+
+  // Exibe ou oculta a área administrativa
+  document.getElementById('adminWorkspace').hidden = !on;
+
+  // Controle das abas exclusivas do administrador geral
+const groupsTab = document.querySelector(
+  '[data-admin-tab="groups"]'
+);
+
+const administratorsTab = document.querySelector(
+  '[data-admin-tab="administrators"]'
+);
+
+if (groupsTab) {
+  groupsTab.hidden = !isGlobalAdmin;
+}
+
+if (administratorsTab) {
+  administratorsTab.hidden = !isGlobalAdmin;
+}
+
+  // Permissões dos painéis de grupos
+  document.getElementById('groupAdminPanel').hidden = !isGlobalAdmin;
+  document.getElementById('adminAccountsPanel').hidden = !isGlobalAdmin;
+
+  const groupsNavBtn = document.getElementById('groupsNavBtn');
+
+  if (groupsNavBtn) {
+    groupsNavBtn.hidden = !isGlobalAdmin;
+  }
+
+  if (isGlobalAdmin) {
+    loadGroupsAdminTable();
+    loadAdminAccountsTable();
+  }
+
+  // Exibe os formulários administrativos
+  document.getElementById('playerAdminPanel').hidden = !on;
+  document.getElementById('seasonAdminPanel').hidden = !on;
+  document.getElementById('tournamentAdminPanel').hidden = !on;
+
+  // Seleciona a primeira aba conforme o nível de acesso
+  const defaultTab = isGlobalAdmin ? 'groups' : 'championships';
+
+  document.querySelectorAll('.admin-tab').forEach(button => {
+    const selected = on && button.dataset.adminTab === defaultTab;
+
+    button.classList.toggle('active', selected);
+  });
+
+  document.querySelectorAll('.admin-panel').forEach(panel => {
+    const selected = on && panel.id === 'admin-' + defaultTab;
+
+    panel.hidden = !selected;
+    panel.classList.toggle('active', selected);
+  });
+
+  renderPlayers();
+  renderSeasons();
+
+  document.getElementById('adminLiveControls').hidden = !on;
+  document.getElementById('logoutBtn').hidden = !on;
+  document.getElementById('loginBtn').hidden = on;
+  document.getElementById('adminEmail').hidden = on;
+  document.getElementById('adminPassword').hidden = on;
+
+  document.getElementById('loginState').textContent =
+    on
+      ? (isGlobalAdmin
+          ? 'Administrador geral conectado'
+          : 'Administrador do grupo conectado')
+      : '';
+
+  if (on) {
+    loadTournamentAdminData();
+  }
+}
+
+async function verifyAdminSession() {
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error || !session) {
+    setAdmin(false);
+    return;
+  }
+
+  const access = await checkAdminAccess(session.user.id);
+
+  if (!access.authorized) {
+    setAdmin(false);
+
+    document.getElementById('loginState').textContent =
+      access.error
+        ? 'Erro ao verificar permissões: ' + access.error
+        : 'Sem permissão administrativa para o grupo selecionado.';
+
+    return;
+  }
+
+  setAdmin(true, access.global);
+}
+
+document.getElementById('loginBtn').onclick = async () => {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const msg = document.getElementById('loginMsg');
+
+  if (!email || !password) {
+    msg.textContent = 'Informe seu e-mail e sua senha.';
+    return;
+  }
+
+  msg.textContent = 'Verificando acesso...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    msg.textContent = 'Não foi possível entrar. Confira e-mail e senha.';
+    return;
+  }
+
+  const access = await checkAdminAccess(data.user.id);
+
+  if (!access.authorized) {
+    setAdmin(false);
+    await supabaseClient.auth.signOut();
+
+    msg.textContent = access.error
+      ? 'Erro ao verificar permissões: ' + access.error
+      : 'Usuário autenticado, mas sem permissão para o grupo selecionado.';
+
+    return;
+  }
+
+  setAdmin(true, access.global);
+
+  msg.textContent = 'Acesso autorizado!';
+  document.getElementById('adminEmail').value = '';
+  document.getElementById('adminPassword').value = '';
+};
+
+document.getElementById('logoutBtn').onclick = async () => {
+  await supabaseClient.auth.signOut();
+
+  setAdmin(false);
+
+  document.getElementById('loginMsg').textContent =
+    'Você saiu da administração.';
+};
+  
+async function startApp() {
+  await loadGroups();
+
+  if (currentGroupId) {
+    loadPlayers();
+    loadSeasons();
+    loadTournamentAdminData();
+  }
+
+  verifyAdminSession();
+  renderClock();
+}
+
+startApp();
+
+</script>
+</body>
+</html>
