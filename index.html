@@ -1336,7 +1336,7 @@ async function loadSeasons() {
     .from('seasons')
     .select('id, name, season_number, start_date, end_date, planned_tournaments, status')
     .eq('group_id', currentGroupId)
-    .order('season_number', { ascending: true });
+    .order('season_number', { ascending: false });
 
   if (error) {
     seasonsTableBody.innerHTML =
