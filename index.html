@@ -415,13 +415,14 @@
                 <tr>
                   <th>Jogador</th>
                   <th>Apelido</th>
-                  <th>Inscrição</th>
+                  <th>Presença</th>
+                  <th>Pontualidade</th>
                   <th>Ação</th>
                 </tr>
               </thead>
               <tbody id="tournamentPlayersTableBody">
                 <tr>
-                  <td colspan="4" class="muted">
+                  <td colspan="5" class="muted">
                     Selecione um torneio.
                   </td>
                 </tr>
@@ -1548,11 +1549,11 @@ async function loadRegistrationOptions() {
   let registeredPlayerIds = [];
 
   if (selectedTournamentId) {
-    const { data: registrations, error: registrationError } =
-      await supabaseClient
-        .from('tournament_players')
-        .select('player_id')
-        .eq('tournament_id', selectedTournamentId);
+      const { data: registrations, error: registrationError } =
+        await supabaseClient
+          .from('registrations')
+          .select('player_id')
+          .eq('tournament_id', selectedTournamentId);
 
     if (registrationError) {
       document.getElementById('registrationMsg').textContent =
@@ -1582,80 +1583,116 @@ async function loadRegistrationOptions() {
     });
 }
 
-async function loadTournamentPlayers() {
-  const tournamentId =
-    document.getElementById('registrationTournament').value;
-
-  const tbody =
-    document.getElementById('tournamentPlayersTableBody');
-
-  if (!tournamentId) {
-    tbody.innerHTML =
-      '<tr><td colspan="4" class="muted">Selecione um torneio.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML =
-    '<tr><td colspan="4" class="muted">Carregando inscritos...</td></tr>';
-
-  const { data: registrations, error } = await supabaseClient
-    .from('tournament_players')
-    .select('id, created_at, player_id')
-    .eq('tournament_id', tournamentId)
-    .eq('group_id', currentGroupId);
-
-  if (error) {
-    tbody.innerHTML =
-      '<tr><td colspan="4">Erro ao carregar inscritos.</td></tr>';
-
-    document.getElementById('registrationMsg').textContent =
-      'Erro: ' + error.message;
-    return;
-  }
-
-  if (!registrations || registrations.length === 0) {
-    tbody.innerHTML =
-      '<tr><td colspan="4" class="muted">Nenhum jogador inscrito.</td></tr>';
-    return;
-  }
-
-  const playerIds = registrations.map(item => item.player_id);
-
-  const { data: players, error: playerError } = await supabaseClient
-    .from('players')
-    .select('id, name, surname, nickname')
-    .in('id', playerIds);
-
-  if (playerError) {
-    tbody.innerHTML =
-      '<tr><td colspan="4">Erro ao carregar dados dos jogadores.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = '';
-
-  registrations.forEach(registration => {
-    const player = (players || []).find(
-      item => item.id === registration.player_id
-    );
-
-    if (!player) return;
-
-    const tr = document.createElement('tr');
-
-    tr.innerHTML = `
-      <td>${player.name} ${player.surname || ''}</td>
-      <td>${player.nickname || '-'}</td>
-      <td>Inscrito</td>
-      <td>
-        <button type="button" class="btn primary" data-registration-delete="${registration.id}">Remover</button>
-      </td>
-    `;
-
-    tbody.appendChild(tr);
-  });
-}
-
+    async function loadTournamentPlayers() {
+      const tournamentId =
+        document.getElementById('registrationTournament').value;
+    
+      const tbody =
+        document.getElementById('tournamentPlayersTableBody');
+    
+      if (!tournamentId) {
+        tbody.innerHTML =
+          '<tr><td colspan="5" class="muted">Selecione um torneio.</td></tr>';
+        return;
+      }
+    
+      tbody.innerHTML =
+        '<tr><td colspan="5" class="muted">Carregando inscritos...</td></tr>';
+    
+      const { data: registrations, error } = await supabaseClient
+        .from('registrations')
+        .select('id, player_id, is_present, punctuality_bonus_awarded')
+        .eq('tournament_id', tournamentId);
+    
+      if (error) {
+        tbody.innerHTML =
+          '<tr><td colspan="5">Erro ao carregar inscritos.</td></tr>';
+    
+        document.getElementById('registrationMsg').textContent =
+          'Erro: ' + error.message;
+        return;
+      }
+    
+      if (!registrations || registrations.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="5" class="muted">Nenhum jogador inscrito.</td></tr>';
+        return;
+      }
+    
+      const playerIds = registrations.map(item => item.player_id);
+    
+      const { data: players, error: playerError } = await supabaseClient
+        .from('players')
+        .select('id, name, surname, nickname')
+        .in('id', playerIds);
+    
+      if (playerError) {
+        tbody.innerHTML =
+          '<tr><td colspan="5">Erro ao carregar dados dos jogadores.</td></tr>';
+        return;
+      }
+    
+      const tournament = tournamentsData.find(
+        item => item.id === tournamentId
+      );
+    
+      const hasPunctualityBonus =
+        tournament && tournament.has_punctuality_bonus;
+    
+      tbody.innerHTML = '';
+    
+      registrations.forEach(registration => {
+        const player = (players || []).find(
+          item => item.id === registration.player_id
+        );
+    
+        if (!player) return;
+    
+        const tr = document.createElement('tr');
+    
+        
+        tr.innerHTML = `
+          <td>${escapePlayer(player.name)} ${escapePlayer(player.surname || '')}</td>
+          <td>${escapePlayer(player.nickname || '-')}</td>
+          <td>
+            ${
+              registration.is_present
+                ? '<span class="tag">Presente</span>'
+                : `<button
+                    type="button"
+                    class="btn primary"
+                    data-registration-presence="${registration.id}"
+                  >Confirmar presença</button>`
+            }
+          </td>
+          <td>
+            ${
+              !hasPunctualityBonus
+                ? 'Não disponível'
+                : registration.punctuality_bonus_awarded
+                  ? '<span class="tag">Concedido</span>'
+                  : registration.is_present
+                    ? `<button
+                        type="button"
+                        class="btn primary"
+                        data-registration-bonus="${registration.id}"
+                      >Conceder bônus</button>`
+                    : 'Aguardando presença'
+            }
+          </td>
+          <td>
+            <button
+              type="button"
+              class="btn primary"
+              data-registration-delete="${registration.id}"
+            >Remover</button>
+          </td>
+        `;
+            
+        tbody.appendChild(tr);
+      });
+    }
+  
 document.getElementById('registrationTournament').addEventListener(
   'change',
   async () => {
@@ -1711,38 +1748,81 @@ document.getElementById('registerPlayerBtn').addEventListener(
   }
 );
 
-document.getElementById('tournamentPlayersTableBody').addEventListener(
-  'click',
-  async event => {
-    const button = event.target.closest('[data-registration-delete]');
-
-    if (!button) return;
-
-    const registrationId = button.dataset.registrationDelete;
-
-    if (!confirm('Deseja realmente remover a inscrição deste jogador?')) {
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from('tournament_players')
-      .delete()
-      .eq('id', registrationId)
-      .eq('group_id', currentGroupId);
-
-    const msg = document.getElementById('registrationMsg');
-
-    if (error) {
-      msg.textContent = 'Erro ao remover inscrição: ' + error.message;
-      return;
-    }
-
-    msg.textContent = 'Inscrição removida com sucesso!';
-
-    await loadRegistrationOptions();
-    await loadTournamentPlayers();
-  }
-);
+      document.getElementById('tournamentPlayersTableBody').addEventListener(
+        'click',
+        async event => {
+          const msg = document.getElementById('registrationMsg');
+      
+          const presenceButton = event.target.closest(
+            '[data-registration-presence]'
+          );
+      
+          if (presenceButton) {
+            if (!adminLoggedIn) {
+              msg.textContent = 'Apenas administradores podem confirmar presença.';
+              return;
+            }
+      
+            const registrationId =
+              presenceButton.dataset.registrationPresence;
+      
+            const tournamentId =
+              document.getElementById('registrationTournament').value;
+      
+            const { error } = await supabaseClient
+              .from('registrations')
+              .update({ is_present: true })
+              .eq('id', registrationId)
+              .eq('tournament_id', tournamentId);
+      
+            if (error) {
+              msg.textContent =
+                'Erro ao confirmar presença: ' + error.message;
+              return;
+            }
+      
+            msg.textContent = 'Presença confirmada com sucesso!';
+      
+            await loadTournamentPlayers();
+            return;
+          }
+      
+          const deleteButton = event.target.closest(
+            '[data-registration-delete]'
+          );
+      
+          if (!deleteButton) return;
+      
+          if (!adminLoggedIn) {
+            msg.textContent = 'Apenas administradores podem remover inscrições.';
+            return;
+          }
+      
+          const registrationId =
+            deleteButton.dataset.registrationDelete;
+      
+          if (!confirm('Deseja realmente remover a inscrição deste jogador?')) {
+            return;
+          }
+      
+          const { error } = await supabaseClient.rpc(
+            'unregister_tournament_player',
+            {
+              p_registration_id: registrationId
+            }
+          );
+      
+          if (error) {
+            msg.textContent = 'Erro ao remover inscrição: ' + error.message;
+            return;
+          }
+      
+          msg.textContent = 'Inscrição removida com sucesso!';
+      
+          await loadRegistrationOptions();
+          await loadTournamentPlayers();
+        }
+      );
 
 // GERENCIAMENTO DE TORNEIOS
 
@@ -1917,7 +1997,16 @@ ${t.status === 'finished' || t.status === 'live' ? `
     console.error(seasonError);
   }
 
-  alert('Torneio iniciado com sucesso!');
+  const dateError = await updateSeasonStartDate(seasonId);
+
+  if (dateError) {
+    alert(
+      'Torneio iniciado, mas houve erro ao atualizar as datas do campeonato: ' +
+      dateError.message
+    );
+  } else {
+    alert('Torneio iniciado com sucesso!');
+  }
 
   await loadTournaments();
   await loadSeasons();
@@ -1983,7 +2072,17 @@ if (seasonError) {
   console.error(seasonError);
   return;
 }
-  alert('Torneio devolvido para EM PLANEJAMENTO com sucesso!');
+
+  const dateError = await updateSeasonStartDate(seasonId);
+
+  if (dateError) {
+    alert(
+      'Torneio reiniciado, mas houve erro ao atualizar as datas do campeonato: ' +
+      dateError.message
+    );
+  } else {
+    alert('Torneio devolvido para EM PLANEJAMENTO com sucesso!');
+  }
 
   await loadTournaments();
   await loadSeasons();
@@ -2255,24 +2354,57 @@ document.getElementById('tournamentSeason').addEventListener(
   }
 );
 
-async function updateSeasonStartDate(seasonId) {
-  const { data, error } = await supabaseClient
-    .from('tournaments')
-    .select('scheduled_at')
-    .eq('season_id', seasonId)
-    .eq('group_id', currentGroupId)
-    .order('scheduled_at', { ascending: true })
-    .limit(1);
 
-  if (error) {
-    console.error('Erro ao consultar torneios:', error);
-    return error;
+async function updateSeasonStartDate(seasonId) {
+  const { data: season, error: seasonError } = await supabaseClient
+    .from('seasons')
+    .select('status, end_date')
+    .eq('id', seasonId)
+    .eq('group_id', currentGroupId)
+    .single();
+
+  if (seasonError) {
+    console.error('Erro ao consultar campeonato:', seasonError);
+    return seasonError;
+  }
+
+  if (season.status === 'planned') {
+    const { error } = await supabaseClient
+      .from('seasons')
+      .update({
+        start_date: null,
+        end_date: null
+      })
+      .eq('id', seasonId)
+      .eq('group_id', currentGroupId);
+
+    if (error) {
+      console.error('Erro ao limpar datas:', error);
+      return error;
+    }
+
+    return null;
+  }
+
+  const { data: tournaments, error: tournamentsError } =
+    await supabaseClient
+      .from('tournaments')
+      .select('scheduled_at')
+      .eq('season_id', seasonId)
+      .eq('group_id', currentGroupId)
+      .not('scheduled_at', 'is', null)
+      .order('scheduled_at', { ascending: true })
+      .limit(1);
+
+  if (tournamentsError) {
+    console.error('Erro ao consultar torneios:', tournamentsError);
+    return tournamentsError;
   }
 
   let startDate = null;
 
-  if (data && data.length > 0) {
-    const date = new Date(data[0].scheduled_at);
+  if (tournaments && tournaments.length > 0) {
+    const date = new Date(tournaments[0].scheduled_at);
 
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -2283,12 +2415,15 @@ async function updateSeasonStartDate(seasonId) {
 
   const { error: updateError } = await supabaseClient
     .from('seasons')
-    .update({ start_date: startDate })
+    .update({
+      start_date: startDate,
+      end_date: season.status === 'active' ? null : season.end_date
+    })
     .eq('id', seasonId)
     .eq('group_id', currentGroupId);
 
   if (updateError) {
-    console.error('Erro ao atualizar data de início:', updateError);
+    console.error('Erro ao atualizar datas do campeonato:', updateError);
     return updateError;
   }
 
