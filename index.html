@@ -28,816 +28,830 @@
       </nav>
     </header>
     <main>
-    <section class="page active" id="page-championships">
-      <div class="eyebrow">Temporadas e histórico</div>
-      <h1>Campeonatos</h1>
-      <p class="sub">Classificação da temporada, resultados de cada torneio e desempenho histórico.</p>
-
-<div class="toolbar"><select class="select" id="season"><option value="1">Campeonato 1</option><option value="2">Campeonato 2</option><option value="3">Campeonato 3</option></select><div class="switch"><button class="active" id="seasonBtn">Temporada</button><button id="allBtn">Todos os Campeonatos</button><button id="champBtn">Campeões</button></div></div>
-<div id="seasonView"><div class="card" style="margin-bottom:16px"><div class="cardhead"><div><h2 id="seasonTitle">Campeonato 1</h2><div class="muted">10 torneios · 5 etapas · descarte dos 2 piores somente a partir de 3 torneios</div></div><span class="tag">Temporada selecionada</span></div><div class="pills"><span class="pill">Campeão: Vinicius</span><span class="pill">Campeão de pódios: Rafael</span><span class="pill">Fundo acumulado: R$ 200,00</span></div></div>
-<div class="grid season-grid"><div class="card"><div class="cardhead"><h2>Ranking de pontos</h2><span class="tag">Até 2 descartes</span></div><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="seasonPoints"></tbody></table></div></div>
-<div class="card"><div class="cardhead"><h2>Ranking de pódios</h2><span class="tag">Temporada</span></div><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="seasonPodiums"></tbody></table></div></div>
-<div class="card section-gap"><div class="cardhead"><div><h2>Consultar torneio</h2><div class="muted">Selecione um dos 10 torneios deste campeonato.</div></div><span class="tag">10 torneios</span></div><div class="tournaments" id="tournaments"></div><div class="result" id="result"><div class="cardhead"><h2 id="resultTitle">Torneio 1</h2><span class="tag">Resultado demonstrativo</span></div><div class="stats"><div class="stat"><small>Entradas</small><b>R$ 120</b></div><div class="stat"><small>Rebuys</small><b>1</b></div><div class="stat"><small>Premiação</small><b>R$ 120</b></div></div><div class="scroll"><table><thead><tr><th>Colocação</th><th>Jogador</th><th>Pontos</th><th>Prêmio</th></tr></thead><tbody><tr><td class="rank">1º</td><td class="player">Vinicius</td><td>10</td><td>R$ 84,00</td></tr><tr><td>2º</td><td>Rafael</td><td>7</td><td>R$ 36,00</td></tr><tr><td>3º</td><td>Eduardo</td><td>5</td><td>—</td></tr><tr><td>4º</td><td>Marcos</td><td>3</td><td>—</td></tr><tr><td>5º</td><td>Lucas</td><td>2</td><td>—</td></tr><tr><td>6º</td><td>André</td><td>1</td><td>—</td></tr></tbody></table></div><p class="notice">Dados fictícios para demonstração. O resultado real também terá eliminações e informações financeiras.</p></div></div></div>
-<div class="historic" id="historicView"><div class="card"><div class="cardhead"><div><h2>Melhor de Todos os Tempos</h2><div class="muted">Todos os jogadores que já participaram. Soma apenas os pontos válidos de cada temporada, após os dois descartes.</div></div><span class="tag">Ranking histórico</span></div><div class="stats"><div class="stat"><small>Temporadas concluídas</small><b>3</b></div><div class="stat"><small>Torneios disputados</small><b>30</b></div><div class="stat"><small>Jogadores participantes</small><b>8</b></div></div><div class="grid season-grid"><div class="card"><h2>Ranking de pontos histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="allPoints"></tbody></table></div></div><div class="card"><h2>Ranking de pódios histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="allPodiums"></tbody></table></div></div></div></div></div>
-<div class="historic" id="championsView"><div class="card"><div class="cardhead"><div><h2>Campeões de cada temporada</h2><div class="muted">Histórico dos vencedores dos dois rankings de cada campeonato.</div></div><span class="tag">Hall dos campeões</span></div><table><thead><tr><th>Temporada</th><th>Campeão — pontos</th><th>Campeão — pódios</th></tr></thead><tbody><tr><td>Campeonato 1</td><td>Vinicius</td><td>Rafael</td></tr><tr><td>Campeonato 2</td><td>Rafael</td><td>Eduardo</td></tr><tr><td>Campeonato 3</td><td>Eduardo</td><td>Vinicius</td></tr></tbody></table></div></div>
-</section>
-
-<section class="page" id="page-live">
-  <div class="eyebrow">Painel da partida</div>
-  <div class="cardhead">
-    <div>
-      <h1>Ao Vivo</h1>
-      <p class="sub" id="liveTournamentName">Nenhum torneio em andamento.</p>
-    </div>
-    <button class="btn" id="tvBtn">⛶ Modo TV</button>
-  </div>
-  <div class="live-layout">
-    <div class="card live-main">
-      <div class="level" id="liveLevel">AGUARDANDO TORNEIO</div>
-      <div class="muted">BLINDS</div>
-      <div class="blinds" id="liveBlinds">— / —</div>
-      <div class="clock" id="clock">00:00</div>
-      <div class="muted">TEMPO RESTANTE</div>
-      <div class="live-next" id="liveNext">Aguardando início do torneio.</div>
-      <div class="admin-live-controls" id="adminLiveControls" hidden>
-        <div class="control-title">CONTROLES DO ORGANIZADOR</div>
-        <div class="control-buttons">
-          <button class="btn primary" id="startClock">▶ Iniciar</button>
-          <button class="btn" id="pauseClock">Ⅱ Pausar</button>
-          <button class="btn" id="resetClock">↺ Reiniciar</button>
-        </div>
-        <div class="control-buttons">
-          <button class="btn" id="prevLevel">− Voltar nível</button>
-          <button class="btn" id="nextLevel">+ Avançar nível</button>
-        </div>
-        <p class="notice">Controles disponíveis para o administrador.</p>
-      </div>
-      <div class="live-data">
-        <div class="stat">
-          <small>Jogadores</small>
-          <b id="livePlayers">—</b>
-        </div>
-        <div class="stat">
-          <small>Fichas em jogo</small>
-          <b id="liveChips">—</b>
-        </div>
-        <div class="stat">
-          <small>Entradas</small>
-          <b id="liveEntries">—</b>
-        </div>
-        <div class="stat">
-          <small>Rebuys</small>
-          <b id="liveRebuys">—</b>
-        </div>
-        <div class="stat">
-          <small>Fundo campeonato</small>
-          <b id="liveFund">—</b>
-        </div>
-        <div class="stat">
-          <small>Total em disputa</small>
-          <b id="livePrize">—</b>
-        </div>
-      </div>
-      <div class="card section-gap" style="text-align:left">
-        <h3>Premiação do torneio</h3>
-        <div id="livePrizes">
-          <p class="muted">Aguardando torneio.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="card">
-      <div class="cardhead">
-        <h2>Mãos do Poker</h2>
-        <span class="tag">Maior → menor</span>
-      </div>
-      <div class="hands" id="hands"></div>
-    </aside>
-  </div>
-  <p class="notice" id="liveStatusMessage">O painel está aguardando o início de um torneio.</p>
-</section>
-<section class="page" id="page-players">
-  <div class="eyebrow">Histórico e desempenho</div>
-  <h1>Jogadores</h1>
-  <p class="sub">Consulte o histórico dos participantes e os confrontos entre jogadores.</p>
-  <div class="toolbar">
-    <button class="btn primary player-subtab active" data-player-tab="history">
-      Histórico dos participantes
-    </button>
-    <button class="btn player-subtab" data-player-tab="duels">
-      Confrontos 1x1
-    </button>
-  </div>
-  <div class="player-subpanel" id="player-history">
-    <div class="card section-gap">
-      <h2>Histórico dos participantes</h2>
-      <div class="toolbar">
-        <select class="select" id="playerSelect">
-          <option value="">Selecione um jogador</option>
-        </select>
-      </div>
-      <h3 id="playerName">Nenhum jogador selecionado</h3>
-      <div id="playerProfile" class="muted">Selecione um participante para consultar seu perfil e histórico.</div>
-    </div>
-  </div>
-  <div class="player-subpanel" id="player-duels" hidden>
-    <div class="eyebrow">Histórico de eliminações</div>
-    <h2>Confrontos 1x1</h2>
-    <p class="sub">Compare dois jogadores e veja quem eliminou quem e em qual colocação o eliminado terminou.</p>
-    <div class="toolbar">
-      <select class="select">
-        <option>Vinicius</option>
-        <option>Rafael</option>
-        <option>Eduardo</option>
-      </select>
-      <span class="muted">contra</span>
-      <select class="select">
-        <option>Rafael</option>
-        <option>Vinicius</option>
-        <option>Marcos</option>
-      </select>
-      <button class="btn primary">Consultar confronto</button>
-    </div>
-    <div class="card">
-      <h2>Histórico do confronto</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Campeonato</th>
-            <th>Torneio</th>
-            <th>Eliminou</th>
-            <th>Foi eliminado</th>
-            <th>Colocação final</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Campeonato 1</td>
-            <td>Torneio 2</td>
-            <td>Vinicius</td>
-            <td>Rafael</td>
-            <td>3º</td>
-          </tr>
-          <tr>
-            <td>Campeonato 2</td>
-            <td>Torneio 4</td>
-            <td>Rafael</td>
-            <td>Vinicius</td>
-            <td>2º</td>
-          </tr>
-          <tr>
-            <td>Campeonato 3</td>
-            <td>Torneio 1</td>
-            <td>Vinicius</td>
-            <td>Rafael</td>
-            <td>5º</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="notice">Também será possível filtrar por temporada ou consultar o histórico total.</p>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="page-rules"><div class="eyebrow">Regulamento</div><h1>Regras</h1><p class="sub">Regras gerais dos campeonatos e torneios.</p><div class="rule-list"><div class="rule"><b>Formato</b>10 torneios por campeonato, distribuídos em 5 etapas, com dois torneios por noite.</div><div class="rule"><b>Buy-in e fichas</b>Entrada de R$ 20 por jogador e stack inicial de 10.000 fichas.</div><div class="rule"><b>Pontualidade</b>Bônus de 1.000 fichas para quem estiver presente no horário definido para início.</div><div class="rule"><b>Entrada tardia</b>Permitida até o fim do nível 4.</div><div class="rule"><b>Rebuy</b>Permitido no Torneio 1 até o fim do nível 4. Torneio 2 sem rebuy.</div><div class="rule"><b>Premiação</b>70% para o primeiro e 30% para o segundo. R$ 20 fixos por torneio vão para o fundo do campeonato.</div><div class="rule"><b>Pontuação</b>1º: 10 pontos; 2º: 7; 3º: 5; 4º: 3; 5º: 2; 6º em diante: 1; ausência: 0.</div><div class="rule"><b>Ranking da temporada</b>Descartam-se os dois piores resultados dos 10 torneios. Desempates seguem o regulamento completo.</div><div class="rule"><b>Heads-up</b>Com 70% ou mais das fichas, vitória imediata. Abaixo disso, acordo ou disputa de mais 10 blinds; persistindo, vence quem tiver mais fichas.</div><div class="rule"><b>Fundo final</b>50% para campeão do ranking de pontos e 50% para campeão do ranking de pódios.</div></div></section>
-
-<section class="page" id="page-admin">
-  <div class="eyebrow">Acesso restrito ao organizador</div>
-  <h1>Administração</h1>
-  <p class="sub">Gerenciamento do Poker 8569.</p>
-  <div class="card section-gap">
-    <h2>Acesso administrativo</h2>
-    <div class="formrow">
-      <input type="email" id="adminEmail" placeholder="E-mail de administrador" autocomplete="username">
-      <input type="password" id="adminPassword" placeholder="Senha de administrador" autocomplete="current-password">
-      <button class="btn primary" id="loginBtn">Entrar</button>
-      <button class="btn" id="logoutBtn" hidden>Sair</button>
-    </div>
-    <p class="notice" id="loginMsg">Entre com sua conta administrativa.</p>
-    <div class="login-state" id="loginState"></div>
-  </div>
-  <div id="adminWorkspace" hidden>
-    <div class="card section-gap">
-      <h2>Gerenciamento</h2>
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-admin-tab="groups">Grupos</button>
-        <button class="admin-tab" data-admin-tab="administrators">Administradores</button>
-        <button class="admin-tab" data-admin-tab="championships">Campeonatos</button>
-        <button class="admin-tab" data-admin-tab="tournaments">Torneios</button>
-        <button class="admin-tab" data-admin-tab="players">Jogadores</button>
-        <button class="admin-tab" data-admin-tab="finance">Financeiro</button>
-      </div>
-    </div>
-    <div class="admin-content">     
-      <div class="admin-panel active" id="admin-groups">
-        <div class="card section-gap" id="groupAdminPanel" hidden>
-          <h2>Gerenciar Grupos</h2>
-          <div class="formrow">
-            <input type="text" id="groupName" placeholder="Nome do novo grupo" maxlength="60">
-            <button class="btn primary" id="saveGroupBtn">Cadastrar Grupo</button>
-            <button class="btn" id="cancelGroupEditBtn" hidden>Cancelar Edição</button>
-          </div>
-          <p class="notice" id="groupFormMsg">Cadastre e gerencie os grupos do Poker 8569.</p>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Grupo</th>
-                  <th>Identificador</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="groupsTableBody">
-                <tr>
-                  <td colspan="3" class="muted">Carregando grupos...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div> 
-      </div>
-      <div class="admin-panel" id="admin-administrators" hidden>
-        <div class="card section-gap" id="adminAccountsPanel" hidden>
-          <h2>Gerenciar administradores</h2>
-          <h3>Cadastrar administrador</h3>
-          <div class="formrow">
-            <input type="email" id="newAdminEmail" placeholder="E-mail do administrador">      
-            <input type="password" id="newAdminPassword" placeholder="Senha inicial (mínimo 8 caracteres)">
-            <button class="btn primary" id="createAdminBtn">Criar administrador</button>
-          </div>
-          <p class="notice" id="adminAccountsMsg">Cadastre e gerencie as contas dos administradores dos grupos.</p>
-          <h3>Administradores cadastrados</h3>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>E-mail</th>
-                  <th>Grupos vinculados</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="adminAccountsTableBody">
-                <tr>
-                  <td colspan="3" class="muted">Carregando administradores...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Vincular administrador a grupo</h3>
-          <div class="formrow">
-            <select id="adminAccountSelect">
-              <option value="">Selecione um administrador</option>
-            </select>
-            <select id="adminGroupSelect">
-              <option value="">Selecione um grupo</option>
-            </select>
-            <button class="btn primary" id="linkAdminGroupBtn">Vincular</button>
-            <button class="btn" id="unlinkAdminGroupBtn">Desvincular</button>
-          </div>
-        </div>
-      </div>
-      <div class="admin-panel" id="admin-championships" hidden>
-        <div class="card section-gap" id="seasonAdminPanel" hidden>
-          <div class="cardhead">
-            <div>
-              <h2>Gerenciar campeonatos</h2>
-              <div class="muted">Cadastro e administração das temporadas.</div>
-            </div>
-            <span class="tag">Administração</span>
-          </div>
-          <h3 id="seasonFormTitle">Cadastrar Campeonato</h3>
-          <div class="formrow">
-            <input type="text" id="seasonName" placeholder="Nome do campeonato">
-          </div>
-          <div class="formrow">
-            <input type="number" id="seasonPlannedTournaments" min="1" max="100" value="10" placeholder="Torneios previstos">
-            <button class="btn primary" id="saveSeasonBtn">Cadastrar Campeonato</button>
-            <button class="btn" id="cancelSeasonEditBtn" hidden>Cancelar Edição</button>
-          </div>
-          <p class="notice" id="seasonFormMsg">Informe o nome, a data de início e a quantidade prevista de torneios.</p>
-          <div class="divider"></div>       
-          <h3>Campeonatos cadastrados</h3>     
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nº</th>
-                  <th>Campeonato</th>
-                  <th>Início</th>
-                  <th>Torneios previstos</th>
-                  <th>Status</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="seasonsTableBody">
-                <tr>
-                  <td colspan="6" class="muted">Carregando campeonatos...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>     
-      </div>
-      <div class="admin-panel" id="admin-tournaments" hidden>
-        <div class="card section-gap" id="tournamentAdminPanel" hidden>
-          <div class="cardhead">
-            <div>
-              <h2>Gerenciar torneios</h2>
-              <div class="muted">Cadastre os torneios de cada campeonato.</div>
-            </div>
-            <span class="tag">Administração</span>
-          </div>
-          <h3>Cadastrar torneio</h3>
-          <div class="formrow">
-            <select id="tournamentSeason">
-              <option value="">Selecione o campeonato</option>
-            </select>
-            <input type="datetime-local" id="tournamentDate">
-          </div>
-          <div class="formrow">
-            <input type="text" id="tournamentTitle" placeholder="Nome do torneio">
-          </div>
-          <div class="formrow">
-            <input type="text" id="tournamentBuyIn" inputmode="decimal" placeholder="Valor da entrada (R$)">
-            <input type="text" id="tournamentRebuy" inputmode="decimal" placeholder="Valor do rebuy (R$)" disabled>
-            <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
-               <input type="checkbox" id="tournamentHasRebuy" style="width:auto;margin:0">Rebuy
-            </label>
-          </div>  
-          <div class="formrow">
-            <input type="number" id="tournamentInitialStack" min="1" step="1" placeholder="Stack inicial (fichas)">
-          </div>
-          <div class="formrow">
-            <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
-              <input type="checkbox" id="tournamentHasPunctualityBonus" style="width:auto;margin:0">Bônus de pontualidade
-            </label>
-            <input type="number" id="tournamentPunctualityBonus" min="1" step="1" placeholder="Bônus em fichas" disabled>
-          </div>
-          <button class="btn primary" id="saveTournamentBtn">Cadastrar torneio</button>
-          <p class="notice" id="tournamentFormMsg">Selecione o campeonato e informe a data e o horário.</p>
-          <div class="divider"></div>
-          <h3>Torneios cadastrados</h3>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nº</th>
-                  <th>Nome</th>
-                  <th>Data e horário</th>
-                  <th>Campeonato</th>
-                  <th>Buy-in</th>
-                  <th>Rebuy</th>
-                  <th>Status</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tournamentsTableBody">
-                <tr>
-                  <td colspan="8" class="muted">Carregando torneios...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Inscrição de jogadores</h3>
-          <div class="formrow">
-            <select id="registrationTournament">
-              <option value="">Selecione o torneio</option>
-            </select>
-            <select id="registrationPlayer">
-              <option value="">Selecione o jogador</option>
-            </select>
-            <button class="btn primary" id="registerPlayerBtn">Inscrever jogador</button>
-          </div>
-          <p class="notice" id="registrationMsg">Selecione um torneio para gerenciar os participantes.</p>
-          <h3>Jogadores inscritos</h3>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Jogador</th>
-                  <th>Apelido</th>
-                  <th>Presença</th>
-                  <th>Pontualidade</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tournamentPlayersTableBody">
-                <tr>
-                  <td colspan="5" class="muted">
-                    Selecione um torneio.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <div class="admin-panel" id="admin-players" hidden>
-        <div class="card section-gap" id="playerAdminPanel" hidden>
-          <h2>Cadastrar jogador</h2>
-          <div class="formrow">
-            <input type="text" id="playerFirstName" placeholder="Nome" maxlength="60">
-            <input type="text" id="playerSurname" placeholder="Sobrenome" maxlength="80">
-          </div>  
-          <div class="formrow">
-            <input type="text" id="playerNickname" placeholder="Apelido (identificação nos torneios)" maxlength="40">
-          </div>   
-          <div class="formrow">
-            <button class="btn primary" id="savePlayerBtn">Cadastrar jogador</button>
-            <button class="btn" id="cancelEditBtn" hidden>Cancelar edição</button>
-          </div>   
-          <p class="notice" id="playerFormMsg">Preencha os dados para cadastrar um jogador.</p>
-        </div>   
-        <div class="grid season-grid">
-          <div class="card">
-            <div class="cardhead">
-              <h2>Jogadores cadastrados</h2>
-              <span class="tag">Lista geral</span>
-            </div>      
-            <input type="text" id="playerSearch" placeholder="Buscar jogador..." style="width:100%;margin-bottom:14px">   
-            <div class="scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Código</th>
-                    <th>Jogador</th>
-                    <th>Apelido</th>
-                    <th>Status</th>
-                    <th>Ação</th>
-                  </tr>
-                </thead>
-                <tbody id="playersTableBody">
-                  <tr><td colspan="5" class="muted">Carregando jogadores...</td></tr>
-                </tbody>
-              </table>
-            </div>      
-            <p class="notice" id="playersListMsg"></p>
-          </div>
-        </div>
-      </div>
-      <div class="admin-panel" id="admin-finance" hidden>
-        <div class="eyebrow">Entradas e premiações</div>
-        <h2>Financeiro</h2>
-        <p class="sub">Consulta dos valores arrecadados, premiações e fundo acumulado.</p>    
-        <div class="toolbar">
-          <select class="select">
-            <option>Todos os campeonatos</option>
-            <option>Campeonato 1</option>
-            <option>Campeonato 2</option>
-          </select>
-          <select class="select">
-            <option>Todos os torneios</option>
-            <option>Torneio 1</option>
-            <option>Torneio 2</option>
-          </select>
-        </div>   
-        <div class="stats">
-          <div class="stat">
-            <small>Entradas arrecadadas</small>
-            <b>R$ 1.200</b>
-          </div>
-          <div class="stat">
-            <small>Rebuys</small>
-            <b>R$ 160</b>
-          </div>
-          <div class="stat">
-            <small>Fundo acumulado</small>
-            <b>R$ 200</b>
-          </div>
-        </div>     
-        <div class="card">
-          <h3>Movimentação por torneio</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Campeonato</th>
-                <th>Torneio</th>
-                <th>Entradas</th>
-                <th>Rebuys</th>
-                <th>Fundo</th>
-                <th>Premiação</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>1</td>
-                <td>R$ 120</td>
-                <td>R$ 20</td>
-                <td>R$ 20</td>
-                <td>R$ 120</td>
-              </tr>
-              <tr>
-                <td>1</td>
-                <td>2</td>
-                <td>R$ 120</td>
-                <td>R$ 0</td>
-                <td>R$ 20</td>
-                <td>R$ 100</td>
-              </tr>
-              <tr>
-                <td>1</td>
-                <td>3</td>
-                <td>R$ 120</td>
-                <td>R$ 20</td>
-                <td>R$ 20</td>
-                <td>R$ 120</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>      
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-<footer>POKER 8569 · Protótipo visual navegável · Dados fictícios para demonstração</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
-<script>
-const SUPABASE_URL = 'https://xfyhdpmmwlqhkvtgtstp.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DqXqfftw8yMfO-5UfalpTA_fsHSakUX';
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-const ADMIN_FUNCTION_URL =
-  'https://xfyhdpmmwlqhkvtgtstp.supabase.co/functions/v1/rapid-function';
-const names=['Vinicius','Rafael','Eduardo','Marcos','Lucas','André','Pedro','Bruno'];
-const sample=[['Vinicius',2,3,2,1,1,1,68],['Rafael',3,2,1,1,1,1,61],['Eduardo',2,1,2,2,1,1,54],['Marcos',1,2,1,2,2,1,43],['Lucas',1,1,2,1,2,2,38],['André',1,1,0,2,2,3,31],['Pedro',0,1,1,1,2,4,24],['Bruno',0,0,1,1,1,6,12]];
-function fillRows(id,rows,showPoints=true){document.getElementById(id).innerHTML=rows.map((r,i)=>`<tr><td class="${i===0?'rank':''}">${i+1}º</td><td class="player">${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v}</td>`).join('')}</tr>`).join('')}
-fillRows('seasonPoints',sample);
-fillRows('seasonPodiums',[...sample].sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]).map(r=>[...r.slice(0,4),r[1]+r[2]+r[3]]),false);
-const histPoints=sample.map((r,i)=>[r[0],[6,5,4,3,2,1,1,0][i],[5,4,4,3,2,1,1,0][i],[4,4,3,2,2,1,0,0][i],[3,3,2,2,1,1,0,0][i],[2,2,2,1,1,0,0,0][i],[18,16,14,12,10,8,6,4][i],[286,254,220,188,164,139,102,76][i]]);
-fillRows('allPoints',histPoints);
-fillRows('allPodiums',[...sample].map((r,i)=>{const a=[12,9,7,5,4,3,2,1][i],b=[8,10,5,6,4,3,3,2][i],c=[5,6,8,4,4,4,3,2][i];return [r[0],a,b,c,a+b+c]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]),false);
-const tourneys=document.getElementById('tournaments');for(let n=1;n<=10;n++){let b=document.createElement('button');b.className='tourney';b.innerHTML=`<strong>TORNEIO ${n}</strong>`;b.onclick=()=>{document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('result').classList.add('show');document.getElementById('resultTitle').textContent=`Campeonato ${document.getElementById('season').value} — Torneio ${n}`};tourneys.appendChild(b)}
-const seasonView=document.getElementById('seasonView'),historic=document.getElementById('historicView'),champions=document.getElementById('championsView');function mode(m){seasonView.style.display=m==='season'?'block':'none';historic.classList.toggle('show',m==='all');champions.classList.toggle('show',m==='champ');['seasonBtn','allBtn','champBtn'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',['season','all','champ'][i]===m));document.getElementById('season').style.display=m==='season'?'block':'none'}document.getElementById('seasonBtn').onclick=()=>mode('season');document.getElementById('allBtn').onclick=()=>mode('all');document.getElementById('champBtn').onclick=()=>mode('champ');document.getElementById('season').onchange=e=>{document.getElementById('seasonTitle').textContent='Campeonato '+e.target.value;document.getElementById('result').classList.remove('show');document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'))};
-document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
-
-  b.classList.add('active');
-
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-
-  document.getElementById('page-'+b.dataset.page).classList.add('active');
-
-  document.body.classList.remove('tv-mode');
-
-  window.scrollTo(0,0);
-
-  if (b.dataset.page === 'live') {
-    loadLiveTournament();
-  }
-});
-
-async function loadLiveTournament() {
-  const nameEl = document.getElementById('liveTournamentName');
-  const levelEl = document.getElementById('liveLevel');
-  const blindsEl = document.getElementById('liveBlinds');
-  const nextEl = document.getElementById('liveNext');
-  const statusEl = document.getElementById('liveStatusMessage');
-  nameEl.textContent = 'Nenhum torneio em andamento.';
-  levelEl.textContent = 'AGUARDANDO TORNEIO';
-  blindsEl.textContent = '— / —';
-  document.getElementById('clock').textContent = '00:00';
-  nextEl.textContent = 'Aguardando início do torneio.';
-
-  document.getElementById('livePlayers').textContent = '—';
-  document.getElementById('liveChips').textContent = '—';
-  document.getElementById('liveEntries').textContent = '—';
-  document.getElementById('liveRebuys').textContent = '—';
-  document.getElementById('liveFund').textContent = '—';
-  document.getElementById('livePrize').textContent = '—';
-  document.getElementById('livePrizes').textContent = 'Aguardando torneio.';
-
-  statusEl.textContent = 'O painel está aguardando o início de um torneio.';
-
-  const { data: tournament, error } = await supabaseClient
-    .from('tournaments')
-    .select('id, number, title, buy_in, rebuy_value, has_rebuy')
-    .eq('group_id', currentGroupId)
-    .eq('status', 'live')
-    .maybeSingle();
-
-  if (error) {
-    statusEl.textContent = 'Erro ao carregar torneio: ' + error.message;
-    console.error(error);
-    return;
-  }
-
-  if (!tournament) {
-    nameEl.textContent = 'Nenhum torneio em andamento.';
-    levelEl.textContent = 'AGUARDANDO TORNEIO';
-    blindsEl.textContent = '— / —';
-    document.getElementById('clock').textContent = '00:00';
-    nextEl.textContent = 'Aguardando início do torneio.';
-
-    document.getElementById('livePlayers').textContent = '—';
-    document.getElementById('liveChips').textContent = '—';
-    document.getElementById('liveEntries').textContent = '—';
-    document.getElementById('liveRebuys').textContent = '—';
-    document.getElementById('liveFund').textContent = '—';
-    document.getElementById('livePrize').textContent = '—';
-
-    document.getElementById('livePrizes').textContent =
-      'Aguardando torneio.';
-
-    statusEl.textContent =
-      'O painel está aguardando o início de um torneio.';
-    return;
-  }
-
-  nameEl.textContent =
-    'Campeonato em andamento · ' + tournament.title;
-
-  const { data: levels, error: levelsError } =
-    await supabaseClient
-      .from('blind_levels')
-      .select('level_number, small_blind, big_blind, duration_seconds, is_break')
-      .eq('tournament_id', tournament.id)
-      .order('level_number', { ascending: true });
-
-  if (levelsError) {
-    statusEl.textContent = 'Erro ao carregar blinds: ' + levelsError.message;
-    console.error(levelsError);
-    return;
-  }
-
- 
-  const { data: clockData, error: clockError } = await supabaseClient
-    .from('live_clock')
-    .select('current_level, remaining_seconds, is_running')
-    .eq('tournament_id', tournament.id)
-    .maybeSingle();
-
-  if (clockError) {
-    statusEl.textContent =
-      'Erro ao carregar relógio: ' + clockError.message;
-    console.error(clockError);
-    return;
-  }
-
-  if (!clockData) {
-    statusEl.textContent =
-      'Relógio ainda não foi inicializado para este torneio.';
-    return;
-  }
-
-  if (levels && levels.length > 0) {
-    const current = levels.find(
-      level => level.level_number === clockData.current_level
-    );
-
-    const next = levels.find(
-      level => level.level_number > clockData.current_level
-    );
-
-    if (current) {
-      levelEl.textContent = current.is_break
-        ? 'INTERVALO'
-        : 'NÍVEL ATUAL · NÍVEL ' + current.level_number;
-
-      blindsEl.textContent = current.is_break
-        ? 'INTERVALO'
-        : Number(current.small_blind).toLocaleString('pt-BR') +
-          ' / ' +
-          Number(current.big_blind).toLocaleString('pt-BR');
-
-      const seconds = Number(clockData.remaining_seconds || 0);
-
-      document.getElementById('clock').textContent =
-        String(Math.floor(seconds / 60)).padStart(2, '0') +
-        ':' +
-        String(seconds % 60).padStart(2, '0');
-
-      nextEl.textContent = next
-        ? next.is_break
-          ? 'Próximo · Intervalo'
-          : 'Próximo nível · ' +
-            Number(next.small_blind).toLocaleString('pt-BR') +
-            ' / ' +
-            Number(next.big_blind).toLocaleString('pt-BR') +
-            ' · Nível ' + next.level_number
-        : 'Último nível cadastrado.';
-    } else {
-      levelEl.textContent = 'NÍVEL NÃO ENCONTRADO';
-      blindsEl.textContent = '— / —';
-      nextEl.textContent = 'Verifique os níveis cadastrados.';
-    }
-  } else {
-    levelEl.textContent = 'BLINDS NÃO CADASTRADOS';
-    blindsEl.textContent = '— / —';
-    nextEl.textContent = 'Nenhum nível encontrado.';
-  }
-
-
-  const { count, error: playersError } = await supabaseClient
-    .from('tournament_players')
-    .select('id', { count: 'exact', head: true })
-    .eq('tournament_id', tournament.id);
-
-  if (playersError) {
-    console.error(playersError);
-  }
-
-  const playerCount = count || 0;
-  const buyIn = Number(tournament.buy_in || 0);
-
-  document.getElementById('livePlayers').textContent = playerCount;
-  document.getElementById('liveEntries').textContent =
-    (playerCount * buyIn).toLocaleString('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    });
-
-  document.getElementById('liveChips').textContent = '—';
-  document.getElementById('liveRebuys').textContent = '—';
-  document.getElementById('liveFund').textContent = '—';
-  document.getElementById('livePrize').textContent = '—';
-
-  document.getElementById('livePrizes').textContent =
-    'Premiação será calculada na próxima etapa.';
-
-  statusEl.textContent =
-    'Dados do Torneio ' + tournament.number + ' carregados.';
-}
+      <section class="page active" id="page-championships">
+        <div class="eyebrow">Temporadas e histórico</div>
+        <h1>Campeonatos</h1>
+        <p class="sub">Classificação da temporada, resultados de cada torneio e desempenho histórico.</p>
   
-const handData=[[['A','♠'],['K','♠'],['Q','♠'],['J','♠'],['10','♠'],'Royal Flush'],[['9','♥'],['8','♥'],['7','♥'],['6','♥'],['5','♥'],'Straight Flush'],[['K','♠'],['K','♥'],['K','♦'],['K','♣'],['4','♠'],'Quadra'],[['Q','♠'],['Q','♥'],['Q','♦'],['8','♣'],['8','♦'],'Full House'],[['A','♦'],['J','♦'],['8','♦'],['5','♦'],['2','♦'],'Flush'],[['9','♠'],['8','♥'],['7','♦'],['6','♣'],['5','♠'],'Sequência'],[['7','♠'],['7','♥'],['7','♦'],['K','♣'],['2','♥'],'Trinca'],[['J','♠'],['J','♦'],['4','♣'],['4','♥'],['A','♠'],'Dois pares'],[['10','♠'],['10','♦'],['K','♥'],['7','♣'],['3','♠'],'Um par'],[['A','♠'],['J','♥'],['8','♦'],['5','♣'],['2','♠'],'Carta alta']];document.getElementById('hands').innerHTML=handData.map(h=>`<div class="hand"><div class="cards">${h.slice(0,5).map(c=>`<span class="playing-card ${['♥','♦'].includes(c[1])?'red':''}">${c[0]}${c[1]}</span>`).join('')}</div><span class="handname">${h[5]}</span></div>`).join('');
-document.getElementById('tvBtn').onclick=()=>{document.body.classList.toggle('tv-mode');document.getElementById('tvBtn').textContent=document.body.classList.contains('tv-mode')?'Sair do modo TV':'⛶ Modo TV'};document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('tv-mode');document.getElementById('tvBtn').textContent='⛶ Modo TV'}});
+        <div class="toolbar"><select class="select" id="season"><option value="1">Campeonato 1</option><option value="2">Campeonato 2</option><option value="3">Campeonato 3</option></select><div class="switch"><button class="active" id="seasonBtn">Temporada</button><button id="allBtn">Todos os Campeonatos</button><button id="champBtn">Campeões</button></div></div>
+        <div id="seasonView"><div class="card" style="margin-bottom:16px"><div class="cardhead"><div><h2 id="seasonTitle">Campeonato 1</h2><div class="muted">10 torneios · 5 etapas · descarte dos 2 piores somente a partir de 3 torneios</div></div><span class="tag">Temporada selecionada</span></div><div class="pills"><span class="pill">Campeão: Vinicius</span><span class="pill">Campeão de pódios: Rafael</span><span class="pill">Fundo acumulado: R$ 200,00</span></div></div>
+        <div class="grid season-grid"><div class="card"><div class="cardhead"><h2>Ranking de pontos</h2><span class="tag">Até 2 descartes</span></div><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="seasonPoints"></tbody></table></div></div>
+        <div class="card"><div class="cardhead"><h2>Ranking de pódios</h2><span class="tag">Temporada</span></div><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="seasonPodiums"></tbody></table></div></div>
+        <div class="card section-gap"><div class="cardhead"><div><h2>Consultar torneio</h2><div class="muted">Selecione um dos 10 torneios deste campeonato.</div></div><span class="tag">10 torneios</span></div><div class="tournaments" id="tournaments"></div><div class="result" id="result"><div class="cardhead"><h2 id="resultTitle">Torneio 1</h2><span class="tag">Resultado demonstrativo</span></div><div class="stats"><div class="stat"><small>Entradas</small><b>R$ 120</b></div><div class="stat"><small>Rebuys</small><b>1</b></div><div class="stat"><small>Premiação</small><b>R$ 120</b></div></div><div class="scroll"><table><thead><tr><th>Colocação</th><th>Jogador</th><th>Pontos</th><th>Prêmio</th></tr></thead><tbody><tr><td class="rank">1º</td><td class="player">Vinicius</td><td>10</td><td>R$ 84,00</td></tr><tr><td>2º</td><td>Rafael</td><td>7</td><td>R$ 36,00</td></tr><tr><td>3º</td><td>Eduardo</td><td>5</td><td>—</td></tr><tr><td>4º</td><td>Marcos</td><td>3</td><td>—</td></tr><tr><td>5º</td><td>Lucas</td><td>2</td><td>—</td></tr><tr><td>6º</td><td>André</td><td>1</td><td>—</td></tr></tbody></table></div><p class="notice">Dados fictícios para demonstração. O resultado real também terá eliminações e informações financeiras.</p></div></div></div>
+        <div class="historic" id="historicView"><div class="card"><div class="cardhead"><div><h2>Melhor de Todos os Tempos</h2><div class="muted">Todos os jogadores que já participaram. Soma apenas os pontos válidos de cada temporada, após os dois descartes.</div></div><span class="tag">Ranking histórico</span></div><div class="stats"><div class="stat"><small>Temporadas concluídas</small><b>3</b></div><div class="stat"><small>Torneios disputados</small><b>30</b></div><div class="stat"><small>Jogadores participantes</small><b>8</b></div></div><div class="grid season-grid"><div class="card"><h2>Ranking de pontos histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">4º</th><th class="num">5º</th><th class="num">6º+</th><th class="num">Pontos válidos</th></tr></thead><tbody id="allPoints"></tbody></table></div></div><div class="card"><h2>Ranking de pódios histórico</h2><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">1º</th><th class="num">2º</th><th class="num">3º</th><th class="num">Total</th></tr></thead><tbody id="allPodiums"></tbody></table></div></div></div></div></div>
+        <div class="historic" id="championsView"><div class="card"><div class="cardhead"><div><h2>Campeões de cada temporada</h2><div class="muted">Histórico dos vencedores dos dois rankings de cada campeonato.</div></div><span class="tag">Hall dos campeões</span></div><table><thead><tr><th>Temporada</th><th>Campeão — pontos</th><th>Campeão — pódios</th></tr></thead><tbody><tr><td>Campeonato 1</td><td>Vinicius</td><td>Rafael</td></tr><tr><td>Campeonato 2</td><td>Rafael</td><td>Eduardo</td></tr><tr><td>Campeonato 3</td><td>Eduardo</td><td>Vinicius</td></tr></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-live">
+        <div class="eyebrow">Painel da partida</div>
+        <div class="cardhead">
+          <div>
+            <h1>Ao Vivo</h1>
+            <p class="sub" id="liveTournamentName">Nenhum torneio em andamento.</p>
+          </div>
+          <button class="btn" id="tvBtn">⛶ Modo TV</button>
+        </div>
+        <div class="live-layout">
+          <div class="card live-main">
+            <div class="level" id="liveLevel">AGUARDANDO TORNEIO</div>
+            <div class="muted">BLINDS</div>
+            <div class="blinds" id="liveBlinds">— / —</div>
+            <div class="clock" id="clock">00:00</div>
+            <div class="muted">TEMPO RESTANTE</div>
+            <div class="live-next" id="liveNext">Aguardando início do torneio.</div>
+            <div class="admin-live-controls" id="adminLiveControls" hidden>
+              <div class="control-title">CONTROLES DO ORGANIZADOR</div>
+              <div class="control-buttons">
+                <button class="btn primary" id="startClock">▶ Iniciar</button>
+                <button class="btn" id="pauseClock">Ⅱ Pausar</button>
+                <button class="btn" id="resetClock">↺ Reiniciar</button>
+              </div>
+              <div class="control-buttons">
+                <button class="btn" id="prevLevel">− Voltar nível</button>
+                <button class="btn" id="nextLevel">+ Avançar nível</button>
+              </div>
+              <p class="notice">Controles disponíveis para o administrador.</p>
+            </div>
+            <div class="live-data">
+              <div class="stat">
+                <small>Jogadores</small>
+                <b id="livePlayers">—</b>
+              </div>
+              <div class="stat">
+                <small>Fichas em jogo</small>
+                <b id="liveChips">—</b>
+              </div>
+              <div class="stat">
+                <small>Entradas</small>
+                <b id="liveEntries">—</b>
+              </div>
+              <div class="stat">
+                <small>Rebuys</small>
+                <b id="liveRebuys">—</b>
+              </div>
+              <div class="stat">
+                <small>Fundo campeonato</small>
+                <b id="liveFund">—</b>
+              </div>
+              <div class="stat">
+                <small>Total em disputa</small>
+                <b id="livePrize">—</b>
+              </div>
+            </div>
+            <div class="card section-gap" style="text-align:left">
+              <h3>Premiação do torneio</h3>
+              <div id="livePrizes">
+                <p class="muted">Aguardando torneio.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="card">
+            <div class="cardhead">
+              <h2>Mãos do Poker</h2>
+              <span class="tag">Maior → menor</span>
+            </div>
+            <div class="hands" id="hands"></div>
+          </aside>
+        </div>
+        <p class="notice" id="liveStatusMessage">O painel está aguardando o início de um torneio.</p>
+      </section>
+      <section class="page" id="page-players">
+        <div class="eyebrow">Histórico e desempenho</div>
+        <h1>Jogadores</h1>
+        <p class="sub">Consulte o histórico dos participantes e os confrontos entre jogadores.</p>
+        <div class="toolbar">
+          <button class="btn primary player-subtab active" data-player-tab="history">pistórico dos participantes</button>
+          <button class="btn player-subtab" data-player-tab="duels">Confrontos 1x1</button>
+        </div>
+        <div class="player-subpanel" id="player-history">
+          <div class="card section-gap">
+            <h2>Histórico dos participantes</h2>
+            <div class="toolbar">
+              <select class="select" id="playerSelect">
+                <option value="">Selecione um jogador</option>
+              </select>
+            </div>
+            <h3 id="playerName">Nenhum jogador selecionado</h3>
+            <div id="playerProfile" class="muted">Selecione um participante para consultar seu perfil e histórico.</div>
+          </div>
+        </div>
+        <div class="player-subpanel" id="player-duels" hidden>
+          <div class="eyebrow">Histórico de eliminações</div>
+          <h2>Confrontos 1x1</h2>
+          <p class="sub">Compare dois jogadores e veja quem eliminou quem e em qual colocação o eliminado terminou.</p>
+          <div class="toolbar">
+            <select class="select">
+              <option>Vinicius</option>
+              <option>Rafael</option>
+              <option>Eduardo</option>
+            </select>
+            <span class="muted">contra</span>
+            <select class="select">
+              <option>Rafael</option>
+              <option>Vinicius</option>
+              <option>Marcos</option>
+            </select>
+            <button class="btn primary">Consultar confronto</button>
+          </div>
+          <div class="card">
+            <h2>Histórico do confronto</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Campeonato</th>
+                  <th>Torneio</th>
+                  <th>Eliminou</th>
+                  <th>Foi eliminado</th>
+                  <th>Colocação final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Campeonato 1</td>
+                  <td>Torneio 2</td>
+                  <td>Vinicius</td>
+                  <td>Rafael</td>
+                  <td>3º</td>
+                </tr>
+                <tr>
+                  <td>Campeonato 2</td>
+                  <td>Torneio 4</td>
+                  <td>Rafael</td>
+                  <td>Vinicius</td>
+                  <td>2º</td>
+                </tr>
+                <tr>
+                  <td>Campeonato 3</td>
+                  <td>Torneio 1</td>
+                  <td>Vinicius</td>
+                  <td>Rafael</td>
+                  <td>5º</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="notice">Também será possível filtrar por temporada ou consultar o histórico total.</p>
+          </div>
+        </div>
+      </section>
+  
+      <section class="page" id="page-rules"><div class="eyebrow">Regulamento</div><h1>Regras</h1><p class="sub">Regras gerais dos campeonatos e torneios.</p><div class="rule-list"><div class="rule"><b>Formato</b>10 torneios por campeonato, distribuídos em 5 etapas, com dois torneios por noite.</div><div class="rule"><b>Buy-in e fichas</b>Entrada de R$ 20 por jogador e stack inicial de 10.000 fichas.</div><div class="rule"><b>Pontualidade</b>Bônus de 1.000 fichas para quem estiver presente no horário definido para início.</div><div class="rule"><b>Entrada tardia</b>Permitida até o fim do nível 4.</div><div class="rule"><b>Rebuy</b>Permitido no Torneio 1 até o fim do nível 4. Torneio 2 sem rebuy.</div><div class="rule"><b>Premiação</b>70% para o primeiro e 30% para o segundo. R$ 20 fixos por torneio vão para o fundo do campeonato.</div><div class="rule"><b>Pontuação</b>1º: 10 pontos; 2º: 7; 3º: 5; 4º: 3; 5º: 2; 6º em diante: 1; ausência: 0.</div><div class="rule"><b>Ranking da temporada</b>Descartam-se os dois piores resultados dos 10 torneios. Desempates seguem o regulamento completo.</div><div class="rule"><b>Heads-up</b>Com 70% ou mais das fichas, vitória imediata. Abaixo disso, acordo ou disputa de mais 10 blinds; persistindo, vence quem tiver mais fichas.</div><div class="rule"><b>Fundo final</b>50% para campeão do ranking de pontos e 50% para campeão do ranking de pódios.</div></div></section>
+  
+      <section class="page" id="page-admin">
+        <div class="eyebrow">Acesso restrito ao organizador</div>
+        <h1>Administração</h1>
+        <p class="sub">Gerenciamento do Poker 8569.</p>
+        <div class="card section-gap">
+          <h2>Acesso administrativo</h2>
+          <div class="formrow">
+            <input type="email" id="adminEmail" placeholder="E-mail de administrador" autocomplete="username">
+            <input type="password" id="adminPassword" placeholder="Senha de administrador" autocomplete="current-password">
+            <button class="btn primary" id="loginBtn">Entrar</button>
+            <button class="btn" id="logoutBtn" hidden>Sair</button>
+          </div>
+          <p class="notice" id="loginMsg">Entre com sua conta administrativa.</p>
+          <div class="login-state" id="loginState"></div>
+        </div>
+        <div id="adminWorkspace" hidden>
+          <div class="card section-gap">
+            <h2>Gerenciamento</h2>
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-admin-tab="groups">Grupos</button>
+              <button class="admin-tab" data-admin-tab="administrators">Administradores</button>
+              <button class="admin-tab" data-admin-tab="championships">Campeonatos</button>
+              <button class="admin-tab" data-admin-tab="tournaments">Torneios</button>
+              <button class="admin-tab" data-admin-tab="players">Jogadores</button>
+              <button class="admin-tab" data-admin-tab="finance">Financeiro</button>
+            </div>
+          </div>
+          <div class="admin-content">     
+            <div class="admin-panel active" id="admin-groups">
+              <div class="card section-gap" id="groupAdminPanel" hidden>
+                <h2>Gerenciar Grupos</h2>
+                <div class="formrow">
+                  <input type="text" id="groupName" placeholder="Nome do novo grupo" maxlength="60">
+                  <button class="btn primary" id="saveGroupBtn">Cadastrar Grupo</button>
+                  <button class="btn" id="cancelGroupEditBtn" hidden>Cancelar Edição</button>
+                </div>
+                <p class="notice" id="groupFormMsg">Cadastre e gerencie os grupos do Poker 8569.</p>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Grupo</th>
+                        <th>Identificador</th>
+                        <th>Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="groupsTableBody">
+                      <tr>
+                        <td colspan="3" class="muted">Carregando grupos...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div> 
+            </div>
+            <div class="admin-panel" id="admin-administrators" hidden>
+              <div class="card section-gap" id="adminAccountsPanel" hidden>
+                <h2>Gerenciar administradores</h2>
+                <h3>Cadastrar administrador</h3>
+                <div class="formrow">
+                  <input type="email" id="newAdminEmail" placeholder="E-mail do administrador">      
+                  <input type="password" id="newAdminPassword" placeholder="Senha inicial (mínimo 8 caracteres)">
+                  <button class="btn primary" id="createAdminBtn">Criar administrador</button>
+                </div>
+                <p class="notice" id="adminAccountsMsg">Cadastre e gerencie as contas dos administradores dos grupos.</p>
+                <h3>Administradores cadastrados</h3>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>E-mail</th>
+                        <th>Grupos vinculados</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminAccountsTableBody">
+                      <tr>
+                        <td colspan="3" class="muted">Carregando administradores...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>Vincular administrador a grupo</h3>
+                <div class="formrow">
+                  <select id="adminAccountSelect">
+                    <option value="">Selecione um administrador</option>
+                  </select>
+                  <select id="adminGroupSelect">
+                    <option value="">Selecione um grupo</option>
+                  </select>
+                  <button class="btn primary" id="linkAdminGroupBtn">Vincular</button>
+                  <button class="btn" id="unlinkAdminGroupBtn">Desvincular</button>
+                </div>
+              </div>
+            </div>
+            <div class="admin-panel" id="admin-championships" hidden>
+              <div class="card section-gap" id="seasonAdminPanel" hidden>
+                <div class="cardhead">
+                  <div>
+                    <h2>Gerenciar campeonatos</h2>
+                    <div class="muted">Cadastro e administração das temporadas.</div>
+                  </div>
+                  <span class="tag">Administração</span>
+                </div>
+                <h3 id="seasonFormTitle">Cadastrar Campeonato</h3>
+                <div class="formrow">
+                  <input type="text" id="seasonName" placeholder="Nome do campeonato">
+                </div>
+                <div class="formrow">
+                  <input type="number" id="seasonPlannedTournaments" min="1" max="100" value="10" placeholder="Torneios previstos">
+                  <button class="btn primary" id="saveSeasonBtn">Cadastrar Campeonato</button>
+                  <button class="btn" id="cancelSeasonEditBtn" hidden>Cancelar Edição</button>
+                </div>
+                <p class="notice" id="seasonFormMsg">Informe o nome, a data de início e a quantidade prevista de torneios.</p>
+                <div class="divider"></div>       
+                <h3>Campeonatos cadastrados</h3>     
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nº</th>
+                        <th>Campeonato</th>
+                        <th>Início</th>
+                        <th>Torneios previstos</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="seasonsTableBody">
+                      <tr>
+                        <td colspan="6" class="muted">Carregando campeonatos...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>     
+            </div>
+            <div class="admin-panel" id="admin-tournaments" hidden>
+              <div class="card section-gap" id="tournamentAdminPanel" hidden>
+                <div class="cardhead">
+                  <div>
+                    <h2>Gerenciar torneios</h2>
+                    <div class="muted">Cadastre os torneios de cada campeonato.</div>
+                  </div>
+                  <span class="tag">Administração</span>
+                </div>
+                <h3>Cadastrar torneio</h3>
+                <div class="formrow">
+                  <select id="tournamentSeason">
+                    <option value="">Selecione o campeonato</option>
+                  </select>
+                  <input type="datetime-local" id="tournamentDate">
+                </div>
+                <div class="formrow">
+                  <input type="text" id="tournamentTitle" placeholder="Nome do torneio">
+                </div>
+                <div class="formrow">
+                  <input type="text" id="tournamentBuyIn" inputmode="decimal" placeholder="Valor da entrada (R$)">
+                  <input type="text" id="tournamentRebuy" inputmode="decimal" placeholder="Valor do rebuy (R$)" disabled>
+                  <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
+                     <input type="checkbox" id="tournamentHasRebuy" style="width:auto;margin:0">Rebuy
+                  </label>
+                </div>  
+                <div class="formrow">
+                  <input type="number" id="tournamentInitialStack" min="1" step="1" placeholder="Stack inicial (fichas)">
+                </div>
+                <div class="formrow">
+                  <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:8px 0">
+                    <input type="checkbox" id="tournamentHasPunctualityBonus" style="width:auto;margin:0">Bônus de pontualidade
+                  </label>
+                  <input type="number" id="tournamentPunctualityBonus" min="1" step="1" placeholder="Bônus em fichas" disabled>
+                </div>
+                <button class="btn primary" id="saveTournamentBtn">Cadastrar torneio</button>
+                <p class="notice" id="tournamentFormMsg">Selecione o campeonato e informe a data e o horário.</p>
+                <div class="divider"></div>
+                <h3>Torneios cadastrados</h3>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nº</th>
+                        <th>Nome</th>
+                        <th>Data e horário</th>
+                        <th>Campeonato</th>
+                        <th>Buy-in</th>
+                        <th>Rebuy</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tournamentsTableBody">
+                      <tr>
+                        <td colspan="8" class="muted">Carregando torneios...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>Inscrição de jogadores</h3>
+                <div class="formrow">
+                  <select id="registrationTournament">
+                    <option value="">Selecione o torneio</option>
+                  </select>
+                  <select id="registrationPlayer">
+                    <option value="">Selecione o jogador</option>
+                  </select>
+                  <button class="btn primary" id="registerPlayerBtn">Inscrever jogador</button>
+                </div>
+                <p class="notice" id="registrationMsg">Selecione um torneio para gerenciar os participantes.</p>
+                <h3>Jogadores inscritos</h3>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Jogador</th>
+                        <th>Apelido</th>
+                        <th>Presença</th>
+                        <th>Pontualidade</th>
+                        <th>Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tournamentPlayersTableBody">
+                      <tr>
+                        <td colspan="5" class="muted">
+                          Selecione um torneio.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="admin-panel" id="admin-players" hidden>
+              <div class="card section-gap" id="playerAdminPanel" hidden>
+                <h2>Cadastrar jogador</h2>
+                <div class="formrow">
+                  <input type="text" id="playerFirstName" placeholder="Nome" maxlength="60">
+                  <input type="text" id="playerSurname" placeholder="Sobrenome" maxlength="80">
+                </div>  
+                <div class="formrow">
+                  <input type="text" id="playerNickname" placeholder="Apelido (identificação nos torneios)" maxlength="40">
+                </div>   
+                <div class="formrow">
+                  <button class="btn primary" id="savePlayerBtn">Cadastrar jogador</button>
+                  <button class="btn" id="cancelEditBtn" hidden>Cancelar edição</button>
+                </div>   
+                <p class="notice" id="playerFormMsg">Preencha os dados para cadastrar um jogador.</p>
+              </div>   
+              <div class="grid season-grid">
+                <div class="card">
+                  <div class="cardhead">
+                    <h2>Jogadores cadastrados</h2>
+                    <span class="tag">Lista geral</span>
+                  </div>      
+                  <input type="text" id="playerSearch" placeholder="Buscar jogador..." style="width:100%;margin-bottom:14px">   
+                  <div class="scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Código</th>
+                          <th>Jogador</th>
+                          <th>Apelido</th>
+                          <th>Status</th>
+                          <th>Ação</th>
+                        </tr>
+                      </thead>
+                      <tbody id="playersTableBody">
+                        <tr><td colspan="5" class="muted">Carregando jogadores...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>      
+                  <p class="notice" id="playersListMsg"></p>
+                </div>
+              </div>
+            </div>
+            <div class="admin-panel" id="admin-finance" hidden>
+              <div class="eyebrow">Entradas e premiações</div>
+              <h2>Financeiro</h2>
+              <p class="sub">Consulta dos valores arrecadados, premiações e fundo acumulado.</p>    
+              <div class="toolbar">
+                <select class="select">
+                  <option>Todos os campeonatos</option>
+                  <option>Campeonato 1</option>
+                  <option>Campeonato 2</option>
+                </select>
+                <select class="select">
+                  <option>Todos os torneios</option>
+                  <option>Torneio 1</option>
+                  <option>Torneio 2</option>
+                </select>
+              </div>   
+              <div class="stats">
+                <div class="stat">
+                  <small>Entradas arrecadadas</small>
+                  <b>R$ 1.200</b>
+                </div>
+                <div class="stat">
+                  <small>Rebuys</small>
+                  <b>R$ 160</b>
+                </div>
+                <div class="stat">
+                  <small>Fundo acumulado</small>
+                  <b>R$ 200</b>
+                </div>
+              </div>     
+              <div class="card">
+                <h3>Movimentação por torneio</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Campeonato</th>
+                      <th>Torneio</th>
+                      <th>Entradas</th>
+                      <th>Rebuys</th>
+                      <th>Fundo</th>
+                      <th>Premiação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>1</td>
+                      <td>R$ 120</td>
+                      <td>R$ 20</td>
+                      <td>R$ 20</td>
+                      <td>R$ 120</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>2</td>
+                      <td>R$ 120</td>
+                      <td>R$ 0</td>
+                      <td>R$ 20</td>
+                      <td>R$ 100</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>3</td>
+                      <td>R$ 120</td>
+                      <td>R$ 20</td>
+                      <td>R$ 20</td>
+                      <td>R$ 120</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>      
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>POKER 8569 · Protótipo visual navegável · Dados fictícios para demonstração</footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+    <script>
+      const SUPABASE_URL = 'https://xfyhdpmmwlqhkvtgtstp.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DqXqfftw8yMfO-5UfalpTA_fsHSakUX';
+      
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
 
-// CADASTRO E CONSULTA DE JOGADORES
-let playersData = [];
-let editingPlayerId = null;
-let currentGroupId = null;
-let currentGroupSlug = null;
-async function loadGroups() {
-  const groupSelect = document.getElementById('groupSelect');
+      const ADMIN_FUNCTION_URL =
+        'https://xfyhdpmmwlqhkvtgtstp.supabase.co/functions/v1/rapid-function';
+      const names=['Vinicius','Rafael','Eduardo','Marcos','Lucas','André','Pedro','Bruno'];
+      const sample=[['Vinicius',2,3,2,1,1,1,68],['Rafael',3,2,1,1,1,1,61],['Eduardo',2,1,2,2,1,1,54],['Marcos',1,2,1,2,2,1,43],['Lucas',1,1,2,1,2,2,38],['André',1,1,0,2,2,3,31],['Pedro',0,1,1,1,2,4,24],['Bruno',0,0,1,1,1,6,12]];
+      function fillRows(id,rows,showPoints=true){document.getElementById(id).innerHTML=rows.map((r,i)=>`<tr><td class="${i===0?'rank':''}">${i+1}º</td><td class="player">${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v}</td>`).join('')}</tr>`).join('')}
+      fillRows('seasonPoints',sample);
+      fillRows('seasonPodiums',[...sample].sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]).map(r=>[...r.slice(0,4),r[1]+r[2]+r[3]]),false);
+      const histPoints=sample.map((r,i)=>[r[0],[6,5,4,3,2,1,1,0][i],[5,4,4,3,2,1,1,0][i],[4,4,3,2,2,1,0,0][i],[3,3,2,2,1,1,0,0][i],[2,2,2,1,1,0,0,0][i],[18,16,14,12,10,8,6,4][i],[286,254,220,188,164,139,102,76][i]]);
+      fillRows('allPoints',histPoints);
+      fillRows('allPodiums',[...sample].map((r,i)=>{const a=[12,9,7,5,4,3,2,1][i],b=[8,10,5,6,4,3,3,2][i],c=[5,6,8,4,4,4,3,2][i];return [r[0],a,b,c,a+b+c]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||b[3]-a[3]),false);
+      const tourneys=document.getElementById('tournaments');for(let n=1;n<=10;n++){let b=document.createElement('button');b.className='tourney';b.innerHTML=`<strong>TORNEIO ${n}</strong>`;b.onclick=()=>{document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('result').classList.add('show');document.getElementById('resultTitle').textContent=`Campeonato ${document.getElementById('season').value} — Torneio ${n}`};tourneys.appendChild(b)}
+      const seasonView=document.getElementById('seasonView'),historic=document.getElementById('historicView'),champions=document.getElementById('championsView');function mode(m){seasonView.style.display=m==='season'?'block':'none';historic.classList.toggle('show',m==='all');champions.classList.toggle('show',m==='champ');['seasonBtn','allBtn','champBtn'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',['season','all','champ'][i]===m));document.getElementById('season').style.display=m==='season'?'block':'none'}document.getElementById('seasonBtn').onclick=()=>mode('season');document.getElementById('allBtn').onclick=()=>mode('all');document.getElementById('champBtn').onclick=()=>mode('champ');document.getElementById('season').onchange=e=>{document.getElementById('seasonTitle').textContent='Campeonato '+e.target.value;document.getElementById('result').classList.remove('show');document.querySelectorAll('.tourney').forEach(x=>x.classList.remove('active'))};
+      document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
 
-  const { data, error } = await supabaseClient
-    .from('poker_groups')
-    .select('id, name, slug')
-    .order('name');
+      b.classList.add('active');
 
-  if (error) {
-    alert('Erro ao carregar grupos: ' + error.message);
-    return;
-  }
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  
+      document.getElementById('page-'+b.dataset.page).classList.add('active');
+  
+      document.body.classList.remove('tv-mode');
+  
+      window.scrollTo(0,0);
+  
+        if (b.dataset.page === 'live') {
+          loadLiveTournament();
+        }
+      });
+  
+      async function loadLiveTournament() {
+        const nameEl = document.getElementById('liveTournamentName');
+        const levelEl = document.getElementById('liveLevel');
+        const blindsEl = document.getElementById('liveBlinds');
+        const nextEl = document.getElementById('liveNext');
+        const statusEl = document.getElementById('liveStatusMessage');
+        nameEl.textContent = 'Nenhum torneio em andamento.';
+        levelEl.textContent = 'AGUARDANDO TORNEIO';
+        blindsEl.textContent = '— / —';
+        document.getElementById('clock').textContent = '00:00';
+        nextEl.textContent = 'Aguardando início do torneio.';
+      
+        document.getElementById('livePlayers').textContent = '—';
+        document.getElementById('liveChips').textContent = '—';
+        document.getElementById('liveEntries').textContent = '—';
+        document.getElementById('liveRebuys').textContent = '—';
+        document.getElementById('liveFund').textContent = '—';
+        document.getElementById('livePrize').textContent = '—';
+        document.getElementById('livePrizes').textContent = 'Aguardando torneio.';
+      
+        statusEl.textContent = 'O painel está aguardando o início de um torneio.';
+      
+        const { data: tournament, error } = await supabaseClient
+          .from('tournaments')
+          .select('id, number, title, buy_in, rebuy_value, has_rebuy')
+          .eq('group_id', currentGroupId)
+          .eq('status', 'live')
+          .maybeSingle();
+      
+        if (error) {
+          statusEl.textContent = 'Erro ao carregar torneio: ' + error.message;
+          console.error(error);
+          return;
+        }
+  
+        if (!tournament) {
+          nameEl.textContent = 'Nenhum torneio em andamento.';
+          levelEl.textContent = 'AGUARDANDO TORNEIO';
+          blindsEl.textContent = '— / —';
+          document.getElementById('clock').textContent = '00:00';
+          nextEl.textContent = 'Aguardando início do torneio.';
+      
+          document.getElementById('livePlayers').textContent = '—';
+          document.getElementById('liveChips').textContent = '—';
+          document.getElementById('liveEntries').textContent = '—';
+          document.getElementById('liveRebuys').textContent = '—';
+          document.getElementById('liveFund').textContent = '—';
+          document.getElementById('livePrize').textContent = '—';
+      
+          document.getElementById('livePrizes').textContent =
+            'Aguardando torneio.';
+      
+          statusEl.textContent =
+            'O painel está aguardando o início de um torneio.';
+          return;
+        }
+  
+        nameEl.textContent =
+          'Campeonato em andamento · ' + tournament.title;
+      
+        const { data: levels, error: levelsError } =
+          await supabaseClient
+            .from('blind_levels')
+            .select('level_number, small_blind, big_blind, duration_seconds, is_break')
+            .eq('tournament_id', tournament.id)
+            .order('level_number', { ascending: true });
+      
+        if (levelsError) {
+          statusEl.textContent = 'Erro ao carregar blinds: ' + levelsError.message;
+          console.error(levelsError);
+          return;
+        }
+      
+        const { data: clockData, error: clockError } = await supabaseClient
+          .from('live_clock')
+          .select('current_level, remaining_seconds, is_running')
+          .eq('tournament_id', tournament.id)
+          .maybeSingle();
+      
+        if (clockError) {
+          statusEl.textContent =
+            'Erro ao carregar relógio: ' + clockError.message;
+          console.error(clockError);
+          return;
+        }
+      
+        if (!clockData) {
+          statusEl.textContent =
+            'Relógio ainda não foi inicializado para este torneio.';
+          return;
+        }
+      
+        if (levels && levels.length > 0) {
+          const current = levels.find(
+            level => level.level_number === clockData.current_level
+          );
+      
+          const next = levels.find(
+            level => level.level_number > clockData.current_level
+          );
+      
+          if (current) {
+            levelEl.textContent = current.is_break
+              ? 'INTERVALO'
+              : 'NÍVEL ATUAL · NÍVEL ' + current.level_number;
+      
+            blindsEl.textContent = current.is_break
+              ? 'INTERVALO'
+              : Number(current.small_blind).toLocaleString('pt-BR') +
+                ' / ' +
+                Number(current.big_blind).toLocaleString('pt-BR');
+      
+          const seconds = Number(clockData.remaining_seconds || 0);
+    
+          document.getElementById('clock').textContent =
+            String(Math.floor(seconds / 60)).padStart(2, '0') +
+            ':' +
+            String(seconds % 60).padStart(2, '0');
+    
+          nextEl.textContent = next
+            ? next.is_break
+              ? 'Próximo · Intervalo'
+              : 'Próximo nível · ' +
+                Number(next.small_blind).toLocaleString('pt-BR') +
+                ' / ' +
+                Number(next.big_blind).toLocaleString('pt-BR') +
+                ' · Nível ' + next.level_number
+            : 'Último nível cadastrado.';
+        } else {
+          levelEl.textContent = 'NÍVEL NÃO ENCONTRADO';
+          blindsEl.textContent = '— / —';
+          nextEl.textContent = 'Verifique os níveis cadastrados.';
+        }
+        } else {
+          levelEl.textContent = 'BLINDS NÃO CADASTRADOS';
+          blindsEl.textContent = '— / —';
+          nextEl.textContent = 'Nenhum nível encontrado.';
+        }
+      
+        const { count, error: playersError } = await supabaseClient
+          .from('tournament_players')
+          .select('id', { count: 'exact', head: true })
+          .eq('tournament_id', tournament.id);
+      
+        if (playersError) {
+          console.error(playersError);
+        }
+      
+        const playerCount = count || 0;
+        const buyIn = Number(tournament.buy_in || 0);
+      
+        document.getElementById('livePlayers').textContent = playerCount;
+        document.getElementById('liveEntries').textContent =
+          (playerCount * buyIn).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+          });
+      
+        document.getElementById('liveChips').textContent = '—';
+        document.getElementById('liveRebuys').textContent = '—';
+        document.getElementById('liveFund').textContent = '—';
+        document.getElementById('livePrize').textContent = '—';
+      
+        document.getElementById('livePrizes').textContent =
+          'Premiação será calculada na próxima etapa.';
+      
+        statusEl.textContent =
+          'Dados do Torneio ' + tournament.number + ' carregados.';
+      }
+  
+      const handData=
+        [[['A','♠'],['K','♠'],['Q','♠'],['J','♠'],['10','♠'],'Royal Flush'],
+         [['9','♥'],['8','♥'],['7','♥'],['6','♥'],['5','♥'],'Straight Flush'],
+         [['K','♠'],['K','♥'],['K','♦'],['K','♣'],['4','♠'],'Quadra'],
+         [['Q','♠'],['Q','♥'],['Q','♦'],['8','♣'],['8','♦'],'Full House'],
+         [['A','♦'],['J','♦'],['8','♦'],['5','♦'],['2','♦'],'Flush'],
+         [['9','♠'],['8','♥'],['7','♦'],['6','♣'],['5','♠'],'Sequência'],
+         [['7','♠'],['7','♥'],['7','♦'],['K','♣'],['2','♥'],'Trinca'],
+         [['J','♠'],['J','♦'],['4','♣'],['4','♥'],['A','♠'],'Dois pares'],
+         [['10','♠'],['10','♦'],['K','♥'],['7','♣'],['3','♠'],'Um par'],
+         [['A','♠'],['J','♥'],['8','♦'],['5','♣'],['2','♠'],'Carta alta']];
+      document.getElementById('hands').innerHTML=handData.map(h=>`
+        <div class="hand">
+          <div class="cards">${h.slice(0,5).map(c=>`
+            <span class="playing-card ${['♥','♦'].includes(c[1])?'red':''}">${c[0]}${c[1]}</span>
+            `).join('')}
+          </div>
+          <span class="handname">${h[5]}</span>
+        </div>`).join('');
+      document.getElementById('tvBtn').onclick=()=>{document.body.classList.toggle('tv-mode');
+      document.getElementById('tvBtn').textContent=document.body.classList.contains('tv-mode')?'Sair do modo TV':'⛶ Modo TV'};
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('tv-mode');
+      document.getElementById('tvBtn').textContent='⛶ Modo TV'}});
 
-  groupSelect.innerHTML = '';
+      // CADASTRO E CONSULTA DE JOGADORES
+      let playersData = [];
+      let editingPlayerId = null;
+      let currentGroupId = null;
+      let currentGroupSlug = null;
+      async function loadGroups() {
+        const groupSelect = document.getElementById('groupSelect');
+      
+        const { data, error } = await supabaseClient
+          .from('poker_groups')
+          .select('id, name, slug')
+          .order('name');
+      
+        if (error) {
+          alert('Erro ao carregar grupos: ' + error.message);
+          return;
+        }
+      
+        groupSelect.innerHTML = '';
+      
+        data.forEach(group => {
+          const option = document.createElement('option');
+          option.value = group.id;
+          option.textContent = group.name;
+          option.dataset.slug = group.slug;
+          groupSelect.appendChild(option);
+        });
+      
+        if (data.length > 0) {
+          currentGroupId = data[0].id;
+          currentGroupSlug = data[0].slug;
+        }
+      
+      groupSelect.addEventListener('change', async () => {
+        const selected = groupSelect.options[groupSelect.selectedIndex];
+      
+        currentGroupId = selected.value;
+        currentGroupSlug = selected.dataset.slug;
 
-  data.forEach(group => {
-    const option = document.createElement('option');
-    option.value = group.id;
-    option.textContent = group.name;
-    option.dataset.slug = group.slug;
-    groupSelect.appendChild(option);
-  });
+      // Verifica novamente a permissão do administrador
+      const { data: { session } } =
+        await supabaseClient.auth.getSession();
+    
+      if (session) {
+        const access = await checkAdminAccess(session.user.id);
+    
+        setAdmin(access.authorized, access.global);
+    
+        if (!access.authorized) {
+          document.getElementById('loginState').textContent =
+            'Você não tem permissão administrativa para este grupo.';
+        }
+      }
 
-  if (data.length > 0) {
-    currentGroupId = data[0].id;
-    currentGroupSlug = data[0].slug;
-  }
+        loadPlayers();
+        loadSeasons();
+        loadTournamentAdminData();
+      });
+      }  
 
-groupSelect.addEventListener('change', async () => {
-  const selected = groupSelect.options[groupSelect.selectedIndex];
-
-  currentGroupId = selected.value;
-  currentGroupSlug = selected.dataset.slug;
-
-// Verifica novamente a permissão do administrador
-  const { data: { session } } =
-    await supabaseClient.auth.getSession();
-
-  if (session) {
-    const access = await checkAdminAccess(session.user.id);
-
-    setAdmin(access.authorized, access.global);
-
-    if (!access.authorized) {
-      document.getElementById('loginState').textContent =
-        'Você não tem permissão administrativa para este grupo.';
-    }
-  }
-
-  loadPlayers();
-  loadSeasons();
-  loadTournamentAdminData();
-});
-}  
-
-const playerFormMsg = document.getElementById('playerFormMsg');
-const playersTableBody = document.getElementById('playersTableBody');
-
-function escapePlayer(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-    '"':'&quot;', "'":'&#39;'
-  })[c]);
-}
-  async function loadAdminAccountsTable() {
-  const tbody = document.getElementById('adminAccountsTableBody');
-  const msg = document.getElementById('adminAccountsMsg');
+      const playerFormMsg = document.getElementById('playerFormMsg');
+      const playersTableBody = document.getElementById('playersTableBody');
+      
+      function escapePlayer(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({
+          '&':'&amp;', '<':'&lt;', '>':'&gt;',
+          '"':'&quot;', "'":'&#39;'
+        })[c]);
+      }
+      async function loadAdminAccountsTable() {
+        const tbody = document.getElementById('adminAccountsTableBody');
+        const msg = document.getElementById('adminAccountsMsg');
 
   tbody.innerHTML = `
     <tr>
@@ -1676,7 +1690,7 @@ async function loadRegistrationOptions() {
                         type="button"
                         class="btn primary"
                         data-registration-bonus="${registration.id}"
-                      >Conceder bônus</button>`
+                      >Confirmar pontualidade</button>
                     : 'Aguardando presença'
             }
           </td>
@@ -1786,7 +1800,62 @@ document.getElementById('registerPlayerBtn').addEventListener(
             await loadTournamentPlayers();
             return;
           }
+          
+          const punctualityButton = event.target.closest(
+            '[data-registration-bonus]'
+          );
       
+          if (punctualityButton) {
+            if (!adminLoggedIn) {
+              msg.textContent =
+                'Apenas administradores podem confirmar pontualidade.';
+              return;
+            }
+      
+            const registrationId =
+              punctualityButton.dataset.registrationBonus;
+      
+            const tournamentId =
+              document.getElementById('registrationTournament').value;
+      
+            const tournament = tournamentsData.find(
+              item => item.id === tournamentId
+            );
+      
+            if (!tournament || !tournament.has_punctuality_bonus) {
+              msg.textContent =
+                'Este torneio não possui bônus de pontualidade configurado.';
+              return;
+            }
+      
+            const { data, error } = await supabaseClient
+              .from('registrations')
+              .update({ punctuality_bonus_awarded: true })
+              .eq('id', registrationId)
+              .eq('tournament_id', tournamentId)
+              .eq('is_present', true)
+              .eq('punctuality_bonus_awarded', false)
+              .select('id');
+      
+            if (error) {
+              msg.textContent =
+                'Erro ao confirmar pontualidade: ' + error.message;
+              return;
+            }
+      
+            if (!data || data.length === 0) {
+              msg.textContent =
+                'Não foi possível confirmar. Verifique a presença ou se o bônus já foi concedido.';
+              return;
+            }
+      
+            msg.textContent =
+              'Pontualidade confirmada com sucesso!';
+      
+            await loadTournamentPlayers();
+            return;
+          }
+              
           const deleteButton = event.target.closest(
             '[data-registration-delete]'
           );
@@ -2244,24 +2313,24 @@ if (startButton) {
   document.getElementById('tournamentInitialStack').value =
   tournament.initial_stack ?? '';
 
-document.getElementById('tournamentHasPunctualityBonus').checked =
-  tournament.has_punctuality_bonus;
-
-document.getElementById('tournamentPunctualityBonus').value =
-  tournament.punctuality_bonus ?? '';
-
-document.getElementById('tournamentPunctualityBonus').disabled =
-  !tournament.has_punctuality_bonus;
-
-  document.getElementById('tournamentRebuy').disabled =
-    !tournament.has_rebuy;
-
-  document.getElementById('saveTournamentBtn').textContent =
-    'Salvar Alterações';
-
-  document.getElementById('tournamentFormMsg').textContent =
-    'Editando Torneio ' + tournament.number;
-};
+  document.getElementById('tournamentHasPunctualityBonus').checked =
+    tournament.has_punctuality_bonus;
+  
+  document.getElementById('tournamentPunctualityBonus').value =
+    tournament.punctuality_bonus ?? '';
+  
+  document.getElementById('tournamentPunctualityBonus').disabled =
+    !tournament.has_punctuality_bonus;
+  
+    document.getElementById('tournamentRebuy').disabled =
+      !tournament.has_rebuy;
+  
+    document.getElementById('saveTournamentBtn').textContent =
+      'Salvar Alterações';
+  
+    document.getElementById('tournamentFormMsg').textContent =
+      'Editando Torneio ' + tournament.number;
+  };
 
 const tournamentHasRebuyInput =
   document.getElementById('tournamentHasRebuy');
