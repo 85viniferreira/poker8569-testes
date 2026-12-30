@@ -1942,7 +1942,7 @@ async function loadTournaments() {
 
   const { data, error } = await supabaseClient
     .from('tournaments')
-    .select('id, season_id, number, title, scheduled_at, status, buy_in, rebuy_value, has_rebuy, initial_stack, has_punctuality_bonus, punctuality_bonus')
+    .select('id, season_id, number, title, scheduled_at, status, buy_in, rebuy_value, has_rebuy, rebuy_chips, max_rebuys, initial_stack, has_punctuality_bonus, punctuality_bonus')
     .eq('group_id', currentGroupId)
     .order('scheduled_at', { ascending: false });
 
