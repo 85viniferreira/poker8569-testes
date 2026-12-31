@@ -586,7 +586,26 @@
                         <input type="checkbox" id="tournamentHasPunctualityBonus" style="width:auto;margin:0">Bônus de pontualidade
                       </label>
                       <input type="text" inputmode="numeric" id="tournamentPunctualityBonus" min="1" step="1" placeholder="Bônus em fichas" disabled>
-                    </div>                
+                    </div>
+                    <div class="formrow">
+                      <button type="button" class="btn" id="toggleTournamentBlindStructureBtn">+ Estrutura de blinds e pausas</button>
+                    </div>             
+                    <div id="tournamentBlindStructurePanel" style="display:none">
+                      <h4>Blinds do torneio</h4>        
+                      <div class="formrow">
+                        <label>Duração dos níveis (minutos)</label>
+                        <input type="number" id="tournamentLevelDuration" min="1" value="10">
+                      </div>        
+                      <div id="tournamentBlindLevels"></div>           
+                      <div class="formrow">
+                        <button type="button" class="btn" id="addTournamentBlindLevelBtn">+ Adicionar nível</button>
+                      </div>                
+                      <h4>Pausas</h4>                
+                      <div id="tournamentBreaks"></div>               
+                      <div class="formrow">
+                        <button type="button" class="btn" id="addTournamentBreakBtn">+ Adicionar pausa</button>
+                      </div>
+                    </div>
                     <div class="formrow">
                       <button class="btn primary" id="saveTournamentBtn" type="button">Cadastrar torneio</button>
                       <button class="btn" id="cancelTournamentEditBtn" type="button" style="display:none">Cancelar Edição</button>
@@ -817,8 +836,139 @@
           loadLiveTournament();
         }
       });
-  
+
+      function formatClockTime(seconds) {
+        const safeSeconds = Math.max(0, Math.floor(seconds));
+      
+        const minutes = Math.floor(safeSeconds / 60);
+        const remainingSeconds = safeSeconds % 60;
+      
+        return String(minutes).padStart(2, '0') +
+          ':' +
+          String(remainingSeconds).padStart(2, '0');
+      }
+      
+      function updateLiveClockDisplay() {
+        if (!liveClockData) return;
+      
+        let seconds = Number(liveClockData.remaining_seconds || 0);
+      
+        if (liveClockData.is_running && liveClockData.started_at) {
+          const elapsed = Math.floor(
+            (Date.now() - new Date(liveClockData.started_at).getTime()) / 1000
+          );
+      
+          seconds = Math.max(0, seconds - elapsed);
+        }
+      
+        document.getElementById('clock').textContent =
+          formatClockTime(seconds);
+      }
+      
+      function getLiveClockRemainingSeconds() {
+        if (!liveClockData) return 0;
+      
+        let seconds = Number(liveClockData.remaining_seconds || 0);
+      
+        if (liveClockData.is_running && liveClockData.started_at) {
+          const elapsed = Math.floor(
+            (Date.now() - new Date(liveClockData.started_at).getTime()) / 1000
+          );
+      
+          seconds -= elapsed;
+        }
+      
+        return Math.max(0, seconds);
+      }
+
+      function subscribeLiveClock(tournamentId) {
+        if (liveClockChannel) {
+          supabaseClient.removeChannel(liveClockChannel);
+          liveClockChannel = null;
+        }
+      
+        liveClockChannel = supabaseClient
+          .channel('live-clock-' + tournamentId)
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'live_clock',
+              filter: 'tournament_id=eq.' + tournamentId
+            },
+            payload => {
+              if (!payload.new) return;
+      
+              liveClockData = payload.new;
+              updateLiveClockDisplay();
+            }
+          )
+          .subscribe();
+      }
+
+      async function saveLiveClock(changes) {
+        if (!adminLoggedIn || !liveTournamentId || !liveClockData) {
+          return false;
+        }
+      
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
+      
+        if (userError || !userData.user) {
+          alert('Não foi possível identificar o administrador.');
+          return false;
+        }
+      
+        const { data, error } = await supabaseClient
+          .from('live_clock')
+          .update({
+            ...changes,
+            updated_at: new Date().toISOString(),
+            updated_by: userData.user.id
+          })
+          .eq('tournament_id', liveTournamentId)
+          .select('current_level, remaining_seconds, is_running, started_at')
+          .single();
+      
+        if (error) {
+          console.error(error);
+          alert('Erro ao atualizar o relógio: ' + error.message);
+          return false;
+        }
+      
+        liveClockData = data;
+        updateLiveClockDisplay();
+      
+        return true;
+      }
+
+      document.getElementById('startClock').onclick = async () => {
+        if (!adminLoggedIn || !liveTournamentActive || !liveClockData) return;
+        if (liveClockData.is_running) return;
+      
+        await saveLiveClock({
+          is_running: true,
+          started_at: new Date().toISOString()
+        });
+      };
+      
       async function loadLiveTournament() {
+        liveTournamentActive = false;
+        document.getElementById('adminLiveControls').hidden = true;
+        liveTournamentId = null;
+        liveBlindLevels = [];
+        liveClockData = null;
+        
+        if (liveClockInterval) {
+          clearInterval(liveClockInterval);
+          liveClockInterval = null;
+        }
+        
+        if (liveClockChannel) {
+          supabaseClient.removeChannel(liveClockChannel);
+          liveClockChannel = null;
+        }
         const nameEl = document.getElementById('liveTournamentName');
         const levelEl = document.getElementById('liveLevel');
         const blindsEl = document.getElementById('liveBlinds');
@@ -874,7 +1024,13 @@
             'O painel está aguardando o início de um torneio.';
           return;
         }
-  
+
+        liveTournamentActive = true;
+        liveTournamentId = tournament.id;
+
+        document.getElementById('adminLiveControls').hidden =
+          !adminLoggedIn;
+        
         nameEl.textContent =
           'Campeonato em andamento · ' + tournament.title;
       
@@ -890,10 +1046,12 @@
           console.error(levelsError);
           return;
         }
-      
+
+        liveBlindLevels = levels || [];
+        
         const { data: clockData, error: clockError } = await supabaseClient
           .from('live_clock')
-          .select('current_level, remaining_seconds, is_running')
+          .select('current_level, remaining_seconds, is_running, started_at')
           .eq('tournament_id', tournament.id)
           .maybeSingle();
       
@@ -909,6 +1067,9 @@
             'Relógio ainda não foi inicializado para este torneio.';
           return;
         }
+
+        liveClockData = clockData;
+        subscribeLiveClock(tournament.id);
       
         if (levels && levels.length > 0) {
           const current = levels.find(
@@ -930,13 +1091,17 @@
                 ' / ' +
                 Number(current.big_blind).toLocaleString('pt-BR');
       
-          const seconds = Number(clockData.remaining_seconds || 0);
-    
+          const seconds = clockData.is_running && clockData.started_at
+            ? Math.max(
+                0,
+                Number(clockData.remaining_seconds) -
+                Math.floor((Date.now() - new Date(clockData.started_at).getTime()) / 1000)
+              )
+            : Number(clockData.remaining_seconds || 0);
+          
           document.getElementById('clock').textContent =
-            String(Math.floor(seconds / 60)).padStart(2, '0') +
-            ':' +
-            String(seconds % 60).padStart(2, '0');
-    
+            formatClockTime(seconds);
+              
           nextEl.textContent = next
             ? next.is_break
               ? 'Próximo · Intervalo'
@@ -986,7 +1151,17 @@
       
         statusEl.textContent =
           'Dados do Torneio ' + tournament.number + ' carregados.';
-      }
+        
+        if (liveClockInterval) {
+          clearInterval(liveClockInterval);
+        }
+        
+        updateLiveClockDisplay();
+        
+        liveClockInterval = setInterval(() => {
+          updateLiveClockDisplay();
+        }, 1000);
+        }
   
       const handData=
         [[['A','♠'],['K','♠'],['Q','♠'],['J','♠'],['10','♠'],'Royal Flush'],
@@ -2405,11 +2580,36 @@ document.getElementById('cancelSeasonEditBtn').onclick =
       let tournamentSeasonsData = [];
       let tournamentsData = [];
       let editingTournamentId = null;
+
+      document.getElementById('toggleTournamentBlindStructureBtn').onclick = () => {
+        const panel = document.getElementById('tournamentBlindStructurePanel');
+        const button = document.getElementById('toggleTournamentBlindStructureBtn');
+      
+        const isHidden = panel.style.display === 'none';
+      
+        panel.style.display = isHidden ? 'block' : 'none';
+      
+        button.textContent = isHidden
+          ? '− Ocultar estrutura de blinds e pausas'
+          : '+ Estrutura de blinds e pausas';
+      };
       
       function resetTournamentForm() {
         editingTournamentId = null;
         document.getElementById('tournamentSeason').disabled = false;
         document.getElementById('tournamentSeason').value = '';
+        [
+          'tournamentTitle',
+          'tournamentDate',
+          'tournamentBuyIn',
+          'tournamentRebuy',
+          'tournamentInitialStack',
+          'tournamentRebuyChips',
+          'tournamentMaxRebuys',
+          'tournamentPunctualityBonus'
+        ].forEach(id => {
+          document.getElementById(id).setCustomValidity('');
+        });
         document.getElementById('tournamentNumber').value = '';
         document.getElementById('tournamentDate').value = '';
         document.getElementById('tournamentTitle').value = '';
@@ -2428,6 +2628,15 @@ document.getElementById('cancelSeasonEditBtn').onclick =
         document.getElementById('tournamentHasPunctualityBonus').checked = false;
         document.getElementById('tournamentPunctualityBonus').value = '';
         document.getElementById('tournamentPunctualityBonus').disabled = true;
+        // Limpa a estrutura de blinds e pausas
+        document.getElementById('tournamentBlindLevels').innerHTML = '';
+        document.getElementById('tournamentBreaks').innerHTML = '';        
+        document.getElementById('tournamentLevelDuration').value = '';     
+        // Fecha o painel de estrutura
+        document.getElementById('tournamentBlindStructurePanel').style.display =
+          'none';      
+        document.getElementById('toggleTournamentBlindStructureBtn').textContent =
+          '+ Estrutura de blinds e pausas';
         document.getElementById('saveTournamentBtn').textContent =
           'Cadastrar torneio';
         document.getElementById('cancelTournamentEditBtn').style.display =
@@ -2629,6 +2838,55 @@ document.getElementById('cancelSeasonEditBtn').onclick =
         alert('Não foi possível iniciar. Verifique o status do torneio.');
         return;
       }
+
+      const { data: firstLevel, error: firstLevelError } =
+        await supabaseClient
+          .from('blind_levels')
+          .select('level_number, duration_seconds')
+          .eq('tournament_id', tournamentId)
+          .order('level_number', { ascending: true })
+          .limit(1)
+          .maybeSingle();
+
+      if (firstLevelError || !firstLevel) {
+        await supabaseClient
+          .from('tournaments')
+          .update({ status: 'planned' })
+          .eq('id', tournamentId)
+          .eq('group_id', currentGroupId);
+
+        alert('Não foi possível carregar o primeiro nível de blinds. O torneio voltou para Planejado.');
+        console.error(firstLevelError);
+        await loadTournaments();
+        return;
+      }
+
+      const { error: clockInitError } = await supabaseClient
+        .from('live_clock')
+        .upsert({
+          tournament_id: tournamentId,
+          current_level: firstLevel.level_number,
+          remaining_seconds: firstLevel.duration_seconds,
+          is_running: false,
+          started_at: null,
+          updated_at: new Date().toISOString(),
+          updated_by: (await supabaseClient.auth.getUser()).data.user?.id
+        }, {
+          onConflict: 'tournament_id'
+        });
+
+      if (clockInitError) {
+        await supabaseClient
+          .from('tournaments')
+          .update({ status: 'planned' })
+          .eq('id', tournamentId)
+          .eq('group_id', currentGroupId);
+
+        alert('Erro ao inicializar o relógio. O torneio voltou para Planejado.');
+        console.error(clockInitError);
+        await loadTournaments();
+        return;
+      }
     
       const seasonId = data[0].season_id;
     
@@ -2647,8 +2905,12 @@ document.getElementById('cancelSeasonEditBtn').onclick =
           seasonError.message
         );
         console.error(seasonError);
+      
+        await loadTournaments();
+        await loadSeasons();
+        return;
       }
-    
+          
       const dateError = await updateSeasonStartDate(seasonId);
     
       if (dateError) {
@@ -2812,7 +3074,7 @@ document.getElementById('cancelSeasonEditBtn').onclick =
     await loadRegistrationOptions();
     }
   
-    //CÓDIGO PARA DELETAR TORNEIO      
+    // CÓDIGO PARA DELETAR TORNEIO      
     async function deleteTournament(tournamentId) {
       if (!adminLoggedIn) {
         alert('Apenas administradores podem excluir torneios.');
@@ -2875,8 +3137,9 @@ document.getElementById('cancelSeasonEditBtn').onclick =
       await loadRegistrationOptions();
       await loadSeasons();
     } 
-  
-    document.getElementById('tournamentsTableBody').onclick = e => {
+
+    // CONTROLADOR DE BOTÕES DA LISTA DE TORNEIOS
+    document.getElementById('tournamentsTableBody').onclick = async e => {
     const button = e.target.closest('[data-tournament-edit]');
     const startButton = e.target.closest('[data-tournament-start]');
     const resetButton = e.target.closest('[data-tournament-reset]');
@@ -2942,7 +3205,90 @@ document.getElementById('cancelSeasonEditBtn').onclick =
     );
   
     if (!tournament) return;
-  
+      
+      // Carrega a estrutura de blinds exclusiva deste torneio
+      const { data: tournamentBlindLevels, error: blindLevelsError } =
+        await supabaseClient
+          .from('blind_levels')
+          .select('*')
+          .eq('tournament_id', tournament.id)
+          .order('level_number', { ascending: true });
+      
+      if (blindLevelsError) {
+        alert(
+          'Erro ao carregar os blinds do torneio: ' +
+          blindLevelsError.message
+        );
+        return;
+      }
+
+      // Limpa a estrutura anterior do formulário
+      document.getElementById('tournamentBlindLevels').innerHTML = '';
+      document.getElementById('tournamentBreaks').innerHTML = '';
+      
+      document.getElementById('tournamentLevelDuration').value = '';
+      
+      const savedLevels = tournamentBlindLevels || [];
+      
+      const normalLevels = savedLevels.filter(
+        item => !item.is_break
+      );
+      
+      if (normalLevels.length > 0) {
+        document.getElementById('tournamentLevelDuration').value =
+          normalLevels[0].duration_seconds / 60;
+      }
+      
+      // Restaura os níveis de blinds
+      normalLevels.forEach(item => {
+        addTournamentBlindLevel();
+      
+        const rows = document.querySelectorAll(
+          '#tournamentBlindLevels .tournament-blind-row'
+        );
+      
+        const row = rows[rows.length - 1];
+      
+        row.querySelector('.tournament-small-blind').value =
+          item.small_blind;
+      
+        row.querySelector('.tournament-big-blind').value =
+          item.big_blind;
+      });
+      
+      // Restaura as pausas
+      let normalLevelCount = 0;
+      
+      savedLevels.forEach(item => {
+        if (!item.is_break) {
+          normalLevelCount++;
+          return;
+        }
+      
+        addTournamentBreak();
+      
+        const rows = document.querySelectorAll(
+          '#tournamentBreaks .tournament-break-row'
+        );
+      
+        const row = rows[rows.length - 1];
+      
+        row.querySelector('.tournament-break-after-level').value =
+          normalLevelCount;
+      
+        row.querySelector('.tournament-break-duration').value =
+          item.duration_seconds / 60;
+      });
+      
+      updateTournamentBlindLevelNumbers();
+      updateTournamentBreakNumbers();
+
+      document.getElementById('tournamentBlindStructurePanel').style.display =
+        'block';
+      
+      document.getElementById('toggleTournamentBlindStructureBtn').textContent =
+        '− Ocultar estrutura de blinds e pausas';
+        
       editingTournamentId = tournament.id;
       document.getElementById('tournamentSeason').value =
       tournament.season_id;
@@ -3220,6 +3566,86 @@ function formatMoney(value) {
   function formatChips(value) {
     return Number(value || 0).toLocaleString('pt-BR');
   }
+
+  async function loadTournamentBlindStructureFromSeason(seasonId) {
+  const levelsContainer =
+    document.getElementById('tournamentBlindLevels');
+
+  const breaksContainer =
+    document.getElementById('tournamentBreaks');
+
+  levelsContainer.innerHTML = '';
+  breaksContainer.innerHTML = '';
+
+  document.getElementById('tournamentLevelDuration').value = '';
+
+  const { data, error } = await supabaseClient
+    .from('season_blind_levels')
+    .select('*')
+    .eq('season_id', seasonId)
+    .order('level_number', { ascending: true });
+
+  if (error) {
+    document.getElementById('tournamentFormMsg').textContent =
+      'Erro ao carregar blinds do campeonato: ' + error.message;
+    return false;
+  }
+
+  const savedLevels = data || [];
+
+  const normalLevels = savedLevels.filter(
+    item => !item.is_break
+  );
+
+  if (normalLevels.length > 0) {
+    document.getElementById('tournamentLevelDuration').value =
+      normalLevels[0].duration_seconds / 60;
+  }
+
+  normalLevels.forEach(item => {
+    addTournamentBlindLevel();
+
+    const rows = levelsContainer.querySelectorAll(
+      '.tournament-blind-row'
+    );
+
+    const row = rows[rows.length - 1];
+
+    row.querySelector('.tournament-small-blind').value =
+      item.small_blind;
+
+    row.querySelector('.tournament-big-blind').value =
+      item.big_blind;
+  });
+
+  let normalLevelCount = 0;
+
+  savedLevels.forEach(item => {
+    if (!item.is_break) {
+      normalLevelCount++;
+      return;
+    }
+
+    addTournamentBreak();
+
+    const rows = breaksContainer.querySelectorAll(
+      '.tournament-break-row'
+    );
+
+    const row = rows[rows.length - 1];
+
+    row.querySelector('.tournament-break-after-level').value =
+      normalLevelCount;
+
+    row.querySelector('.tournament-break-duration').value =
+      item.duration_seconds / 60;
+  });
+
+  updateTournamentBlindLevelNumbers();
+  updateTournamentBreakNumbers();
+
+  return true;
+}
     
   document.getElementById('tournamentSeason').addEventListener(
     'change',
@@ -3257,8 +3683,14 @@ function formatMoney(value) {
       document.getElementById('tournamentMaxRebuys').required = false;
       document.getElementById('tournamentPunctualityBonus').required = false;
   
-      if (!seasonId) return;
-  
+     if (!seasonId) return;
+
+      // Carrega a estrutura padrão de blinds do campeonato
+      const structureLoaded =
+        await loadTournamentBlindStructureFromSeason(seasonId);
+      
+      if (!structureLoaded) return;
+      
       const { data: existing, error } = await supabaseClient
         .from('tournaments')
         .select('number')
@@ -3447,7 +3879,7 @@ function showTournamentFieldError(input, message) {
 document.getElementById('saveTournamentBtn').onclick =
   
   async () => {
-        if (editingTournamentId) {
+    if (editingTournamentId) {
       const { data: currentTournament, error: checkError } =
         await supabaseClient
           .from('tournaments')
@@ -3455,9 +3887,16 @@ document.getElementById('saveTournamentBtn').onclick =
           .eq('id', editingTournamentId)
           .eq('group_id', currentGroupId)
           .maybeSingle();
-
+    
       if (checkError || !currentTournament) {
         alert('Não foi possível localizar este torneio.');
+        return;
+      }
+    
+      if (currentTournament.status === 'live') {
+        alert(
+          'Não é permitido editar um torneio enquanto ele estiver em andamento. Encerre ou reinicie o torneio antes de editar.'
+        );
         return;
       }
     }
@@ -3701,6 +4140,143 @@ if (duplicateNumber) {
         'A quantidade de torneios previstos para este campeonato já foi atingida.';
       return;
     }
+
+    // Validação da estrutura de blinds do torneio
+    const levelDuration = Number(
+      document.getElementById('tournamentLevelDuration').value
+    );
+    
+    const levels = [
+      ...document.querySelectorAll(
+        '#tournamentBlindLevels .tournament-blind-row'
+      )
+    ];
+    
+    const breaks = [
+      ...document.querySelectorAll(
+        '#tournamentBreaks .tournament-break-row'
+      )
+    ];
+    
+    if (!Number.isInteger(levelDuration) || levelDuration < 1) {
+      msg.textContent = 'Informe a duração dos níveis em minutos.';
+      return;
+    }
+    
+    if (levels.length === 0) {
+      msg.textContent = 'Adicione pelo menos um nível de blinds.';
+      return;
+    }
+    
+    const normalLevels = [];
+    
+    let previousSmallBlind = 0;
+    let previousBigBlind = 0;
+    
+    for (let i = 0; i < levels.length; i++) {
+      const smallBlind = Number(
+        levels[i].querySelector('.tournament-small-blind').value
+      );
+    
+      const bigBlind = Number(
+        levels[i].querySelector('.tournament-big-blind').value
+      );
+    
+      if (
+        !Number.isInteger(smallBlind) ||
+        !Number.isInteger(bigBlind) ||
+        smallBlind < 1 ||
+        bigBlind < 1
+      ) {
+        msg.textContent =
+          `Preencha corretamente os blinds do nível ${i + 1}.`;
+        return;
+      }
+    
+      if (smallBlind >= bigBlind) {
+        msg.textContent =
+          `No nível ${i + 1}, o Small Blind deve ser menor que o Big Blind.`;
+        return;
+      }
+    
+      if (
+        smallBlind <= previousSmallBlind ||
+        bigBlind <= previousBigBlind
+      ) {
+        msg.textContent =
+          `Os blinds do nível ${i + 1} devem ser maiores que os do nível anterior.`;
+        return;
+      }
+    
+      normalLevels.push({
+        small_blind: smallBlind,
+        big_blind: bigBlind,
+        duration_seconds: levelDuration * 60,
+        is_break: false
+      });
+    
+      previousSmallBlind = smallBlind;
+      previousBigBlind = bigBlind;
+    }
+    
+    const breaksByLevel = {};
+    
+    for (let i = 0; i < breaks.length; i++) {
+      const afterLevel = Number(
+        breaks[i].querySelector('.tournament-break-after-level').value
+      );
+    
+      const duration = Number(
+        breaks[i].querySelector('.tournament-break-duration').value
+      );
+    
+      if (
+        !Number.isInteger(afterLevel) ||
+        afterLevel < 1 ||
+        afterLevel > levels.length ||
+        !Number.isInteger(duration) ||
+        duration < 1
+      ) {
+        msg.textContent =
+          `Confira o nível e a duração da pausa ${i + 1}.`;
+        return;
+      }
+    
+      if (!breaksByLevel[afterLevel]) {
+        breaksByLevel[afterLevel] = [];
+      }
+      
+      if (breaksByLevel[afterLevel].length > 0) {
+        msg.textContent =
+          `Já existe uma pausa cadastrada após o nível ${afterLevel}.`;
+        return;
+      }
+          
+      breaksByLevel[afterLevel].push({
+        small_blind: 0,
+        big_blind: 0,
+        duration_seconds: duration * 60,
+        is_break: true
+      });
+    }
+    
+    // Monta a sequência completa de níveis e pausas
+    const tournamentStructure = [];
+    
+    normalLevels.forEach((level, index) => {
+      tournamentStructure.push(level);
+    
+      const pauses = breaksByLevel[index + 1] || [];
+    
+      pauses.forEach(pause => {
+        tournamentStructure.push(pause);
+      });
+    });
+    
+    // Numeração sequencial
+    tournamentStructure.forEach((item, index) => {
+      item.level_number = index + 1;
+    });
     
     const values = {
       season_id: seasonId,
@@ -3743,10 +4319,12 @@ if (duplicateNumber) {
         .eq('group_id', currentGroupId)
         .select('id')
         .maybeSingle();
-    } else {
+       } else {
       saveResult = await supabaseClient
         .from('tournaments')
-        .insert({ ...values, group_id: currentGroupId });
+        .insert({ ...values, group_id: currentGroupId })
+        .select('id')
+        .single();
     }
 
     const error = saveResult.error;
@@ -3762,57 +4340,72 @@ if (duplicateNumber) {
       );
       return;
     }
+    const wasNewTournament = !editingTournamentId;
     
-const wasEditing = Boolean(editingTournamentId);
+    const savedTournamentId =
+      saveResult.data?.id || editingTournamentId;
+    
+    const { error: structureError } = await supabaseClient.rpc(
+      'save_tournament_blind_structure',
+      {
+        p_tournament_id: savedTournamentId,
+        p_levels: tournamentStructure
+      }
+    );
+        
+    if (structureError) {
+      // Se o torneio foi criado, mantém o formulário em modo de edição
+      // para permitir tentar salvar a estrutura novamente sem duplicá-lo.
+      if (!editingTournamentId) {
+        editingTournamentId = savedTournamentId;
+    
+        document.getElementById('tournamentSeason').disabled = true;
+        document.getElementById('saveTournamentBtn').textContent =
+          'Salvar Alterações';
+        document.getElementById('cancelTournamentEditBtn').style.display =
+          'inline-block';
+      }
+    
+      msg.textContent =
+        'Torneio salvo, mas houve erro ao salvar os blinds: ' +
+        structureError.message;
+    
+      return;
+    }
+    
+    const seasonDateError = await updateSeasonStartDate(seasonId);
+    
+    resetTournamentForm();
+    
+    await loadTournaments();
+    await loadRegistrationOptions();
+    await loadSeasons();
+    
+    if (seasonDateError) {
+      msg.textContent =
+        'Torneio salvo, mas houve erro ao atualizar a data de início do campeonato: ' +
+        seasonDateError.message;
+      return;
+    }
 
-const seasonDateError = await updateSeasonStartDate(seasonId);
+    msg.textContent = wasNewTournament
+      ? 'Torneio ' + values.number + ' cadastrado com sucesso!'
+      : 'Torneio atualizado com sucesso!';
+    };
 
-resetTournamentForm();
-
-await loadTournaments();
-await loadRegistrationOptions();
-await loadSeasons();
-
-if (seasonDateError) {
-  msg.textContent =
-    'Torneio salvo, mas houve erro ao atualizar a data de início do campeonato: ' +
-    seasonDateError.message;
-  return;
-}
-
-msg.textContent = wasEditing
-  ? 'Torneio atualizado com sucesso!'
-  : 'Torneio ' + values.number + ' cadastrado com sucesso!';
-  };
-
-// Relógio e blinds funcionais no protótipo. A sincronização entre dispositivos
-// e a autorização segura dependem do backend da versão conectada.
-const blindLevels=[[100,200],[200,400],[300,600],[400,800],[500,1000],[600,1200],[800,1600],[1000,2000],[1500,3000],[2000,4000],[3000,6000],[4000,8000],[5000,10000],[8000,16000],[10000,20000]];
-let currentLevel=3,secondsLeft=522,clockRunning=false,clockInterval=null,inBreak=false,breakSeconds=1200;
-const clockEl=document.getElementById('clock');
-function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function renderClock(){
-  clockEl.textContent=fmt(inBreak?breakSeconds:secondsLeft);
-  const level=document.querySelector('.level'),blind=document.querySelector('.blinds'),next=document.getElementById('liveNext');
-  if(inBreak){level.textContent='INTERVALO · 20 MINUTOS';blind.textContent='PAUSA';next.textContent='Próximo nível · 500 / 1.000 · Nível 5';}
-  else {level.textContent=`NÍVEL ATUAL · NÍVEL ${currentLevel+1}`;blind.textContent=blindLevels[currentLevel].map((v)=>v.toLocaleString('pt-BR')).join(' / ');const n=blindLevels[currentLevel+1];next.textContent=n?`Próximo nível · ${n[0].toLocaleString('pt-BR')} / ${n[1].toLocaleString('pt-BR')} · Nível ${currentLevel+2}`:'Último nível';}
-  document.getElementById('startClock').textContent=clockRunning?'▶ Em andamento':'▶ Iniciar';
-}
-function stopClock(){clockRunning=false;if(clockInterval){clearInterval(clockInterval);clockInterval=null;}renderClock();}
-function advanceLevel(){if(inBreak){inBreak=false;currentLevel=4;secondsLeft=600;}else if(currentLevel<blindLevels.length-1){if(currentLevel===3){inBreak=true;breakSeconds=1200;}else{currentLevel++;secondsLeft=600;}}renderClock();}
-function tick(){if(inBreak){breakSeconds--;if(breakSeconds<=0)advanceLevel();}else{secondsLeft--;if(secondsLeft<=0){if(currentLevel===3){inBreak=true;breakSeconds=1200;}else if(currentLevel<blindLevels.length-1){currentLevel++;secondsLeft=600;}else{secondsLeft=0;stopClock();}}}renderClock();}
-document.getElementById('startClock').onclick=()=>{if(clockRunning)return;clockRunning=true;clockInterval=setInterval(tick,1000);renderClock();};
-document.getElementById('pauseClock').onclick=stopClock;
-document.getElementById('resetClock').onclick=()=>{if(confirm('Reiniciar o relógio? Ele voltará ao nível 1, com 10:00.')){stopClock();currentLevel=0;secondsLeft=600;inBreak=false;breakSeconds=1200;renderClock();}};
-document.getElementById('nextLevel').onclick=()=>{stopClock();advanceLevel();};
-document.getElementById('prevLevel').onclick=()=>{stopClock();if(inBreak){inBreak=false;currentLevel=3;secondsLeft=600;}else if(currentLevel>0){currentLevel--;secondsLeft=600;}renderClock();};
 let editingGroupId = null;
+let liveTournamentActive = false;
+let liveClockChannel = null;
+let liveClockInterval = null;
+let liveTournamentId = null;
+let liveBlindLevels = [];
+let liveClockData = null;
+let clockTransitioning = false;
 
 document.getElementById('saveGroupBtn').addEventListener('click', async () => {
   const input = document.getElementById('groupName');
   const msg = document.getElementById('groupFormMsg');
   const button = document.getElementById('saveGroupBtn');
-
   const name = input.value.trim();
 
   if (!name) {
@@ -4214,7 +4807,8 @@ tbody.onclick = async (event) => {
         renderPlayers();
         renderSeasons();
       
-        document.getElementById('adminLiveControls').hidden = !on;
+        document.getElementById('adminLiveControls').hidden =
+          !on || !liveTournamentActive;
         document.getElementById('logoutBtn').hidden = !on;
         document.getElementById('loginBtn').hidden = on;
         document.getElementById('adminEmail').hidden = on;
@@ -4531,6 +5125,125 @@ tbody.onclick = async (event) => {
       document
         .getElementById('addSeasonBreakBtn')
         .addEventListener('click', addSeasonBreak);
+
+      function updateTournamentBlindLevelNumbers() {
+        const container = document.getElementById('tournamentBlindLevels');
+      
+        container.querySelectorAll('.tournament-blind-row')
+          .forEach((level, index) => {
+            level.querySelector('.tournament-blind-number').textContent =
+              'Nível ' + (index + 1);
+          });
+      }
+      
+      function updateTournamentBreakNumbers() {
+        const container = document.getElementById('tournamentBreaks');
+      
+        container.querySelectorAll('.tournament-break-row')
+          .forEach((item, index) => {
+            item.querySelector('.tournament-break-number').textContent =
+              'Pausa ' + (index + 1);
+          });
+      }
+      
+      function addTournamentBlindLevel() {
+        const container = document.getElementById('tournamentBlindLevels');
+      
+        const level = document.createElement('div');
+        level.className = 'formrow tournament-blind-row';
+      
+        level.innerHTML = `
+          <span class="season-blind-drag" title="Segure para movimentar">⠿</span>
+          <strong class="tournament-blind-number"></strong>
+          <input type="number" class="tournament-small-blind" min="1" placeholder="Small Blind">
+          <input type="number" class="tournament-big-blind" min="1" placeholder="Big Blind">
+          <button type="button" class="btn remove-tournament-level">Remover</button>
+        `;
+      
+        const handle = level.querySelector('.season-blind-drag');
+      
+        handle.addEventListener('pointerdown', event => {
+          event.preventDefault();
+      
+          let dragging = true;
+          level.classList.add('dragging');
+      
+          function moveLevel(moveEvent) {
+            if (!dragging) return;
+      
+            const otherLevels = [
+              ...container.querySelectorAll('.tournament-blind-row')
+            ].filter(item => item !== level);
+      
+            let inserted = false;
+      
+            for (const other of otherLevels) {
+              const rect = other.getBoundingClientRect();
+      
+              if (moveEvent.clientY < rect.top + rect.height / 2) {
+                container.insertBefore(level, other);
+                inserted = true;
+                break;
+              }
+            }
+      
+            if (!inserted) container.appendChild(level);
+      
+            updateTournamentBlindLevelNumbers();
+          }
+      
+          function stopMove() {
+            dragging = false;
+            level.classList.remove('dragging');
+      
+            document.removeEventListener('pointermove', moveLevel);
+            document.removeEventListener('pointerup', stopMove);
+            document.removeEventListener('pointercancel', stopMove);
+      
+            updateTournamentBlindLevelNumbers();
+          }
+      
+          document.addEventListener('pointermove', moveLevel);
+          document.addEventListener('pointerup', stopMove);
+          document.addEventListener('pointercancel', stopMove);
+        });
+      
+        level.querySelector('.remove-tournament-level').onclick = () => {
+          level.remove();
+          updateTournamentBlindLevelNumbers();
+        };
+      
+        container.appendChild(level);
+        updateTournamentBlindLevelNumbers();
+      }
+      
+      function addTournamentBreak() {
+        const container = document.getElementById('tournamentBreaks');
+      
+        const item = document.createElement('div');
+        item.className = 'formrow tournament-break-row';
+      
+        item.innerHTML = `
+          <strong class="tournament-break-number"></strong>
+          <input type="number" class="tournament-break-after-level" min="1" placeholder="Após qual nível?">
+          <input type="number" class="tournament-break-duration" min="1" placeholder="Duração (minutos)">
+          <button type="button" class="btn remove-tournament-break">Remover</button>
+        `;
+      
+        item.querySelector('.remove-tournament-break').onclick = () => {
+          item.remove();
+          updateTournamentBreakNumbers();
+        };
+      
+        container.appendChild(item);
+        updateTournamentBreakNumbers();
+      }
+      
+      document.getElementById('addTournamentBlindLevelBtn')
+        .addEventListener('click', addTournamentBlindLevel);
+      
+      document.getElementById('addTournamentBreakBtn')
+        .addEventListener('click', addTournamentBreak);
      
       async function startApp() {
         await loadGroups();
@@ -4542,7 +5255,6 @@ tbody.onclick = async (event) => {
         }
       
         verifyAdminSession();
-        renderClock();
       }
       
       startApp();
