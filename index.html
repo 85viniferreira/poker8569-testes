@@ -864,6 +864,42 @@
         document.getElementById('clock').textContent =
           formatClockTime(seconds);
       }
+
+      function updateLiveLevelDisplay() {
+        if (!liveClockData || !liveBlindLevels.length) return;
+      
+        const current = liveBlindLevels.find(
+          level => level.level_number === liveClockData.current_level
+        );
+      
+        const next = liveBlindLevels.find(
+          level => level.level_number > liveClockData.current_level
+        );
+      
+        if (!current) return;
+      
+        document.getElementById('liveLevel').textContent =
+          current.is_break
+            ? 'INTERVALO'
+            : 'NÍVEL ATUAL · NÍVEL ' + current.level_number;
+      
+        document.getElementById('liveBlinds').textContent =
+          current.is_break
+            ? 'INTERVALO'
+            : Number(current.small_blind).toLocaleString('pt-BR') +
+              ' / ' +
+              Number(current.big_blind).toLocaleString('pt-BR');
+      
+        document.getElementById('liveNext').textContent = next
+          ? next.is_break
+            ? 'Próximo · Intervalo'
+            : 'Próximo nível · ' +
+              Number(next.small_blind).toLocaleString('pt-BR') +
+              ' / ' +
+              Number(next.big_blind).toLocaleString('pt-BR') +
+              ' · Nível ' + next.level_number
+          : 'Último nível cadastrado.';
+      }
       
       function getLiveClockRemainingSeconds() {
         if (!liveClockData) return 0;
@@ -900,8 +936,9 @@
             payload => {
               if (!payload.new) return;
       
-              liveClockData = payload.new;
-              updateLiveClockDisplay();
+            liveClockData = payload.new;
+            updateLiveClockDisplay();
+            updateLiveLevelDisplay();
             }
           )
           .subscribe();
@@ -939,6 +976,7 @@
       
         liveClockData = data;
         updateLiveClockDisplay();
+        updateLiveLevelDisplay();
       
         return true;
       }
@@ -950,6 +988,71 @@
         await saveLiveClock({
           is_running: true,
           started_at: new Date().toISOString()
+        });
+      };
+
+      document.getElementById('pauseClock').onclick = async () => {
+        if (!adminLoggedIn || !liveTournamentActive || !liveClockData) return;
+        if (!liveClockData.is_running) return;
+      
+        const remaining = getLiveClockRemainingSeconds();
+      
+        await saveLiveClock({
+          is_running: false,
+          started_at: null,
+          remaining_seconds: remaining
+        });
+      };
+
+      document.getElementById('resetClock').onclick = async () => {
+        if (!adminLoggedIn || !liveTournamentActive || !liveClockData) return;
+      
+        const firstLevel = liveBlindLevels[0];
+        if (!firstLevel) return;
+      
+        await saveLiveClock({
+          current_level: firstLevel.level_number,
+          remaining_seconds: firstLevel.duration_seconds,
+          is_running: false,
+          started_at: null
+        });
+      };
+
+      document.getElementById('nextLevel').onclick = async () => {
+        if (!adminLoggedIn || !liveTournamentActive || !liveClockData) return;
+      
+        const currentIndex = liveBlindLevels.findIndex(
+          level => level.level_number === liveClockData.current_level
+        );
+      
+        if (currentIndex < 0 || currentIndex >= liveBlindLevels.length - 1) return;
+      
+        const next = liveBlindLevels[currentIndex + 1];
+      
+        await saveLiveClock({
+          current_level: next.level_number,
+          remaining_seconds: next.duration_seconds,
+          is_running: false,
+          started_at: null
+        });
+      };
+
+      document.getElementById('prevLevel').onclick = async () => {
+        if (!adminLoggedIn || !liveTournamentActive || !liveClockData) return;
+      
+        const currentIndex = liveBlindLevels.findIndex(
+          level => level.level_number === liveClockData.current_level
+        );
+      
+        if (currentIndex <= 0) return;
+      
+        const previous = liveBlindLevels[currentIndex - 1];
+      
+        await saveLiveClock({
+          current_level: previous.level_number,
+          remaining_seconds: previous.duration_seconds,
+          is_running: false,
+          started_at: null
         });
       };
       
